@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -45,48 +46,6 @@ func (e AllEndpointSortBy) Valid() bool {
 	case AllEndpointSortByReverseAddDate:
 		return true
 	case AllEndpointSortByReverseDate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ArrayElementSpecType.
-const (
-	ArrayElementSpecTypeARRAY    ArrayElementSpecType = "ARRAY"
-	ArrayElementSpecTypeBOOLEAN  ArrayElementSpecType = "BOOLEAN"
-	ArrayElementSpecTypeDATE     ArrayElementSpecType = "DATE"
-	ArrayElementSpecTypeDATETIME ArrayElementSpecType = "DATETIME"
-	ArrayElementSpecTypeENUM     ArrayElementSpecType = "ENUM"
-	ArrayElementSpecTypeINTEGER  ArrayElementSpecType = "INTEGER"
-	ArrayElementSpecTypeNUMBER   ArrayElementSpecType = "NUMBER"
-	ArrayElementSpecTypeOBJECT   ArrayElementSpecType = "OBJECT"
-	ArrayElementSpecTypeSTRING   ArrayElementSpecType = "STRING"
-	ArrayElementSpecTypeURL      ArrayElementSpecType = "URL"
-)
-
-// Valid indicates whether the value is a known member of the ArrayElementSpecType enum.
-func (e ArrayElementSpecType) Valid() bool {
-	switch e {
-	case ArrayElementSpecTypeARRAY:
-		return true
-	case ArrayElementSpecTypeBOOLEAN:
-		return true
-	case ArrayElementSpecTypeDATE:
-		return true
-	case ArrayElementSpecTypeDATETIME:
-		return true
-	case ArrayElementSpecTypeENUM:
-		return true
-	case ArrayElementSpecTypeINTEGER:
-		return true
-	case ArrayElementSpecTypeNUMBER:
-		return true
-	case ArrayElementSpecTypeOBJECT:
-		return true
-	case ArrayElementSpecTypeSTRING:
-		return true
-	case ArrayElementSpecTypeURL:
 		return true
 	default:
 		return false
@@ -206,22 +165,22 @@ func (e ClustersListSortBy) Valid() bool {
 
 // Defines values for ComplexAllEndpointQueryQfield.
 const (
-	ComplexAllEndpointQueryQfieldCONTENT     ComplexAllEndpointQueryQfield = "CONTENT"
-	ComplexAllEndpointQueryQfieldDESCRIPTION ComplexAllEndpointQueryQfield = "DESCRIPTION"
-	ComplexAllEndpointQueryQfieldSUMMARY     ComplexAllEndpointQueryQfield = "SUMMARY"
-	ComplexAllEndpointQueryQfieldTITLE       ComplexAllEndpointQueryQfield = "TITLE"
+	Content     ComplexAllEndpointQueryQfield = "content"
+	Description ComplexAllEndpointQueryQfield = "description"
+	Summary     ComplexAllEndpointQueryQfield = "summary"
+	Title       ComplexAllEndpointQueryQfield = "title"
 )
 
 // Valid indicates whether the value is a known member of the ComplexAllEndpointQueryQfield enum.
 func (e ComplexAllEndpointQueryQfield) Valid() bool {
 	switch e {
-	case ComplexAllEndpointQueryQfieldCONTENT:
+	case Content:
 		return true
-	case ComplexAllEndpointQueryQfieldDESCRIPTION:
+	case Description:
 		return true
-	case ComplexAllEndpointQueryQfieldSUMMARY:
+	case Summary:
 		return true
-	case ComplexAllEndpointQueryQfieldTITLE:
+	case Title:
 		return true
 	default:
 		return false
@@ -230,19 +189,19 @@ func (e ComplexAllEndpointQueryQfield) Valid() bool {
 
 // Defines values for ComplexAllEndpointQueryType.
 const (
-	ComplexAllEndpointQueryTypeALL   ComplexAllEndpointQueryType = "ALL"
-	ComplexAllEndpointQueryTypeLOCAL ComplexAllEndpointQueryType = "LOCAL"
-	ComplexAllEndpointQueryTypeWORLD ComplexAllEndpointQueryType = "WORLD"
+	All   ComplexAllEndpointQueryType = "all"
+	Local ComplexAllEndpointQueryType = "local"
+	World ComplexAllEndpointQueryType = "world"
 )
 
 // Valid indicates whether the value is a known member of the ComplexAllEndpointQueryType enum.
 func (e ComplexAllEndpointQueryType) Valid() bool {
 	switch e {
-	case ComplexAllEndpointQueryTypeALL:
+	case All:
 		return true
-	case ComplexAllEndpointQueryTypeLOCAL:
+	case Local:
 		return true
-	case ComplexAllEndpointQueryTypeWORLD:
+	case World:
 		return true
 	default:
 		return false
@@ -486,8 +445,10 @@ func (e EnumSpecType) Valid() bool {
 // Defines values for FilledFieldMethod.
 const (
 	ARTICLESEARCH FilledFieldMethod = "ARTICLE_SEARCH"
+	INSTAGRAMPOST FilledFieldMethod = "INSTAGRAM_POST"
 	LINKEDINPOST  FilledFieldMethod = "LINKEDIN_POST"
 	REDDITPOST    FilledFieldMethod = "REDDIT_POST"
+	TIKTOKPOST    FilledFieldMethod = "TIKTOK_POST"
 	WEBSEARCH     FilledFieldMethod = "WEB_SEARCH"
 	XPOST         FilledFieldMethod = "X_POST"
 )
@@ -497,9 +458,13 @@ func (e FilledFieldMethod) Valid() bool {
 	switch e {
 	case ARTICLESEARCH:
 		return true
+	case INSTAGRAMPOST:
+		return true
 	case LINKEDINPOST:
 		return true
 	case REDDITPOST:
+		return true
+	case TIKTOKPOST:
 		return true
 	case WEBSEARCH:
 		return true
@@ -669,48 +634,6 @@ func (e ObjectSpecType) Valid() bool {
 	case ObjectSpecTypeSTRING:
 		return true
 	case ObjectSpecTypeURL:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PrimitiveSpecType.
-const (
-	PrimitiveSpecTypeARRAY    PrimitiveSpecType = "ARRAY"
-	PrimitiveSpecTypeBOOLEAN  PrimitiveSpecType = "BOOLEAN"
-	PrimitiveSpecTypeDATE     PrimitiveSpecType = "DATE"
-	PrimitiveSpecTypeDATETIME PrimitiveSpecType = "DATETIME"
-	PrimitiveSpecTypeENUM     PrimitiveSpecType = "ENUM"
-	PrimitiveSpecTypeINTEGER  PrimitiveSpecType = "INTEGER"
-	PrimitiveSpecTypeNUMBER   PrimitiveSpecType = "NUMBER"
-	PrimitiveSpecTypeOBJECT   PrimitiveSpecType = "OBJECT"
-	PrimitiveSpecTypeSTRING   PrimitiveSpecType = "STRING"
-	PrimitiveSpecTypeURL      PrimitiveSpecType = "URL"
-)
-
-// Valid indicates whether the value is a known member of the PrimitiveSpecType enum.
-func (e PrimitiveSpecType) Valid() bool {
-	switch e {
-	case PrimitiveSpecTypeARRAY:
-		return true
-	case PrimitiveSpecTypeBOOLEAN:
-		return true
-	case PrimitiveSpecTypeDATE:
-		return true
-	case PrimitiveSpecTypeDATETIME:
-		return true
-	case PrimitiveSpecTypeENUM:
-		return true
-	case PrimitiveSpecTypeINTEGER:
-		return true
-	case PrimitiveSpecTypeNUMBER:
-		return true
-	case PrimitiveSpecTypeOBJECT:
-		return true
-	case PrimitiveSpecTypeSTRING:
-		return true
-	case PrimitiveSpecTypeURL:
 		return true
 	default:
 		return false
@@ -918,6 +841,48 @@ func (e SignalEventSortBy) Valid() bool {
 	}
 }
 
+// Defines values for SignalInstagramQueryMatchMode.
+const (
+	SignalInstagramQueryMatchModeALLWORDS    SignalInstagramQueryMatchMode = "ALL_WORDS"
+	SignalInstagramQueryMatchModeEXACTPHRASE SignalInstagramQueryMatchMode = "EXACT_PHRASE"
+)
+
+// Valid indicates whether the value is a known member of the SignalInstagramQueryMatchMode enum.
+func (e SignalInstagramQueryMatchMode) Valid() bool {
+	switch e {
+	case SignalInstagramQueryMatchModeALLWORDS:
+		return true
+	case SignalInstagramQueryMatchModeEXACTPHRASE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalInstagramQuerySearchFields.
+const (
+	SignalInstagramQuerySearchFieldsCAPTION      SignalInstagramQuerySearchFields = "CAPTION"
+	SignalInstagramQuerySearchFieldsHASHTAGS     SignalInstagramQuerySearchFields = "HASHTAGS"
+	SignalInstagramQuerySearchFieldsONSCREENTEXT SignalInstagramQuerySearchFields = "ON_SCREEN_TEXT"
+	SignalInstagramQuerySearchFieldsTRANSCRIPT   SignalInstagramQuerySearchFields = "TRANSCRIPT"
+)
+
+// Valid indicates whether the value is a known member of the SignalInstagramQuerySearchFields enum.
+func (e SignalInstagramQuerySearchFields) Valid() bool {
+	switch e {
+	case SignalInstagramQuerySearchFieldsCAPTION:
+		return true
+	case SignalInstagramQuerySearchFieldsHASHTAGS:
+		return true
+	case SignalInstagramQuerySearchFieldsONSCREENTEXT:
+		return true
+	case SignalInstagramQuerySearchFieldsTRANSCRIPT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SignalLinkedInQueryContentType.
 const (
 	SignalLinkedInQueryContentTypeDOCUMENTS  SignalLinkedInQueryContentType = "DOCUMENTS"
@@ -1053,6 +1018,42 @@ func (e SignalNewsletterSortBy) Valid() bool {
 	}
 }
 
+// Defines values for SignalPodcastQuerySearchFields.
+const (
+	SignalPodcastQuerySearchFieldsDESCRIPTION   SignalPodcastQuerySearchFields = "DESCRIPTION"
+	SignalPodcastQuerySearchFieldsTITLE         SignalPodcastQuerySearchFields = "TITLE"
+	SignalPodcastQuerySearchFieldsTRANSCRIPTION SignalPodcastQuerySearchFields = "TRANSCRIPTION"
+)
+
+// Valid indicates whether the value is a known member of the SignalPodcastQuerySearchFields enum.
+func (e SignalPodcastQuerySearchFields) Valid() bool {
+	switch e {
+	case SignalPodcastQuerySearchFieldsDESCRIPTION:
+		return true
+	case SignalPodcastQuerySearchFieldsTITLE:
+		return true
+	case SignalPodcastQuerySearchFieldsTRANSCRIPTION:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalPodcastQueryVersion.
+const (
+	SignalPodcastQueryVersionV1 SignalPodcastQueryVersion = "V1"
+)
+
+// Valid indicates whether the value is a known member of the SignalPodcastQueryVersion enum.
+func (e SignalPodcastQueryVersion) Valid() bool {
+	switch e {
+	case SignalPodcastQueryVersionV1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SignalRedditQueryVersion.
 const (
 	SignalRedditQueryVersionV1 SignalRedditQueryVersion = "V1"
@@ -1104,6 +1105,48 @@ func (e SignalSummarySortBy) Valid() bool {
 	}
 }
 
+// Defines values for SignalTikTokQueryMatchMode.
+const (
+	SignalTikTokQueryMatchModeALLWORDS    SignalTikTokQueryMatchMode = "ALL_WORDS"
+	SignalTikTokQueryMatchModeEXACTPHRASE SignalTikTokQueryMatchMode = "EXACT_PHRASE"
+)
+
+// Valid indicates whether the value is a known member of the SignalTikTokQueryMatchMode enum.
+func (e SignalTikTokQueryMatchMode) Valid() bool {
+	switch e {
+	case SignalTikTokQueryMatchModeALLWORDS:
+		return true
+	case SignalTikTokQueryMatchModeEXACTPHRASE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalTikTokQuerySearchFields.
+const (
+	SignalTikTokQuerySearchFieldsCAPTION      SignalTikTokQuerySearchFields = "CAPTION"
+	SignalTikTokQuerySearchFieldsHASHTAGS     SignalTikTokQuerySearchFields = "HASHTAGS"
+	SignalTikTokQuerySearchFieldsONSCREENTEXT SignalTikTokQuerySearchFields = "ON_SCREEN_TEXT"
+	SignalTikTokQuerySearchFieldsTRANSCRIPT   SignalTikTokQuerySearchFields = "TRANSCRIPT"
+)
+
+// Valid indicates whether the value is a known member of the SignalTikTokQuerySearchFields enum.
+func (e SignalTikTokQuerySearchFields) Valid() bool {
+	switch e {
+	case SignalTikTokQuerySearchFieldsCAPTION:
+		return true
+	case SignalTikTokQuerySearchFieldsHASHTAGS:
+		return true
+	case SignalTikTokQuerySearchFieldsONSCREENTEXT:
+		return true
+	case SignalTikTokQuerySearchFieldsTRANSCRIPT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SignalXQuerySearchType.
 const (
 	SignalXQuerySearchTypeLATEST SignalXQuerySearchType = "LATEST"
@@ -1134,6 +1177,63 @@ const (
 func (e SignalXQueryVersion) Valid() bool {
 	switch e {
 	case SignalXQueryVersionV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalYoutubeQueryDuration.
+const (
+	SignalYoutubeQueryDurationBETWEEN3AND20MIN SignalYoutubeQueryDuration = "BETWEEN_3_AND_20_MIN"
+	SignalYoutubeQueryDurationOVER20MIN        SignalYoutubeQueryDuration = "OVER_20_MIN"
+	SignalYoutubeQueryDurationUNDER3MIN        SignalYoutubeQueryDuration = "UNDER_3_MIN"
+)
+
+// Valid indicates whether the value is a known member of the SignalYoutubeQueryDuration enum.
+func (e SignalYoutubeQueryDuration) Valid() bool {
+	switch e {
+	case SignalYoutubeQueryDurationBETWEEN3AND20MIN:
+		return true
+	case SignalYoutubeQueryDurationOVER20MIN:
+		return true
+	case SignalYoutubeQueryDurationUNDER3MIN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SignalYoutubeQueryVersion.
+const (
+	SignalYoutubeQueryVersionV1 SignalYoutubeQueryVersion = "V1"
+)
+
+// Valid indicates whether the value is a known member of the SignalYoutubeQueryVersion enum.
+func (e SignalYoutubeQueryVersion) Valid() bool {
+	switch e {
+	case SignalYoutubeQueryVersionV1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SocialPodcastEpisodeHighlightField.
+const (
+	SocialPodcastEpisodeHighlightFieldDESCRIPTION SocialPodcastEpisodeHighlightField = "DESCRIPTION"
+	SocialPodcastEpisodeHighlightFieldTITLE       SocialPodcastEpisodeHighlightField = "TITLE"
+	SocialPodcastEpisodeHighlightFieldTRANSCRIPT  SocialPodcastEpisodeHighlightField = "TRANSCRIPT"
+)
+
+// Valid indicates whether the value is a known member of the SocialPodcastEpisodeHighlightField enum.
+func (e SocialPodcastEpisodeHighlightField) Valid() bool {
+	switch e {
+	case SocialPodcastEpisodeHighlightFieldDESCRIPTION:
+		return true
+	case SocialPodcastEpisodeHighlightFieldTITLE:
+		return true
+	case SocialPodcastEpisodeHighlightFieldTRANSCRIPT:
 		return true
 	default:
 		return false
@@ -1698,6 +1798,72 @@ func (e ListWatchlistsParamsNulls) Valid() bool {
 	}
 }
 
+// Defines values for SearchInstagramPostsParamsMatchMode.
+const (
+	SearchInstagramPostsParamsMatchModeALLWORDS    SearchInstagramPostsParamsMatchMode = "ALL_WORDS"
+	SearchInstagramPostsParamsMatchModeEXACTPHRASE SearchInstagramPostsParamsMatchMode = "EXACT_PHRASE"
+)
+
+// Valid indicates whether the value is a known member of the SearchInstagramPostsParamsMatchMode enum.
+func (e SearchInstagramPostsParamsMatchMode) Valid() bool {
+	switch e {
+	case SearchInstagramPostsParamsMatchModeALLWORDS:
+		return true
+	case SearchInstagramPostsParamsMatchModeEXACTPHRASE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchInstagramPostsParamsSearchFields.
+const (
+	SearchInstagramPostsParamsSearchFieldsCAPTION      SearchInstagramPostsParamsSearchFields = "CAPTION"
+	SearchInstagramPostsParamsSearchFieldsHASHTAGS     SearchInstagramPostsParamsSearchFields = "HASHTAGS"
+	SearchInstagramPostsParamsSearchFieldsONSCREENTEXT SearchInstagramPostsParamsSearchFields = "ON_SCREEN_TEXT"
+	SearchInstagramPostsParamsSearchFieldsTRANSCRIPT   SearchInstagramPostsParamsSearchFields = "TRANSCRIPT"
+)
+
+// Valid indicates whether the value is a known member of the SearchInstagramPostsParamsSearchFields enum.
+func (e SearchInstagramPostsParamsSearchFields) Valid() bool {
+	switch e {
+	case SearchInstagramPostsParamsSearchFieldsCAPTION:
+		return true
+	case SearchInstagramPostsParamsSearchFieldsHASHTAGS:
+		return true
+	case SearchInstagramPostsParamsSearchFieldsONSCREENTEXT:
+		return true
+	case SearchInstagramPostsParamsSearchFieldsTRANSCRIPT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchInstagramPostsParamsSort.
+const (
+	SearchInstagramPostsParamsSortFOLLOWERS   SearchInstagramPostsParamsSort = "FOLLOWERS"
+	SearchInstagramPostsParamsSortLIKES       SearchInstagramPostsParamsSort = "LIKES"
+	SearchInstagramPostsParamsSortPUBLISHEDAT SearchInstagramPostsParamsSort = "PUBLISHED_AT"
+	SearchInstagramPostsParamsSortVIEWS       SearchInstagramPostsParamsSort = "VIEWS"
+)
+
+// Valid indicates whether the value is a known member of the SearchInstagramPostsParamsSort enum.
+func (e SearchInstagramPostsParamsSort) Valid() bool {
+	switch e {
+	case SearchInstagramPostsParamsSortFOLLOWERS:
+		return true
+	case SearchInstagramPostsParamsSortLIKES:
+		return true
+	case SearchInstagramPostsParamsSortPUBLISHEDAT:
+		return true
+	case SearchInstagramPostsParamsSortVIEWS:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetLinkedinCompanyPostsParamsType.
 const (
 	GetLinkedinCompanyPostsParamsTypeALL       GetLinkedinCompanyPostsParamsType = "ALL"
@@ -1806,6 +1972,45 @@ func (e SearchLinkedinPostsParamsContentType) Valid() bool {
 	}
 }
 
+// Defines values for SearchPodcastEpisodesParamsSearchFields.
+const (
+	SearchPodcastEpisodesParamsSearchFieldsDESCRIPTION   SearchPodcastEpisodesParamsSearchFields = "DESCRIPTION"
+	SearchPodcastEpisodesParamsSearchFieldsTITLE         SearchPodcastEpisodesParamsSearchFields = "TITLE"
+	SearchPodcastEpisodesParamsSearchFieldsTRANSCRIPTION SearchPodcastEpisodesParamsSearchFields = "TRANSCRIPTION"
+)
+
+// Valid indicates whether the value is a known member of the SearchPodcastEpisodesParamsSearchFields enum.
+func (e SearchPodcastEpisodesParamsSearchFields) Valid() bool {
+	switch e {
+	case SearchPodcastEpisodesParamsSearchFieldsDESCRIPTION:
+		return true
+	case SearchPodcastEpisodesParamsSearchFieldsTITLE:
+		return true
+	case SearchPodcastEpisodesParamsSearchFieldsTRANSCRIPTION:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchPodcastEpisodesParamsSort.
+const (
+	SearchPodcastEpisodesParamsSortPOSTEDAT  SearchPodcastEpisodesParamsSort = "POSTED_AT"
+	SearchPodcastEpisodesParamsSortRELEVANCE SearchPodcastEpisodesParamsSort = "RELEVANCE"
+)
+
+// Valid indicates whether the value is a known member of the SearchPodcastEpisodesParamsSort enum.
+func (e SearchPodcastEpisodesParamsSort) Valid() bool {
+	switch e {
+	case SearchPodcastEpisodesParamsSortPOSTEDAT:
+		return true
+	case SearchPodcastEpisodesParamsSortRELEVANCE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SearchRedditPostsParamsSort.
 const (
 	SearchRedditPostsParamsSortCOMMENTS  SearchRedditPostsParamsSort = "COMMENTS"
@@ -1863,6 +2068,72 @@ func (e SearchRedditPostsParamsTime) Valid() bool {
 	}
 }
 
+// Defines values for SearchTiktokPostsParamsMatchMode.
+const (
+	SearchTiktokPostsParamsMatchModeALLWORDS    SearchTiktokPostsParamsMatchMode = "ALL_WORDS"
+	SearchTiktokPostsParamsMatchModeEXACTPHRASE SearchTiktokPostsParamsMatchMode = "EXACT_PHRASE"
+)
+
+// Valid indicates whether the value is a known member of the SearchTiktokPostsParamsMatchMode enum.
+func (e SearchTiktokPostsParamsMatchMode) Valid() bool {
+	switch e {
+	case SearchTiktokPostsParamsMatchModeALLWORDS:
+		return true
+	case SearchTiktokPostsParamsMatchModeEXACTPHRASE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchTiktokPostsParamsSearchFields.
+const (
+	SearchTiktokPostsParamsSearchFieldsCAPTION      SearchTiktokPostsParamsSearchFields = "CAPTION"
+	SearchTiktokPostsParamsSearchFieldsHASHTAGS     SearchTiktokPostsParamsSearchFields = "HASHTAGS"
+	SearchTiktokPostsParamsSearchFieldsONSCREENTEXT SearchTiktokPostsParamsSearchFields = "ON_SCREEN_TEXT"
+	SearchTiktokPostsParamsSearchFieldsTRANSCRIPT   SearchTiktokPostsParamsSearchFields = "TRANSCRIPT"
+)
+
+// Valid indicates whether the value is a known member of the SearchTiktokPostsParamsSearchFields enum.
+func (e SearchTiktokPostsParamsSearchFields) Valid() bool {
+	switch e {
+	case SearchTiktokPostsParamsSearchFieldsCAPTION:
+		return true
+	case SearchTiktokPostsParamsSearchFieldsHASHTAGS:
+		return true
+	case SearchTiktokPostsParamsSearchFieldsONSCREENTEXT:
+		return true
+	case SearchTiktokPostsParamsSearchFieldsTRANSCRIPT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchTiktokPostsParamsSort.
+const (
+	SearchTiktokPostsParamsSortFOLLOWERS   SearchTiktokPostsParamsSort = "FOLLOWERS"
+	SearchTiktokPostsParamsSortLIKES       SearchTiktokPostsParamsSort = "LIKES"
+	SearchTiktokPostsParamsSortPUBLISHEDAT SearchTiktokPostsParamsSort = "PUBLISHED_AT"
+	SearchTiktokPostsParamsSortVIEWS       SearchTiktokPostsParamsSort = "VIEWS"
+)
+
+// Valid indicates whether the value is a known member of the SearchTiktokPostsParamsSort enum.
+func (e SearchTiktokPostsParamsSort) Valid() bool {
+	switch e {
+	case SearchTiktokPostsParamsSortFOLLOWERS:
+		return true
+	case SearchTiktokPostsParamsSortLIKES:
+		return true
+	case SearchTiktokPostsParamsSortPUBLISHEDAT:
+		return true
+	case SearchTiktokPostsParamsSortVIEWS:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SearchXPostsParamsSearchType.
 const (
 	SearchXPostsParamsSearchTypeLATEST SearchXPostsParamsSearchType = "LATEST"
@@ -1878,6 +2149,105 @@ func (e SearchXPostsParamsSearchType) Valid() bool {
 	case SearchXPostsParamsSearchTypeMEDIA:
 		return true
 	case SearchXPostsParamsSearchTypeTOP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetYoutubeChannelVideosParamsSort.
+const (
+	GetYoutubeChannelVideosParamsSortLATEST  GetYoutubeChannelVideosParamsSort = "LATEST"
+	GetYoutubeChannelVideosParamsSortPOPULAR GetYoutubeChannelVideosParamsSort = "POPULAR"
+)
+
+// Valid indicates whether the value is a known member of the GetYoutubeChannelVideosParamsSort enum.
+func (e GetYoutubeChannelVideosParamsSort) Valid() bool {
+	switch e {
+	case GetYoutubeChannelVideosParamsSortLATEST:
+		return true
+	case GetYoutubeChannelVideosParamsSortPOPULAR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchYoutubeVideosParamsUploadDate.
+const (
+	THISMONTH SearchYoutubeVideosParamsUploadDate = "THIS_MONTH"
+	THISWEEK  SearchYoutubeVideosParamsUploadDate = "THIS_WEEK"
+	THISYEAR  SearchYoutubeVideosParamsUploadDate = "THIS_YEAR"
+	TODAY     SearchYoutubeVideosParamsUploadDate = "TODAY"
+)
+
+// Valid indicates whether the value is a known member of the SearchYoutubeVideosParamsUploadDate enum.
+func (e SearchYoutubeVideosParamsUploadDate) Valid() bool {
+	switch e {
+	case THISMONTH:
+		return true
+	case THISWEEK:
+		return true
+	case THISYEAR:
+		return true
+	case TODAY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchYoutubeVideosParamsSort.
+const (
+	SearchYoutubeVideosParamsSortPOPULAR   SearchYoutubeVideosParamsSort = "POPULAR"
+	SearchYoutubeVideosParamsSortRELEVANCE SearchYoutubeVideosParamsSort = "RELEVANCE"
+)
+
+// Valid indicates whether the value is a known member of the SearchYoutubeVideosParamsSort enum.
+func (e SearchYoutubeVideosParamsSort) Valid() bool {
+	switch e {
+	case SearchYoutubeVideosParamsSortPOPULAR:
+		return true
+	case SearchYoutubeVideosParamsSortRELEVANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchYoutubeVideosParamsType.
+const (
+	SearchYoutubeVideosParamsTypeSHORTS SearchYoutubeVideosParamsType = "SHORTS"
+	SearchYoutubeVideosParamsTypeVIDEOS SearchYoutubeVideosParamsType = "VIDEOS"
+)
+
+// Valid indicates whether the value is a known member of the SearchYoutubeVideosParamsType enum.
+func (e SearchYoutubeVideosParamsType) Valid() bool {
+	switch e {
+	case SearchYoutubeVideosParamsTypeSHORTS:
+		return true
+	case SearchYoutubeVideosParamsTypeVIDEOS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchYoutubeVideosParamsDuration.
+const (
+	SearchYoutubeVideosParamsDurationBETWEEN3AND20MIN SearchYoutubeVideosParamsDuration = "BETWEEN_3_AND_20_MIN"
+	SearchYoutubeVideosParamsDurationOVER20MIN        SearchYoutubeVideosParamsDuration = "OVER_20_MIN"
+	SearchYoutubeVideosParamsDurationUNDER3MIN        SearchYoutubeVideosParamsDuration = "UNDER_3_MIN"
+)
+
+// Valid indicates whether the value is a known member of the SearchYoutubeVideosParamsDuration enum.
+func (e SearchYoutubeVideosParamsDuration) Valid() bool {
+	switch e {
+	case SearchYoutubeVideosParamsDurationBETWEEN3AND20MIN:
+		return true
+	case SearchYoutubeVideosParamsDurationOVER20MIN:
+		return true
+	case SearchYoutubeVideosParamsDurationUNDER3MIN:
 		return true
 	default:
 		return false
@@ -1907,6 +2277,7 @@ const (
 	Day   GetStoryCountsParamsSplitBy = "day"
 	Hour  GetStoryCountsParamsSplitBy = "hour"
 	Month GetStoryCountsParamsSplitBy = "month"
+	None  GetStoryCountsParamsSplitBy = "none"
 	Week  GetStoryCountsParamsSplitBy = "week"
 )
 
@@ -1918,6 +2289,8 @@ func (e GetStoryCountsParamsSplitBy) Valid() bool {
 	case Hour:
 		return true
 	case Month:
+		return true
+	case None:
 		return true
 	case Week:
 		return true
@@ -1983,7 +2356,8 @@ type ApiKeyStatus struct {
 // ApiLimitsDto Current API usage and limits for the authenticated account, optionally including the status of additional API keys that were requested. Reading this does not count against the account's request quota or rate limit.
 type ApiLimitsDto struct {
 	// ArticleContentTruncation Number of characters article content is truncated to. Null means content is not truncated.
-	ArticleContentTruncation *int32 `json:"articleContentTruncation,omitempty"`
+	ArticleContentTruncation *int32            `json:"articleContentTruncation,omitempty"`
+	Credits                  *CreditSummaryDto `json:"credits,omitempty"`
 
 	// KeyStatuses Status of each API key supplied via the 'apiKeys' parameter, in the same order as the request. Absent when no keys were supplied.
 	KeyStatuses *[]ApiKeyStatus `json:"keyStatuses,omitempty"`
@@ -2018,21 +2392,9 @@ type ApiLimitsDto struct {
 
 // ArrayElementSpec Schema applied to each value in the array.
 type ArrayElementSpec struct {
-	// Description Plain-language instructions describing the value to extract for this field.
-	Description *string `json:"description,omitempty"`
-
-	// Nullable Whether the extracted value may be null. Defaults to true.
-	Nullable *bool `json:"nullable,omitempty"`
-
-	// Required Whether the field must appear in extracted event data. Defaults to true.
-	Required *bool `json:"required,omitempty"`
-
-	// Type Value type extracted for this field. Accepts ARRAY, BOOLEAN, DATE, DATETIME, ENUM, INTEGER, NUMBER, OBJECT, STRING, or URL.
-	Type ArrayElementSpecType `json:"type"`
+	Type  string `json:"type"`
+	union json.RawMessage
 }
-
-// ArrayElementSpecType Value type extracted for this field. Accepts ARRAY, BOOLEAN, DATE, DATETIME, ENUM, INTEGER, NUMBER, OBJECT, STRING, or URL.
-type ArrayElementSpecType string
 
 // ArraySpec defines model for ArraySpec.
 type ArraySpec struct {
@@ -2239,7 +2601,7 @@ type ArticleNewsCluster struct {
 	// Slug URL-safe identifier for the story.
 	Slug *string `json:"slug,omitempty"`
 
-	// SourceDiversity Ratio of unique publisher domains to total articles in the story.
+	// SourceDiversity Ratio of distinct publisher domains to total articles in the story, including reprints (uniqueSourcesCount / totalCount).
 	SourceDiversity *float64 `json:"sourceDiversity,omitempty"`
 
 	// Summary Generated story summary.
@@ -2283,6 +2645,9 @@ type ArticleNewsCluster struct {
 
 	// UniqueSources Distinct publisher domains represented in the story.
 	UniqueSources *[]string `json:"uniqueSources,omitempty"`
+
+	// UniqueSourcesCount Number of distinct publisher domains represented in the story.
+	UniqueSourcesCount *int32 `json:"uniqueSourcesCount,omitempty"`
 
 	// UpdatedAt Date and time the story was last updated, in ISO 8601 format.
 	UpdatedAt *string `json:"updatedAt,omitempty"`
@@ -3057,6 +3422,48 @@ type CreateWatchlistParams struct {
 	Visible *bool `json:"visible,omitempty"`
 }
 
+// CreditSummaryDto Credit balance and usage of the current credit period.
+type CreditSummaryDto struct {
+	// ActiveMonitors Number of active monitors.
+	ActiveMonitors *int32 `json:"activeMonitors,omitempty"`
+
+	// Allowance Credits included in the plan for the current period.
+	Allowance *float64 `json:"allowance,omitempty"`
+
+	// AllowanceUsed Allowance credits used in the current period.
+	AllowanceUsed *float64 `json:"allowanceUsed,omitempty"`
+
+	// DailyMonitorBurn Credits the active monitors use per day.
+	DailyMonitorBurn *float64 `json:"dailyMonitorBurn,omitempty"`
+
+	// Exhausted Whether the account ran out of credits.
+	Exhausted *bool `json:"exhausted,omitempty"`
+
+	// GrantBalance Free credits that never expire, spent after the allowance.
+	GrantBalance *float64 `json:"grantBalance,omitempty"`
+
+	// GrantTotal Total free credits allotted to the organization.
+	GrantTotal *float64 `json:"grantTotal,omitempty"`
+
+	// PeriodStart Start of the current credit period.
+	PeriodStart *time.Time `json:"periodStart,omitempty"`
+
+	// PeriodUsed All credits spent in the current period.
+	PeriodUsed *float64 `json:"periodUsed,omitempty"`
+
+	// ProjectedRunOutAt When the credits run out at the current pace (monitors plus the last 7 days of requests). Absent when nothing is being spent or the credits already ran out.
+	ProjectedRunOutAt *time.Time `json:"projectedRunOutAt,omitempty"`
+
+	// Rates Credits per request or unit, by cost key.
+	Rates *map[string]float64 `json:"rates,omitempty"`
+
+	// Remaining Credits left: the unused monthly allowance plus the free credits.
+	Remaining *float64 `json:"remaining,omitempty"`
+
+	// ResetAt When the allowance resets. Absent when it isn't known yet.
+	ResetAt *time.Time `json:"resetAt,omitempty"`
+}
+
 // DateSpec defines model for DateSpec.
 type DateSpec struct {
 	// Description Plain-language instructions describing the value to extract for this field.
@@ -3528,7 +3935,7 @@ type NewsCluster struct {
 	// Slug URL-safe identifier for the story.
 	Slug *string `json:"slug,omitempty"`
 
-	// SourceDiversity Ratio of unique publisher domains to total articles in the story.
+	// SourceDiversity Ratio of distinct publisher domains to total articles in the story, including reprints (uniqueSourcesCount / totalCount).
 	SourceDiversity *float64 `json:"sourceDiversity,omitempty"`
 
 	// Summary Generated story summary.
@@ -3572,6 +3979,9 @@ type NewsCluster struct {
 
 	// UniqueSources Distinct publisher domains represented in the story.
 	UniqueSources *[]string `json:"uniqueSources,omitempty"`
+
+	// UniqueSourcesCount Number of distinct publisher domains represented in the story.
+	UniqueSourcesCount *int32 `json:"uniqueSourcesCount,omitempty"`
 
 	// UpdatedAt Date and time the story was last updated, in ISO 8601 format.
 	UpdatedAt *string `json:"updatedAt,omitempty"`
@@ -3864,21 +4274,9 @@ type Place struct {
 
 // PrimitiveSpec Primitive field definitions keyed by object field name.
 type PrimitiveSpec struct {
-	// Description Plain-language instructions describing the value to extract for this field.
-	Description *string `json:"description,omitempty"`
-
-	// Nullable Whether the extracted value may be null. Defaults to true.
-	Nullable *bool `json:"nullable,omitempty"`
-
-	// Required Whether the field must appear in extracted event data. Defaults to true.
-	Required *bool `json:"required,omitempty"`
-
-	// Type Value type extracted for this field. Accepts ARRAY, BOOLEAN, DATE, DATETIME, ENUM, INTEGER, NUMBER, OBJECT, STRING, or URL.
-	Type PrimitiveSpecType `json:"type"`
+	Type  string `json:"type"`
+	union json.RawMessage
 }
-
-// PrimitiveSpecType Value type extracted for this field. Accepts ARRAY, BOOLEAN, DATE, DATETIME, ENUM, INTEGER, NUMBER, OBJECT, STRING, or URL.
-type PrimitiveSpecType string
 
 // QuerySearchResult Example: {"articles":[{"addDate":"2025-08-12T09:50:33.647613+00:00","articleId":"97dce2f1bdcd441c99360e58d38e811d","authorsByline":"UPI","categories":[{"name":"Politics"}],"claim":"","clusterId":"87f8c1cdc02f41e0b6fc818f86239c7f","companies":[],"content":"SEOUL, Aug. 12 (UPI) — South Korean President Lee Jae Myung will travel to Washington to hold a summit with U.S. President Donald Trump on Aug. 25, Lee’s office said Tuesday, with trade and defense issues expected to be at the top of the agenda.\n\nThe three-day visit will be Lee’s first trip to the United States since taking office in June, presidential spokeswoman Kang Yu-jung said at a press briefing.\n\n“The two leaders plan to discuss ways to develop the Korea-U.S. alliance into a future comprehensive strategic alliance in response to the changing international security and economic environment,” Kang said.\n\n“They will also discuss ways to further strengthen the robust South Korea-U.S. combined defense posture and to cooperate to establish peace and achieve denuclearization on the Korean Peninsula,” she added.\n\nThe summit comes weeks after Seoul and Washington struck a trade deal that lowered Trump’s threatened 25% tariffs on South Korean goods to 15%. As part of the package, South Korea pledged to invest $350 billion in the United States and to purchase $100 billion in U.S. energy.\n\nBased on the tariff deal, Trump and Lee will consult on economic cooperation in semiconductors, batteries and shipbuilding, as well as partnerships in advanced technologies and key minerals, Kang said.\n\nThe future of the decades-old South Korea-U.S. military alliance is also expected to be in the spotlight as the two countries prepare to kick off their annual Ulchi Freedom Shield joint exercise on Monday.\n\nDuring his previous term in office, Trump called for massive increases in Seoul’s financial contribution for the 28,500 U.S. forces stationed in Korea.\n\nSeoul signed a new five-year cost-sharing agreement with Washington in October, but Trump has suggested he would look to renegotiate the terms of the deal amid calls for allies to increase their defense spending.\n\n“South Korea is making a lot of money, and they’re very good,” Trump told reporters at a Cabinet meeting in the White House last month. “They’re very good, but, you know, they should be paying for their own military.”\n\nOn Friday, Gen. Xavier Brunson, commander of U.S. Forces Korea, discussed the need to restructure the military alliance in response to an evolving regional security environment.\n\n“Alliance modernization … reflects the recognition that the world’s changed around us,” Brunson told local reporters at a press briefing in Pyeongtaek. “We have a nuclear-armed adversary who’s north of the border. We have increasing involvement of Russia, along with the DPRK, and we also have the Chinese and the threat that they pose to a free and open Indo-Pacific.”\n\nThe Democratic People’s Republic of Korea is the official name of North Korea.\n\nBrunson avoided the question of a potential of U.S. troop reduction on the peninsula, stressing military capabilities and strategic flexibility over numbers ahead of the Lee-Trump summit.\n\n“We’re going to have two chief executives sitting down together to discuss not only the security situation in the region, but the security situation in the world,” he said. “For us, it’s about the capabilities. We want to have the right capabilities resident on the Peninsula.”\n\nLee will be in the United States from Aug. 24-26 for his summit with Trump. In response to local media reports that Lee may also stop in Japan around the time of his U.S. trip, presidential spokeswoman Kang said that nothing had been confirmed.","country":"us","description":"SEOUL, Aug. 12 (UPI) -- South Korean President Lee Jae Myung will travel to Washington to hold a summit with U.S. President Donald Trump on Aug. 25, Lee's","entities":[{"data":"South Korea's","mentions":7,"type":"GPE"},{"data":"SEOUL","mentions":1,"type":"GPE"},{"data":"Washington","mentions":3,"type":"GPE"},{"data":"U.S.","mentions":7,"type":"GPE"},{"data":"the United States","mentions":3,"type":"GPE"},{"data":"Seoul","mentions":3,"type":"GPE"},{"data":"Pyeongtaek","mentions":1,"type":"GPE"},{"data":"Russia","mentions":1,"type":"GPE"},{"data":"DPRK","mentions":1,"type":"GPE"},{"data":"The Democratic People’s Republic of Korea","mentions":2,"type":"GPE"},{"data":"Japan","mentions":1,"type":"GPE"},{"data":"Lee","mentions":8,"type":"PERSON"},{"data":"Trump","mentions":8,"type":"PERSON"},{"data":"Kang Yu-jung","mentions":4,"type":"PERSON"},{"data":"Xavier Brunson","mentions":3,"type":"PERSON"},{"data":"White House","mentions":1,"type":"ORG"},{"data":"Cabinet","mentions":1,"type":"ORG"},{"data":"U.S. Forces Korea","mentions":1,"type":"ORG"},{"data":"South Korean","mentions":2,"type":"NORP"},{"data":"Chinese","mentions":1,"type":"NORP"},{"data":"the Korean Peninsula","mentions":2,"type":"LOC"},{"data":"Indo","mentions":1,"type":"LOC"},{"data":"-","mentions":1,"type":"LOC"},{"data":"Pacific","mentions":1,"type":"LOC"},{"data":"Ulchi Freedom Shield","mentions":1,"type":"PRODUCT"},{"data":"the White House","mentions":1,"type":"FAC"}],"imageUrl":"https://media.breitbart.com/media/2025/08/wi/upi/south-koreas-lee-trump-hold-summit-at-white-house-aug-25-south-korea-lee-trump-hold-summit-at-white.jpg","keywords":[{"name":"U.S. Forces Korea","weight":0.09803479},{"name":"U.S. President Donald Trump","weight":0.09388354},{"name":"South Korea","weight":0.08868486},{"name":"U.S.","weight":0.077976175},{"name":"North Korea","weight":0.077027455},{"name":"U.S. troop reduction","weight":0.07701537},{"name":"Korea","weight":0.076576516},{"name":"U.S. energy","weight":0.0765642},{"name":"Donald Trump","weight":0.07466888},{"name":"Trump","weight":0.07382798}],"labels":[],"language":"en","links":[],"locations":[{"country":"kr"},{"city":"Seoul","country":"kr","state":"11"}],"matchedAuthors":[],"medium":"Article","people":[{"name":"Donald Trump","wikidataId":"Q22686"},{"name":"Lee Jae Myung","wikidataId":"Q12612463"}],"places":[],"pubDate":"2025-08-12T02:40:08+00:00","refreshDate":"2025-08-12T09:50:33.647614+00:00","reprint":true,"reprintGroupId":"4e4bf19e89984af1baee7d04776bb9cd","score":1,"sentiment":{"negative":0.103086375,"neutral":0.24091867,"positive":0.655995},"shortSummary":"South Korean President Lee Jae Myung will hold a summit with U.S. President Donald Trump in Washington, focusing on strengthening the South Korea-U.S alliance and establishing peace and denuclearization.","source":{"domain":"breitbart.com","location":null,"paywall":false},"summary":"South Korean President Lee Jae Myung is set to meet with U.S. President Donald Trump on Aug. 25, this will be his first trip to the United States since taking office in June. The summit will focus on trade and defense issues, with the two leaders expected to discuss ways to develop the Korea-U.S.-Korea alliance into a future comprehensive strategic alliance. They will also discuss strengthening the robust South Korea-US combined defense posture and cooperating to establish peace and achieve denuclearization on the Korean Peninsula. The future of the decades-old military alliance is also expected to be in the spotlight as the two countries prepare to participate in their annual Ulchi Freedom Shield joint exercise.","taxonomies":[{"name":"/News/Politics/Other","score":0.98291015625},{"name":"/Law \u0026 Government/Government/Executive Branch","score":0.96337890625},{"name":"/People \u0026 Society/Social Sciences/Political Science","score":0.8974609375}],"title":"South Korea's Lee, Trump to hold summit at White House on Aug. 25","topics":[],"translatedDescription":"","translatedSummary":"","translatedTitle":"","translation":"","url":"https://www.breitbart.com/news/south-koreas-lee-trump-to-hold-summit-at-white-house-on-aug-25/","verdict":""}],"numResults":10000,"status":200}
 type QuerySearchResult struct {
@@ -3968,8 +4366,9 @@ type SignalApiCreateBody struct {
 	DataSchema SignalMonitoringPlanDataSchema `json:"dataSchema"`
 
 	// EntityGroups Entity groups the monitor should identify in matching content. Null is treated as an empty list.
-	EntityGroups  *[]EntityGroup       `json:"entityGroups,omitempty"`
-	LinkedInQuery *SignalLinkedInQuery `json:"linkedInQuery,omitempty"`
+	EntityGroups   *[]EntityGroup        `json:"entityGroups,omitempty"`
+	InstagramQuery *SignalInstagramQuery `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *SignalLinkedInQuery  `json:"linkedInQuery,omitempty"`
 
 	// MonitoringObjective Plain-language objective that defines what the monitor tracks. Must be non-blank and at most 4,096 characters.
 	MonitoringObjective string `json:"monitoringObjective"`
@@ -3977,21 +4376,22 @@ type SignalApiCreateBody struct {
 	// Name Display name for the monitor. Must be non-blank and at most 256 characters.
 	Name             string                                `json:"name"`
 	NewsletterConfig *SignalMonitoringPlanNewsletterConfig `json:"newsletterConfig,omitempty"`
+	PodcastQuery     *SignalPodcastQuery                   `json:"podcastQuery,omitempty"`
 
 	// Prompt Optional instructions used to guide monitor processing. Limited to 8,192 characters.
-	Prompt *string `json:"prompt,omitempty"`
-
-	// Query Article search filters that determine which content the monitor evaluates.
-	Query          ComplexAllEndpointQuery `json:"query"`
-	RedditQuery    *SignalRedditQuery      `json:"redditQuery,omitempty"`
-	SchedulePolicy *SignalSchedulePolicy   `json:"schedulePolicy,omitempty"`
+	Prompt         *string                  `json:"prompt,omitempty"`
+	Query          *ComplexAllEndpointQuery `json:"query,omitempty"`
+	RedditQuery    *SignalRedditQuery       `json:"redditQuery,omitempty"`
+	SchedulePolicy *SignalSchedulePolicy    `json:"schedulePolicy,omitempty"`
 
 	// Status Required initial monitor status. Accepts ACTIVE or DRAFT.
-	Status *SignalApiCreateBodyStatus `json:"status,omitempty"`
+	Status      *SignalApiCreateBodyStatus `json:"status,omitempty"`
+	TiktokQuery *SignalTikTokQuery         `json:"tiktokQuery,omitempty"`
 
 	// WatchlistId Numeric ID of a visible watchlist in the monitor's organization to associate with the monitor.
-	WatchlistId *int32        `json:"watchlistId,omitempty"`
-	XQuery      *SignalXQuery `json:"xQuery,omitempty"`
+	WatchlistId  *int32              `json:"watchlistId,omitempty"`
+	XQuery       *SignalXQuery       `json:"xQuery,omitempty"`
+	YoutubeQuery *SignalYoutubeQuery `json:"youtubeQuery,omitempty"`
 }
 
 // SignalApiCreateBodyClassificationType How matching content is classified. Accepts EVENT, MENTIONS, or TOPIC.
@@ -4013,8 +4413,9 @@ type SignalApiDto struct {
 	DataSchema *SignalMonitoringPlanDataSchema `json:"dataSchema,omitempty"`
 
 	// EntityGroups Entity groups the monitor identifies in matching content.
-	EntityGroups  *[]EntityGroup       `json:"entityGroups,omitempty"`
-	LinkedInQuery *SignalLinkedInQuery `json:"linkedInQuery,omitempty"`
+	EntityGroups   *[]EntityGroup        `json:"entityGroups,omitempty"`
+	InstagramQuery *SignalInstagramQuery `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *SignalLinkedInQuery  `json:"linkedInQuery,omitempty"`
 
 	// MonitoringObjective Plain-language objective that defines what the monitor tracks.
 	MonitoringObjective *string `json:"monitoringObjective,omitempty"`
@@ -4022,6 +4423,7 @@ type SignalApiDto struct {
 	// Name Display name of the monitor.
 	Name             *string                               `json:"name,omitempty"`
 	NewsletterConfig *SignalMonitoringPlanNewsletterConfig `json:"newsletterConfig,omitempty"`
+	PodcastQuery     *SignalPodcastQuery                   `json:"podcastQuery,omitempty"`
 
 	// Prompt Optional instructions used to guide monitor processing.
 	Prompt         *string                  `json:"prompt,omitempty"`
@@ -4030,7 +4432,8 @@ type SignalApiDto struct {
 	SchedulePolicy *SignalSchedulePolicy    `json:"schedulePolicy,omitempty"`
 
 	// Status Current lifecycle status: DRAFT, ACTIVE, STOPPED, or ARCHIVED.
-	Status *SignalApiDtoStatus `json:"status,omitempty"`
+	Status      *SignalApiDtoStatus `json:"status,omitempty"`
+	TiktokQuery *SignalTikTokQuery  `json:"tiktokQuery,omitempty"`
 
 	// UpdatedAt Date and time the monitor was last updated, in ISO 8601 format.
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
@@ -4039,8 +4442,9 @@ type SignalApiDto struct {
 	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 
 	// WatchlistId Numeric ID of the watchlist associated with the monitor, if any.
-	WatchlistId *int32        `json:"watchlistId,omitempty"`
-	XQuery      *SignalXQuery `json:"xQuery,omitempty"`
+	WatchlistId  *int32              `json:"watchlistId,omitempty"`
+	XQuery       *SignalXQuery       `json:"xQuery,omitempty"`
+	YoutubeQuery *SignalYoutubeQuery `json:"youtubeQuery,omitempty"`
 }
 
 // SignalApiDtoClassificationType How matching content is classified: EVENT, MENTIONS, or TOPIC.
@@ -4061,8 +4465,9 @@ type SignalApiUpdateBody struct {
 	DataSchema SignalMonitoringPlanDataSchema `json:"dataSchema"`
 
 	// EntityGroups Replacement entity groups for the monitor. Send an empty list to remove all groups.
-	EntityGroups  *[]EntityGroup      `json:"entityGroups"`
-	LinkedInQuery SignalLinkedInQuery `json:"linkedInQuery"`
+	EntityGroups   *[]EntityGroup        `json:"entityGroups"`
+	InstagramQuery *SignalInstagramQuery `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *SignalLinkedInQuery  `json:"linkedInQuery,omitempty"`
 
 	// MonitoringObjective New plain-language monitoring objective. Must be non-blank and at most 4,096 characters.
 	MonitoringObjective *string `json:"monitoringObjective"`
@@ -4070,18 +4475,19 @@ type SignalApiUpdateBody struct {
 	// Name New display name for the monitor. Must be non-blank and at most 256 characters.
 	Name             *string                               `json:"name"`
 	NewsletterConfig *SignalMonitoringPlanNewsletterConfig `json:"newsletterConfig,omitempty"`
+	PodcastQuery     *SignalPodcastQuery                   `json:"podcastQuery,omitempty"`
 
 	// Prompt New instructions used to guide monitor processing. Limited to 8,192 characters and may be cleared with null.
-	Prompt *string `json:"prompt,omitempty"`
-
-	// Query Article search filters that determine which content the monitor evaluates.
-	Query          ComplexAllEndpointQuery `json:"query"`
-	RedditQuery    SignalRedditQuery       `json:"redditQuery"`
-	SchedulePolicy *SignalSchedulePolicy   `json:"schedulePolicy,omitempty"`
+	Prompt         *string                  `json:"prompt,omitempty"`
+	Query          *ComplexAllEndpointQuery `json:"query,omitempty"`
+	RedditQuery    *SignalRedditQuery       `json:"redditQuery,omitempty"`
+	SchedulePolicy *SignalSchedulePolicy    `json:"schedulePolicy,omitempty"`
+	TiktokQuery    *SignalTikTokQuery       `json:"tiktokQuery,omitempty"`
 
 	// WatchlistId Numeric ID of a visible watchlist in the monitor's organization to associate with the monitor.
-	WatchlistId *int32        `json:"watchlistId,omitempty"`
-	XQuery      *SignalXQuery `json:"xQuery,omitempty"`
+	WatchlistId  *int32              `json:"watchlistId,omitempty"`
+	XQuery       *SignalXQuery       `json:"xQuery,omitempty"`
+	YoutubeQuery *SignalYoutubeQuery `json:"youtubeQuery,omitempty"`
 }
 
 // SignalApiUpdateBodyClassificationType New classification behavior. Accepts EVENT, MENTIONS, or TOPIC.
@@ -4116,7 +4522,7 @@ type SignalEventDto struct {
 	// CreatedAt Date and time the event was created, in ISO 8601 format.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 
-	// Data Structured event fields defined by the monitor's data schema. May also include standard source fields describing the event's primary source: url, pubDate, authorsByline, language, title, content (Mentions social posts only), and sourceChannel (NEWS, LINKEDIN, REDDIT, or X). These fields are not guaranteed; older events or events whose producer did not supply them may omit any of them.
+	// Data Structured event fields defined by the monitor's data schema. May also include standard source fields describing the event's primary source: url, pubDate, authorsByline, language, title, content (Mentions social posts only), and sourceChannel (NEWS, INSTAGRAM, LINKEDIN, PODCAST, REDDIT, TIKTOK, X, or YOUTUBE). These fields are not guaranteed; older events or events whose producer did not supply them may omit any of them.
 	Data      *map[string]map[string]interface{} `json:"data,omitempty"`
 	Duplicate *bool                              `json:"duplicate,omitempty"`
 
@@ -4159,11 +4565,38 @@ type SignalEventDtoFillbotStatus string
 // SignalEventSortBy Required field used to sort events. Accepts createdAt, updatedAt, or eventDate.
 type SignalEventSortBy string
 
+// SignalInstagramQuery defines model for SignalInstagramQuery.
+type SignalInstagramQuery struct {
+	Country                *string                             `json:"country,omitempty"`
+	ExcludeHandles         *[]string                           `json:"excludeHandles,omitempty"`
+	ExcludeKeywords        *[]string                           `json:"excludeKeywords,omitempty"`
+	ExcludeLinkOnlyMatches *bool                               `json:"excludeLinkOnlyMatches,omitempty"`
+	Handles                *[]string                           `json:"handles,omitempty"`
+	Keywords               *[]string                           `json:"keywords,omitempty"`
+	Language               *string                             `json:"language,omitempty"`
+	MatchMode              *SignalInstagramQueryMatchMode      `json:"matchMode,omitempty"`
+	MaxFollowers           *int32                              `json:"maxFollowers,omitempty"`
+	MinFollowers           *int32                              `json:"minFollowers,omitempty"`
+	SearchFields           *[]SignalInstagramQuerySearchFields `json:"searchFields,omitempty"`
+	Version                int32                               `json:"version"`
+}
+
+// SignalInstagramQueryMatchMode defines model for SignalInstagramQuery.MatchMode.
+type SignalInstagramQueryMatchMode string
+
+// SignalInstagramQuerySearchFields defines model for SignalInstagramQuery.SearchFields.
+type SignalInstagramQuerySearchFields string
+
 // SignalLinkedInQuery defines model for SignalLinkedInQuery.
 type SignalLinkedInQuery struct {
+	AuthorCompany        *[]int32                        `json:"authorCompany,omitempty"`
+	AuthorIndustry       *[]int32                        `json:"authorIndustry,omitempty"`
 	AuthorTitle          *string                         `json:"authorTitle,omitempty"`
 	ContentType          *SignalLinkedInQueryContentType `json:"contentType,omitempty"`
-	Keyword              string                          `json:"keyword"`
+	FromCompany          *[]int32                        `json:"fromCompany,omitempty"`
+	FromMember           *[]string                       `json:"fromMember,omitempty"`
+	Keyword              *SocialQueryValue               `json:"keyword,omitempty"`
+	MentionsMember       *[]string                       `json:"mentionsMember,omitempty"`
 	MentionsOrganization *[]int32                        `json:"mentionsOrganization,omitempty"`
 	Version              SignalLinkedInQueryVersion      `json:"version"`
 }
@@ -4273,9 +4706,27 @@ type SignalNewsletterStoryPartialDto struct {
 	Url *string `json:"url,omitempty"`
 }
 
+// SignalPodcastQuery defines model for SignalPodcastQuery.
+type SignalPodcastQuery struct {
+	HasGuests       *bool                             `json:"hasGuests,omitempty"`
+	HasSponsors     *bool                             `json:"hasSponsors,omitempty"`
+	Language        *string                           `json:"language,omitempty"`
+	MaxAudienceSize *int32                            `json:"maxAudienceSize,omitempty"`
+	MinAudienceSize *int32                            `json:"minAudienceSize,omitempty"`
+	Query           *SocialQueryValue                 `json:"query,omitempty"`
+	SearchFields    *[]SignalPodcastQuerySearchFields `json:"searchFields,omitempty"`
+	Version         SignalPodcastQueryVersion         `json:"version"`
+}
+
+// SignalPodcastQuerySearchFields defines model for SignalPodcastQuery.SearchFields.
+type SignalPodcastQuerySearchFields string
+
+// SignalPodcastQueryVersion defines model for SignalPodcastQuery.Version.
+type SignalPodcastQueryVersion string
+
 // SignalRedditQuery defines model for SignalRedditQuery.
 type SignalRedditQuery struct {
-	Query     string                   `json:"query"`
+	Query     *SocialQueryValue        `json:"query,omitempty"`
 	Subreddit *string                  `json:"subreddit,omitempty"`
 	Version   SignalRedditQueryVersion `json:"version"`
 }
@@ -4310,9 +4761,31 @@ type SignalSummaryDto struct {
 // SignalSummarySortBy Required field used to sort summaries. Accepts createdAt or updatedAt.
 type SignalSummarySortBy string
 
+// SignalTikTokQuery defines model for SignalTikTokQuery.
+type SignalTikTokQuery struct {
+	Country                *string                          `json:"country,omitempty"`
+	ExcludeHandles         *[]string                        `json:"excludeHandles,omitempty"`
+	ExcludeKeywords        *[]string                        `json:"excludeKeywords,omitempty"`
+	ExcludeLinkOnlyMatches *bool                            `json:"excludeLinkOnlyMatches,omitempty"`
+	Handles                *[]string                        `json:"handles,omitempty"`
+	Keywords               *[]string                        `json:"keywords,omitempty"`
+	Language               *string                          `json:"language,omitempty"`
+	MatchMode              *SignalTikTokQueryMatchMode      `json:"matchMode,omitempty"`
+	MaxFollowers           *int32                           `json:"maxFollowers,omitempty"`
+	MinFollowers           *int32                           `json:"minFollowers,omitempty"`
+	SearchFields           *[]SignalTikTokQuerySearchFields `json:"searchFields,omitempty"`
+	Version                int32                            `json:"version"`
+}
+
+// SignalTikTokQueryMatchMode defines model for SignalTikTokQuery.MatchMode.
+type SignalTikTokQueryMatchMode string
+
+// SignalTikTokQuerySearchFields defines model for SignalTikTokQuery.SearchFields.
+type SignalTikTokQuerySearchFields string
+
 // SignalXQuery defines model for SignalXQuery.
 type SignalXQuery struct {
-	Query      string                 `json:"query"`
+	Query      *SocialQueryValue      `json:"query,omitempty"`
 	SearchType SignalXQuerySearchType `json:"searchType"`
 	Version    SignalXQueryVersion    `json:"version"`
 }
@@ -4322,6 +4795,75 @@ type SignalXQuerySearchType string
 
 // SignalXQueryVersion defines model for SignalXQuery.Version.
 type SignalXQueryVersion string
+
+// SignalYoutubeQuery defines model for SignalYoutubeQuery.
+type SignalYoutubeQuery struct {
+	ChannelHandles *[]string                   `json:"channelHandles,omitempty"`
+	Duration       *SignalYoutubeQueryDuration `json:"duration,omitempty"`
+	IncludeShorts  *bool                       `json:"includeShorts,omitempty"`
+	Language       *string                     `json:"language,omitempty"`
+	Query          *SocialQueryValue           `json:"query,omitempty"`
+	Region         *string                     `json:"region,omitempty"`
+	Version        SignalYoutubeQueryVersion   `json:"version"`
+}
+
+// SignalYoutubeQueryDuration defines model for SignalYoutubeQuery.Duration.
+type SignalYoutubeQueryDuration string
+
+// SignalYoutubeQueryVersion defines model for SignalYoutubeQuery.Version.
+type SignalYoutubeQueryVersion string
+
+// SocialInstagramPost An Instagram post found by keyword search.
+type SocialInstagramPost struct {
+	AudioAuthor   *string  `json:"audioAuthor,omitempty"`
+	AudioTitle    *string  `json:"audioTitle,omitempty"`
+	Caption       *string  `json:"caption,omitempty"`
+	CommentsCount *int64   `json:"commentsCount,omitempty"`
+	Hashtags      []string `json:"hashtags"`
+	Id            string   `json:"id"`
+	LikesCount    *int64   `json:"likesCount,omitempty"`
+
+	// MatchedFields Fields where the search keywords matched (`caption`, `transcript`, `onScreenText`, `hashtags`). Populated on keyword searches.
+	MatchedFields *[]string `json:"matchedFields,omitempty"`
+
+	// MatchedSnippets Short text excerpts showing where the search keywords matched, prefixed with the matching field name (for example `onScreenText: ...`). Populated on keyword searches.
+	MatchedSnippets *[]string `json:"matchedSnippets,omitempty"`
+
+	// MixedLanguage True when the transcript contains meaningful text in more than one language/script.
+	MixedLanguage *bool `json:"mixedLanguage,omitempty"`
+
+	// OnScreenText Text detected on screen, deduplicated and capped at 20 entries.
+	OnScreenText []string `json:"onScreenText"`
+
+	// PlatformId Instagram shortcode of the post.
+	PlatformId string `json:"platformId"`
+
+	// PlatformType `reel`, `image` or `carousel_album`.
+	PlatformType          *string   `json:"platformType,omitempty"`
+	ProfileDisplayName    *string   `json:"profileDisplayName,omitempty"`
+	ProfileFollowersCount *int64    `json:"profileFollowersCount,omitempty"`
+	ProfileHandle         *string   `json:"profileHandle,omitempty"`
+	ProfileVerified       *bool     `json:"profileVerified,omitempty"`
+	PublishedAt           time.Time `json:"publishedAt"`
+	SharesCount           *int64    `json:"sharesCount,omitempty"`
+	ThumbnailUrl          *string   `json:"thumbnailUrl,omitempty"`
+
+	// Transcript Transcript of the post's media, joined with newlines.
+	Transcript *string `json:"transcript,omitempty"`
+
+	// TranscriptLanguages Detected language codes (ISO 639-1, script-derived) present in the cleaned transcript, ordered by prevalence.
+	TranscriptLanguages *[]string `json:"transcriptLanguages,omitempty"`
+	Url                 string    `json:"url"`
+	ViewsCount          *int64    `json:"viewsCount,omitempty"`
+}
+
+// SocialInstagramPostSearchResult defines model for SocialInstagramPostSearchResult.
+type SocialInstagramPostSearchResult struct {
+	NextOffset *int32                `json:"nextOffset,omitempty"`
+	NumResults int64                 `json:"numResults"`
+	Results    []SocialInstagramPost `json:"results"`
+	Status     int32                 `json:"status"`
+}
 
 // SocialLinkedInFeedPost An item of a LinkedIn person's activity or a company's posts.
 type SocialLinkedInFeedPost struct {
@@ -4424,6 +4966,67 @@ type SocialLinkedInPostSearchResult struct {
 	Status     int32                `json:"status"`
 }
 
+// SocialPodcast defines model for SocialPodcast.
+type SocialPodcast struct {
+	Id   string  `json:"id"`
+	Name *string `json:"name,omitempty"`
+	Url  *string `json:"url,omitempty"`
+}
+
+// SocialPodcastEpisode A podcast episode. Transcripts are not included.
+type SocialPodcastEpisode struct {
+	AppleUrl    *string   `json:"appleUrl,omitempty"`
+	AudioUrl    *string   `json:"audioUrl,omitempty"`
+	DurationSec *int32    `json:"durationSec,omitempty"`
+	Guests      *[]string `json:"guests,omitempty"`
+
+	// Highlights Fragments of the episode that match the query.
+	Highlights *[]SocialPodcastEpisodeHighlight `json:"highlights,omitempty"`
+	Hosts      *[]string                        `json:"hosts,omitempty"`
+	Id         string                           `json:"id"`
+	ImageUrl   *string                          `json:"imageUrl,omitempty"`
+	Podcast    *SocialPodcast                   `json:"podcast,omitempty"`
+	PostedAt   *time.Time                       `json:"postedAt,omitempty"`
+	SpotifyUrl *string                          `json:"spotifyUrl,omitempty"`
+
+	// Summary Short AI-generated summary of the episode.
+	Summary *string `json:"summary,omitempty"`
+	Title   *string `json:"title,omitempty"`
+
+	// Url Link to the episode, usually its audio file or permalink.
+	Url        *string `json:"url,omitempty"`
+	YoutubeUrl *string `json:"youtubeUrl,omitempty"`
+}
+
+// SocialPodcastEpisodeHighlight Fragments of the episode that match the query.
+type SocialPodcastEpisodeHighlight struct {
+	// Field Episode field the fragment comes from.
+	Field SocialPodcastEpisodeHighlightField `json:"field"`
+	Text  string                             `json:"text"`
+}
+
+// SocialPodcastEpisodeHighlightField Episode field the fragment comes from.
+type SocialPodcastEpisodeHighlightField string
+
+// SocialPodcastEpisodeSearchResult defines model for SocialPodcastEpisodeSearchResult.
+type SocialPodcastEpisodeSearchResult struct {
+	NextPage   *int32                 `json:"nextPage,omitempty"`
+	NumResults int64                  `json:"numResults"`
+	Results    []SocialPodcastEpisode `json:"results"`
+	Status     int32                  `json:"status"`
+}
+
+// SocialQueryValue Single search query string, or an OR-unioned list of up to 10 query strings.
+type SocialQueryValue struct {
+	union json.RawMessage
+}
+
+// SocialQueryValue0 defines model for SocialQueryValue.0.
+type SocialQueryValue0 = string
+
+// SocialQueryValue1 defines model for SocialQueryValue.1.
+type SocialQueryValue1 = []string
+
 // SocialRedditPost A Reddit post.
 type SocialRedditPost struct {
 	Archived  *bool      `json:"archived,omitempty"`
@@ -4470,6 +5073,58 @@ type SocialRedditPostSearchResult struct {
 	Status     int32              `json:"status"`
 }
 
+// SocialTikTokPost An TikTok post found by keyword search.
+type SocialTikTokPost struct {
+	AudioAuthor   *string  `json:"audioAuthor,omitempty"`
+	AudioTitle    *string  `json:"audioTitle,omitempty"`
+	Caption       *string  `json:"caption,omitempty"`
+	CommentsCount *int64   `json:"commentsCount,omitempty"`
+	Hashtags      []string `json:"hashtags"`
+	Id            string   `json:"id"`
+	LikesCount    *int64   `json:"likesCount,omitempty"`
+
+	// MatchedFields Fields where the search keywords matched (`caption`, `transcript`, `onScreenText`, `hashtags`). Populated on keyword searches.
+	MatchedFields *[]string `json:"matchedFields,omitempty"`
+
+	// MatchedSnippets Short text excerpts showing where the search keywords matched, prefixed with the matching field name (for example `onScreenText: ...`). Populated on keyword searches.
+	MatchedSnippets *[]string `json:"matchedSnippets,omitempty"`
+
+	// MixedLanguage True when the transcript contains meaningful text in more than one language/script.
+	MixedLanguage *bool `json:"mixedLanguage,omitempty"`
+
+	// OnScreenText Text detected on screen, deduplicated and capped at 20 entries.
+	OnScreenText []string `json:"onScreenText"`
+
+	// PlatformId TikTok numeric ID of the post.
+	PlatformId string `json:"platformId"`
+
+	// PlatformType `video` or `photo`.
+	PlatformType          *string   `json:"platformType,omitempty"`
+	ProfileDisplayName    *string   `json:"profileDisplayName,omitempty"`
+	ProfileFollowersCount *int64    `json:"profileFollowersCount,omitempty"`
+	ProfileHandle         *string   `json:"profileHandle,omitempty"`
+	ProfileVerified       *bool     `json:"profileVerified,omitempty"`
+	PublishedAt           time.Time `json:"publishedAt"`
+	SharesCount           *int64    `json:"sharesCount,omitempty"`
+	ThumbnailUrl          *string   `json:"thumbnailUrl,omitempty"`
+
+	// Transcript Transcript of the post's media, joined with newlines.
+	Transcript *string `json:"transcript,omitempty"`
+
+	// TranscriptLanguages Detected language codes (ISO 639-1, script-derived) present in the cleaned transcript, ordered by prevalence.
+	TranscriptLanguages *[]string `json:"transcriptLanguages,omitempty"`
+	Url                 string    `json:"url"`
+	ViewsCount          *int64    `json:"viewsCount,omitempty"`
+}
+
+// SocialTikTokPostSearchResult defines model for SocialTikTokPostSearchResult.
+type SocialTikTokPostSearchResult struct {
+	NextOffset *int32             `json:"nextOffset,omitempty"`
+	NumResults int64              `json:"numResults"`
+	Results    []SocialTikTokPost `json:"results"`
+	Status     int32              `json:"status"`
+}
+
 // SocialXPost A post on X (Twitter).
 type SocialXPost struct {
 	Author    SocialXPostAuthor `json:"author"`
@@ -4506,6 +5161,45 @@ type SocialXPostSearchResult struct {
 	NumResults int64         `json:"numResults"`
 	Results    []SocialXPost `json:"results"`
 	Status     int32         `json:"status"`
+}
+
+// SocialYoutubeChannel defines model for SocialYoutubeChannel.
+type SocialYoutubeChannel struct {
+	// Handle Channel handle without the `@`.
+	Handle *string `json:"handle,omitempty"`
+	Id     string  `json:"id"`
+	Name   *string `json:"name,omitempty"`
+	Url    *string `json:"url,omitempty"`
+}
+
+// SocialYoutubeVideo A YouTube video or Short. Transcripts are not included.
+type SocialYoutubeVideo struct {
+	Channel *SocialYoutubeChannel `json:"channel,omitempty"`
+
+	// Description Full description, including chapter timestamps. Absent for Shorts.
+	Description *string `json:"description,omitempty"`
+	DurationSec *int32  `json:"durationSec,omitempty"`
+	Id          string  `json:"id"`
+	IsShort     bool    `json:"isShort"`
+	LikeCount   *int64  `json:"likeCount,omitempty"`
+
+	// PublishedAt Exact publish time. Absent for Shorts.
+	PublishedAt *time.Time `json:"publishedAt,omitempty"`
+
+	// PublishedTimeText Relative publish time as shown by YouTube, for example `3 hours ago`.
+	PublishedTimeText *string `json:"publishedTimeText,omitempty"`
+	ThumbnailUrl      *string `json:"thumbnailUrl,omitempty"`
+	Title             *string `json:"title,omitempty"`
+	Url               string  `json:"url"`
+	ViewCount         *int64  `json:"viewCount,omitempty"`
+}
+
+// SocialYoutubeVideoSearchResult defines model for SocialYoutubeVideoSearchResult.
+type SocialYoutubeVideoSearchResult struct {
+	NextCursor *string              `json:"nextCursor,omitempty"`
+	NumResults int64                `json:"numResults"`
+	Results    []SocialYoutubeVideo `json:"results"`
+	Status     int32                `json:"status"`
 }
 
 // Source defines model for Source.
@@ -4856,28 +5550,32 @@ type UrlSpecType string
 
 // WatchlistCompany Updated list of companies to include in the watchlist
 type WatchlistCompany struct {
-	Aliases       *[]string `json:"aliases,omitempty"`
-	Description   *string   `json:"description,omitempty"`
-	Domain        *string   `json:"domain,omitempty"`
-	Id            *string   `json:"id,omitempty"`
-	LinkedInQuery *string   `json:"linkedInQuery,omitempty"`
-	Name          *string   `json:"name,omitempty"`
-	Query         *string   `json:"query,omitempty"`
-	RedditQuery   *string   `json:"redditQuery,omitempty"`
-	XQuery        *string   `json:"xQuery,omitempty"`
+	Aliases        *[]string `json:"aliases,omitempty"`
+	Description    *string   `json:"description,omitempty"`
+	Domain         *string   `json:"domain,omitempty"`
+	Id             *string   `json:"id,omitempty"`
+	InstagramQuery *string   `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *string   `json:"linkedInQuery,omitempty"`
+	Name           *string   `json:"name,omitempty"`
+	Query          *string   `json:"query,omitempty"`
+	RedditQuery    *string   `json:"redditQuery,omitempty"`
+	TiktokQuery    *string   `json:"tiktokQuery,omitempty"`
+	XQuery         *string   `json:"xQuery,omitempty"`
 }
 
 // WatchlistCompanyDto Companies included in the watchlist.
 type WatchlistCompanyDto struct {
-	Aliases       *[]string `json:"aliases,omitempty"`
-	Description   *string   `json:"description,omitempty"`
-	Domain        *string   `json:"domain,omitempty"`
-	Id            *string   `json:"id,omitempty"`
-	LinkedInQuery *string   `json:"linkedInQuery,omitempty"`
-	Name          *string   `json:"name,omitempty"`
-	Query         *string   `json:"query,omitempty"`
-	RedditQuery   *string   `json:"redditQuery,omitempty"`
-	XQuery        *string   `json:"xQuery,omitempty"`
+	Aliases        *[]string `json:"aliases,omitempty"`
+	Description    *string   `json:"description,omitempty"`
+	Domain         *string   `json:"domain,omitempty"`
+	Id             *string   `json:"id,omitempty"`
+	InstagramQuery *string   `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *string   `json:"linkedInQuery,omitempty"`
+	Name           *string   `json:"name,omitempty"`
+	Query          *string   `json:"query,omitempty"`
+	RedditQuery    *string   `json:"redditQuery,omitempty"`
+	TiktokQuery    *string   `json:"tiktokQuery,omitempty"`
+	XQuery         *string   `json:"xQuery,omitempty"`
 }
 
 // WatchlistDto Watchlist of people and companies for use with monitors.
@@ -4926,26 +5624,30 @@ type WatchlistListResult struct {
 
 // WatchlistPerson Updated list of people to include in the watchlist
 type WatchlistPerson struct {
-	Aliases       *[]string `json:"aliases,omitempty"`
-	Description   *string   `json:"description,omitempty"`
-	LinkedInQuery *string   `json:"linkedInQuery,omitempty"`
-	Name          *string   `json:"name,omitempty"`
-	Query         *string   `json:"query,omitempty"`
-	RedditQuery   *string   `json:"redditQuery,omitempty"`
-	WikidataId    *string   `json:"wikidataId,omitempty"`
-	XQuery        *string   `json:"xQuery,omitempty"`
+	Aliases        *[]string `json:"aliases,omitempty"`
+	Description    *string   `json:"description,omitempty"`
+	InstagramQuery *string   `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *string   `json:"linkedInQuery,omitempty"`
+	Name           *string   `json:"name,omitempty"`
+	Query          *string   `json:"query,omitempty"`
+	RedditQuery    *string   `json:"redditQuery,omitempty"`
+	TiktokQuery    *string   `json:"tiktokQuery,omitempty"`
+	WikidataId     *string   `json:"wikidataId,omitempty"`
+	XQuery         *string   `json:"xQuery,omitempty"`
 }
 
 // WatchlistPersonDto People included in the watchlist.
 type WatchlistPersonDto struct {
-	Aliases       *[]string `json:"aliases,omitempty"`
-	Description   *string   `json:"description,omitempty"`
-	LinkedInQuery *string   `json:"linkedInQuery,omitempty"`
-	Name          *string   `json:"name,omitempty"`
-	Query         *string   `json:"query,omitempty"`
-	RedditQuery   *string   `json:"redditQuery,omitempty"`
-	WikidataId    *string   `json:"wikidataId,omitempty"`
-	XQuery        *string   `json:"xQuery,omitempty"`
+	Aliases        *[]string `json:"aliases,omitempty"`
+	Description    *string   `json:"description,omitempty"`
+	InstagramQuery *string   `json:"instagramQuery,omitempty"`
+	LinkedInQuery  *string   `json:"linkedInQuery,omitempty"`
+	Name           *string   `json:"name,omitempty"`
+	Query          *string   `json:"query,omitempty"`
+	RedditQuery    *string   `json:"redditQuery,omitempty"`
+	TiktokQuery    *string   `json:"tiktokQuery,omitempty"`
+	WikidataId     *string   `json:"wikidataId,omitempty"`
+	XQuery         *string   `json:"xQuery,omitempty"`
 }
 
 // WatchlistResolveResult Resolved watchlists response.
@@ -5885,6 +6587,60 @@ type SearchPeopleParams struct {
 	Size *int32 `form:"size,omitempty" json:"size,omitempty"`
 }
 
+// SearchInstagramPostsParams defines parameters for SearchInstagramPosts.
+type SearchInstagramPostsParams struct {
+	// Keywords Keywords to search for, up to 20 values of up to 100 characters. Required unless `handles` is provided. A post matches when it matches any keyword in the selected `searchFields`.
+	Keywords *[]string `form:"keywords,omitempty" json:"keywords,omitempty"`
+
+	// MatchMode `ALL_WORDS` matches posts containing all the words of a keyword, in any order. `EXACT_PHRASE` matches the keyword as a phrase.
+	MatchMode SearchInstagramPostsParamsMatchMode `form:"matchMode" json:"matchMode"`
+
+	// Handles Only return posts published by these exact account handles (without `@`, up to 250). May be used without `keywords`.
+	Handles *[]string `form:"handles,omitempty" json:"handles,omitempty"`
+
+	// ExcludeHandles Exclude posts published by these account handles (without `@`, up to 250).
+	ExcludeHandles *[]string `form:"excludeHandles,omitempty" json:"excludeHandles,omitempty"`
+
+	// Language Optional two-letter ISO 639-1 language code (e.g. `ja`, `ko`, `en`) matching either caption or spoken transcript language.
+	Language *string `form:"language,omitempty" json:"language,omitempty"`
+
+	// Country Optional two-letter ISO 3166-1 alpha-2 country code (e.g. `JP`, `KR`, `US`) matching tagged post location.
+	Country *string `form:"country,omitempty" json:"country,omitempty"`
+
+	// SearchFields Which fields to match `keywords` and `excludeKeywords` against. Defaults to all fields (`CAPTION`, `TRANSCRIPT`, `ON_SCREEN_TEXT`, `HASHTAGS`).
+	SearchFields *[]SearchInstagramPostsParamsSearchFields `form:"searchFields,omitempty" json:"searchFields,omitempty"`
+
+	// ExcludeKeywords Exclude posts containing any of these exact phrases (up to 20 values) in the selected `searchFields`.
+	ExcludeKeywords *[]string `form:"excludeKeywords,omitempty" json:"excludeKeywords,omitempty"`
+
+	// ExcludeLinkOnlyMatches When true, drops posts whose keywords only appear inside URLs in the caption (for example bio/social links) rather than in the post text, transcript, on-screen text, or hashtags. Defaults to `false`.
+	ExcludeLinkOnlyMatches *bool `form:"excludeLinkOnlyMatches,omitempty" json:"excludeLinkOnlyMatches,omitempty"`
+
+	// Sort Result ordering: `PUBLISHED_AT` (default, newest first), `VIEWS`, `LIKES`, or `FOLLOWERS`.
+	Sort SearchInstagramPostsParamsSort `form:"sort" json:"sort"`
+
+	// From Only return posts published at or after this ISO 8601 date or time.
+	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Only return posts published at or before this ISO 8601 date or time.
+	To *time.Time `form:"to,omitempty" json:"to,omitempty"`
+
+	// Offset Number of posts to skip. Use `nextOffset` from the previous page.
+	Offset *int32 `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Limit Maximum number of posts to return.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// SearchInstagramPostsParamsMatchMode defines parameters for SearchInstagramPosts.
+type SearchInstagramPostsParamsMatchMode string
+
+// SearchInstagramPostsParamsSearchFields defines parameters for SearchInstagramPosts.
+type SearchInstagramPostsParamsSearchFields string
+
+// SearchInstagramPostsParamsSort defines parameters for SearchInstagramPosts.
+type SearchInstagramPostsParamsSort string
+
 // GetLinkedinCompanyPostsParams defines parameters for GetLinkedinCompanyPosts.
 type GetLinkedinCompanyPostsParams struct {
 	// Url LinkedIn company page URL, e.g. `https://www.linkedin.com/company/microsoft`.
@@ -5945,6 +6701,51 @@ type SearchLinkedinPostsParamsDatePosted string
 // SearchLinkedinPostsParamsContentType defines parameters for SearchLinkedinPosts.
 type SearchLinkedinPostsParamsContentType string
 
+// SearchPodcastEpisodesParams defines parameters for SearchPodcastEpisodes.
+type SearchPodcastEpisodesParams struct {
+	// Q Search query over episode transcripts, titles and descriptions. Supports `AND`, `OR`, `NOT`, quoted phrases, proximity (`"solar energy"~5`) and trailing wildcards (`energ*`). At most 50 terms.
+	Q string `form:"q" json:"q"`
+
+	// From Only episodes published at or after this time, in ISO 8601 format.
+	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Only episodes published before this time, in ISO 8601 format.
+	To *time.Time `form:"to,omitempty" json:"to,omitempty"`
+
+	// Language Podcast language as an ISO 639-1 code, for example `en`.
+	Language *string `form:"language,omitempty" json:"language,omitempty"`
+
+	// PodcastIds Only episodes of these podcasts, by podcast ID.
+	PodcastIds *[]string `form:"podcastIds,omitempty" json:"podcastIds,omitempty"`
+
+	// CategoryIds Only episodes in these categories, by category ID.
+	CategoryIds *[]string `form:"categoryIds,omitempty" json:"categoryIds,omitempty"`
+
+	// MinDurationSec Minimum episode duration, in seconds.
+	MinDurationSec *int32 `form:"minDurationSec,omitempty" json:"minDurationSec,omitempty"`
+
+	// SearchFields Fields to search (`TRANSCRIPTION`, `TITLE`, `DESCRIPTION`). Defaults to all fields.
+	SearchFields *[]SearchPodcastEpisodesParamsSearchFields `form:"searchFields,omitempty" json:"searchFields,omitempty"`
+
+	// HasGuests Filter by guest presence: `true` for episodes with guests, `false` for solo/host-only episodes. Omit for all.
+	HasGuests *bool `form:"hasGuests,omitempty" json:"hasGuests,omitempty"`
+
+	// HasSponsors Filter by sponsor presence: `true` for sponsored episodes, `false` for unsponsored episodes. Omit for all.
+	HasSponsors *bool `form:"hasSponsors,omitempty" json:"hasSponsors,omitempty"`
+
+	// Sort Sort order of the results. Defaults to `POSTED_AT`, newest first.
+	Sort *SearchPodcastEpisodesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Page `nextPage` from the previous page. Starts at 1.
+	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
+}
+
+// SearchPodcastEpisodesParamsSearchFields defines parameters for SearchPodcastEpisodes.
+type SearchPodcastEpisodesParamsSearchFields string
+
+// SearchPodcastEpisodesParamsSort defines parameters for SearchPodcastEpisodes.
+type SearchPodcastEpisodesParamsSort string
+
 // SearchRedditPostsParams defines parameters for SearchRedditPosts.
 type SearchRedditPostsParams struct {
 	// Q Search query.
@@ -5969,12 +6770,66 @@ type SearchRedditPostsParamsSort string
 // SearchRedditPostsParamsTime defines parameters for SearchRedditPosts.
 type SearchRedditPostsParamsTime string
 
+// SearchTiktokPostsParams defines parameters for SearchTiktokPosts.
+type SearchTiktokPostsParams struct {
+	// Keywords Keywords to search for, up to 20 values of up to 100 characters. Required unless `handles` is provided. A post matches when it matches any keyword in the selected `searchFields`.
+	Keywords *[]string `form:"keywords,omitempty" json:"keywords,omitempty"`
+
+	// MatchMode `ALL_WORDS` matches posts containing all the words of a keyword, in any order. `EXACT_PHRASE` matches the keyword as a phrase.
+	MatchMode SearchTiktokPostsParamsMatchMode `form:"matchMode" json:"matchMode"`
+
+	// Handles Only return posts published by these exact account handles (without `@`, up to 250). May be used without `keywords`.
+	Handles *[]string `form:"handles,omitempty" json:"handles,omitempty"`
+
+	// ExcludeHandles Exclude posts published by these account handles (without `@`, up to 250).
+	ExcludeHandles *[]string `form:"excludeHandles,omitempty" json:"excludeHandles,omitempty"`
+
+	// Language Optional two-letter ISO 639-1 language code (e.g. `ja`, `ko`, `en`) matching either caption or spoken transcript language.
+	Language *string `form:"language,omitempty" json:"language,omitempty"`
+
+	// Country Optional two-letter ISO 3166-1 alpha-2 country code (e.g. `JP`, `KR`, `US`) matching tagged post location.
+	Country *string `form:"country,omitempty" json:"country,omitempty"`
+
+	// SearchFields Which fields to match `keywords` and `excludeKeywords` against. Defaults to all fields (`CAPTION`, `TRANSCRIPT`, `ON_SCREEN_TEXT`, `HASHTAGS`).
+	SearchFields *[]SearchTiktokPostsParamsSearchFields `form:"searchFields,omitempty" json:"searchFields,omitempty"`
+
+	// ExcludeKeywords Exclude posts containing any of these exact phrases (up to 20 values) in the selected `searchFields`.
+	ExcludeKeywords *[]string `form:"excludeKeywords,omitempty" json:"excludeKeywords,omitempty"`
+
+	// ExcludeLinkOnlyMatches When true, drops posts whose keywords only appear inside URLs in the caption (for example bio/social links) rather than in the post text, transcript, on-screen text, or hashtags. Defaults to `false`.
+	ExcludeLinkOnlyMatches *bool `form:"excludeLinkOnlyMatches,omitempty" json:"excludeLinkOnlyMatches,omitempty"`
+
+	// Sort Result ordering: `PUBLISHED_AT` (default, newest first), `VIEWS`, `LIKES`, or `FOLLOWERS`.
+	Sort SearchTiktokPostsParamsSort `form:"sort" json:"sort"`
+
+	// From Only return posts published at or after this ISO 8601 date or time.
+	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Only return posts published at or before this ISO 8601 date or time.
+	To *time.Time `form:"to,omitempty" json:"to,omitempty"`
+
+	// Offset Number of posts to skip. Use `nextOffset` from the previous page.
+	Offset *int32 `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Limit Maximum number of posts to return.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// SearchTiktokPostsParamsMatchMode defines parameters for SearchTiktokPosts.
+type SearchTiktokPostsParamsMatchMode string
+
+// SearchTiktokPostsParamsSearchFields defines parameters for SearchTiktokPosts.
+type SearchTiktokPostsParamsSearchFields string
+
+// SearchTiktokPostsParamsSort defines parameters for SearchTiktokPosts.
+type SearchTiktokPostsParamsSort string
+
 // SearchXPostsParams defines parameters for SearchXPosts.
 type SearchXPostsParams struct {
 	// Q Search query. Supports X search operators, e.g. `from:perigon`, `#ai` or `"exact phrase"`.
 	Q string `form:"q" json:"q"`
 
-	// SearchType Which posts to return: top, latest or media posts.
+	// SearchType Which posts to return: `TOP`, `LATEST` or `MEDIA`. Use `LATEST` when filtering by `since:`/`until:` date windows or `from:` account lists, as X's `TOP` mode may ignore `until:` and include recommended posts.
 	SearchType SearchXPostsParamsSearchType `form:"searchType" json:"searchType"`
 
 	// Cursor `nextCursor` from the previous page.
@@ -5983,6 +6838,66 @@ type SearchXPostsParams struct {
 
 // SearchXPostsParamsSearchType defines parameters for SearchXPosts.
 type SearchXPostsParamsSearchType string
+
+// GetYoutubeChannelVideosParams defines parameters for GetYoutubeChannelVideos.
+type GetYoutubeChannelVideosParams struct {
+	// Handle YouTube channel handle (with or without `@`, e.g. `ThePatMcAfeeShow`). Required unless `channelId` is provided.
+	Handle *string `form:"handle,omitempty" json:"handle,omitempty"`
+
+	// ChannelId YouTube channel ID (e.g. `UC-9-kyTW8ZkZNDHQJ6FgpwQ`). Required unless `handle` is provided.
+	ChannelId *string `form:"channelId,omitempty" json:"channelId,omitempty"`
+
+	// Sort Sort order of the channel's videos. Defaults to `LATEST`.
+	Sort *GetYoutubeChannelVideosParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Cursor `nextCursor` from the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// GetYoutubeChannelVideosParamsSort defines parameters for GetYoutubeChannelVideos.
+type GetYoutubeChannelVideosParamsSort string
+
+// SearchYoutubeVideosParams defines parameters for SearchYoutubeVideos.
+type SearchYoutubeVideosParams struct {
+	// Q Search query in YouTube search syntax: terms and quoted phrases, `OR`, `-term` and `intitle:`.
+	Q string `form:"q" json:"q"`
+
+	// UploadDate Only return videos uploaded within this window. Defaults to any time.
+	UploadDate *SearchYoutubeVideosParamsUploadDate `form:"uploadDate,omitempty" json:"uploadDate,omitempty"`
+
+	// From Only return videos published at or after this ISO 8601 date or time. Uses YouTube's `after:` operator and post-filters on exact `publishedAt` (applies to `VIDEOS`; `SHORTS` lack exact publish dates).
+	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Only return videos published at or before this ISO 8601 date or time. Uses YouTube's `before:` operator and post-filters on exact `publishedAt` (applies to `VIDEOS`; `SHORTS` lack exact publish dates).
+	To *time.Time `form:"to,omitempty" json:"to,omitempty"`
+
+	// Sort Sort order of the results. Defaults to `RELEVANCE`. YouTube search can't sort by upload date.
+	Sort *SearchYoutubeVideosParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Type `VIDEOS` (default) returns regular videos with exact publish dates and full descriptions. `SHORTS` returns Shorts with only id, title, URL and view count.
+	Type *SearchYoutubeVideosParamsType `form:"type,omitempty" json:"type,omitempty"`
+
+	// Region Optional two-letter ISO 3166-1 alpha-2 country code (e.g. `US`, `KR`, `JP`) to localize YouTube search results.
+	Region *string `form:"region,omitempty" json:"region,omitempty"`
+
+	// Duration Optional video length filter (`UNDER_3_MIN`, `BETWEEN_3_AND_20_MIN`, `OVER_20_MIN`). Applies to `VIDEOS` only; ignored for `SHORTS`.
+	Duration *SearchYoutubeVideosParamsDuration `form:"duration,omitempty" json:"duration,omitempty"`
+
+	// Cursor `nextCursor` from the previous page.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// SearchYoutubeVideosParamsUploadDate defines parameters for SearchYoutubeVideos.
+type SearchYoutubeVideosParamsUploadDate string
+
+// SearchYoutubeVideosParamsSort defines parameters for SearchYoutubeVideos.
+type SearchYoutubeVideosParamsSort string
+
+// SearchYoutubeVideosParamsType defines parameters for SearchYoutubeVideos.
+type SearchYoutubeVideosParamsType string
+
+// SearchYoutubeVideosParamsDuration defines parameters for SearchYoutubeVideos.
+type SearchYoutubeVideosParamsDuration string
 
 // SearchSourcesParams defines parameters for SearchSources.
 type SearchSourcesParams struct {
@@ -6118,7 +7033,7 @@ type SearchStoriesParams struct {
 	// MinUniqueSources Integer. Specifies the minimum number of unique sources required for a story to appear in results. Higher values return more significant stories covered by multiple publications. Default is 3.
 	MinUniqueSources *int32 `form:"minUniqueSources,omitempty" json:"minUniqueSources,omitempty"`
 
-	// MinSourceDiversity Float. Minimum ratio of unique sources to unique articles (uniqueSources / uniqueCount). Filters out stories dominated by a single publisher. For example, a value of 0.05 requires at least 1 unique source per 20 articles. Not applied by default.
+	// MinSourceDiversity Float. Minimum ratio of unique sources to total articles including reprints (uniqueSourcesCount / totalCount). Filters out stories dominated by a single publisher. For example, a value of 0.05 requires at least 1 unique source per 20 articles. Not applied by default.
 	MinSourceDiversity *float32 `form:"minSourceDiversity,omitempty" json:"minSourceDiversity,omitempty"`
 
 	// PersonWikidataId String Array. Filter stories by Wikidata IDs of top mentioned people. Returns stories where these individuals appear prominently. Refer to the /people endpoint for a complete list of tracked individuals.
@@ -6292,7 +7207,7 @@ type GetStoryCountsParams struct {
 	// MinUniqueSources Integer. Specifies the minimum number of unique sources required for a story to appear in results. Higher values return more significant stories covered by multiple publications. Default is 3.
 	MinUniqueSources *int32 `form:"minUniqueSources,omitempty" json:"minUniqueSources,omitempty"`
 
-	// MinSourceDiversity Float. Minimum ratio of unique sources to unique articles (uniqueSources / uniqueCount). Filters out stories dominated by a single publisher. For example, a value of 0.05 requires at least 1 unique source per 20 articles. Not applied by default.
+	// MinSourceDiversity Float. Minimum ratio of unique sources to total articles including reprints (uniqueSourcesCount / totalCount). Filters out stories dominated by a single publisher. For example, a value of 0.05 requires at least 1 unique source per 20 articles. Not applied by default.
 	MinSourceDiversity *float32 `form:"minSourceDiversity,omitempty" json:"minSourceDiversity,omitempty"`
 
 	// PersonWikidataId String Array. Filter stories by Wikidata IDs of top mentioned people. Returns stories where these individuals appear prominently. Refer to the /people endpoint for a complete list of tracked individuals.
@@ -6361,7 +7276,7 @@ type GetStoryCountsParams struct {
 	// ShowDuplicates Boolean. Stories are deduplicated by default. If a story is deduplicated, all future articles are merged into the original story. duplicateOf field contains the original cluster Id. When showDuplicates=true, all stories are shown.
 	ShowDuplicates *bool `form:"showDuplicates,omitempty" json:"showDuplicates,omitempty"`
 
-	// SplitBy Time interval used to group story counts. Accepts hour, day, week, or month and defaults to month.
+	// SplitBy Time interval used to group story counts. Accepts hour, day, week, or month and defaults to month. Use none to return a single total count, without a date, for the whole range.
 	SplitBy GetStoryCountsParamsSplitBy `form:"splitBy" json:"splitBy"`
 
 	// TimeZone IANA time zone used to align interval buckets (e.g. America/Chicago). Defaults to UTC. Applies to intervalArticleCounts.
@@ -6794,6 +7709,776 @@ type VectorSearchArticlesJSONRequestBody = ArticleSearchParams
 // VectorSearchWikipediaJSONRequestBody defines body for VectorSearchWikipedia for application/json ContentType.
 type VectorSearchWikipediaJSONRequestBody = WikipediaSearchParams
 
+// AsBooleanSpec returns the union data inside the ArrayElementSpec as a BooleanSpec
+func (t ArrayElementSpec) AsBooleanSpec() (BooleanSpec, error) {
+	var body BooleanSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBooleanSpec overwrites any union data inside the ArrayElementSpec as the provided BooleanSpec
+func (t *ArrayElementSpec) FromBooleanSpec(v BooleanSpec) error {
+	t.Type = "BOOLEAN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
+	t.union = b
+	return err
+}
+
+// MergeBooleanSpec performs a merge with any union data inside the ArrayElementSpec, using the provided BooleanSpec
+func (t *ArrayElementSpec) MergeBooleanSpec(v BooleanSpec) error {
+	t.Type = "BOOLEAN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDateSpec returns the union data inside the ArrayElementSpec as a DateSpec
+func (t ArrayElementSpec) AsDateSpec() (DateSpec, error) {
+	var body DateSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDateSpec overwrites any union data inside the ArrayElementSpec as the provided DateSpec
+func (t *ArrayElementSpec) FromDateSpec(v DateSpec) error {
+	t.Type = "DATE"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
+	t.union = b
+	return err
+}
+
+// MergeDateSpec performs a merge with any union data inside the ArrayElementSpec, using the provided DateSpec
+func (t *ArrayElementSpec) MergeDateSpec(v DateSpec) error {
+	t.Type = "DATE"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDatetimeSpec returns the union data inside the ArrayElementSpec as a DatetimeSpec
+func (t ArrayElementSpec) AsDatetimeSpec() (DatetimeSpec, error) {
+	var body DatetimeSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDatetimeSpec overwrites any union data inside the ArrayElementSpec as the provided DatetimeSpec
+func (t *ArrayElementSpec) FromDatetimeSpec(v DatetimeSpec) error {
+	t.Type = "DATETIME"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
+	t.union = b
+	return err
+}
+
+// MergeDatetimeSpec performs a merge with any union data inside the ArrayElementSpec, using the provided DatetimeSpec
+func (t *ArrayElementSpec) MergeDatetimeSpec(v DatetimeSpec) error {
+	t.Type = "DATETIME"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEnumSpec returns the union data inside the ArrayElementSpec as a EnumSpec
+func (t ArrayElementSpec) AsEnumSpec() (EnumSpec, error) {
+	var body EnumSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEnumSpec overwrites any union data inside the ArrayElementSpec as the provided EnumSpec
+func (t *ArrayElementSpec) FromEnumSpec(v EnumSpec) error {
+	t.Type = "ENUM"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
+	t.union = b
+	return err
+}
+
+// MergeEnumSpec performs a merge with any union data inside the ArrayElementSpec, using the provided EnumSpec
+func (t *ArrayElementSpec) MergeEnumSpec(v EnumSpec) error {
+	t.Type = "ENUM"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIntegerProperty returns the union data inside the ArrayElementSpec as a IntegerProperty
+func (t ArrayElementSpec) AsIntegerProperty() (IntegerProperty, error) {
+	var body IntegerProperty
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIntegerProperty overwrites any union data inside the ArrayElementSpec as the provided IntegerProperty
+func (t *ArrayElementSpec) FromIntegerProperty(v IntegerProperty) error {
+	t.Type = "INTEGER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
+	t.union = b
+	return err
+}
+
+// MergeIntegerProperty performs a merge with any union data inside the ArrayElementSpec, using the provided IntegerProperty
+func (t *ArrayElementSpec) MergeIntegerProperty(v IntegerProperty) error {
+	t.Type = "INTEGER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNumberProperty returns the union data inside the ArrayElementSpec as a NumberProperty
+func (t ArrayElementSpec) AsNumberProperty() (NumberProperty, error) {
+	var body NumberProperty
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNumberProperty overwrites any union data inside the ArrayElementSpec as the provided NumberProperty
+func (t *ArrayElementSpec) FromNumberProperty(v NumberProperty) error {
+	t.Type = "NUMBER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
+	t.union = b
+	return err
+}
+
+// MergeNumberProperty performs a merge with any union data inside the ArrayElementSpec, using the provided NumberProperty
+func (t *ArrayElementSpec) MergeNumberProperty(v NumberProperty) error {
+	t.Type = "NUMBER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsObjectSpec returns the union data inside the ArrayElementSpec as a ObjectSpec
+func (t ArrayElementSpec) AsObjectSpec() (ObjectSpec, error) {
+	var body ObjectSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromObjectSpec overwrites any union data inside the ArrayElementSpec as the provided ObjectSpec
+func (t *ArrayElementSpec) FromObjectSpec(v ObjectSpec) error {
+	t.Type = "OBJECT"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OBJECT"}`))
+	t.union = b
+	return err
+}
+
+// MergeObjectSpec performs a merge with any union data inside the ArrayElementSpec, using the provided ObjectSpec
+func (t *ArrayElementSpec) MergeObjectSpec(v ObjectSpec) error {
+	t.Type = "OBJECT"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OBJECT"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStringSpec returns the union data inside the ArrayElementSpec as a StringSpec
+func (t ArrayElementSpec) AsStringSpec() (StringSpec, error) {
+	var body StringSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStringSpec overwrites any union data inside the ArrayElementSpec as the provided StringSpec
+func (t *ArrayElementSpec) FromStringSpec(v StringSpec) error {
+	t.Type = "STRING"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
+	t.union = b
+	return err
+}
+
+// MergeStringSpec performs a merge with any union data inside the ArrayElementSpec, using the provided StringSpec
+func (t *ArrayElementSpec) MergeStringSpec(v StringSpec) error {
+	t.Type = "STRING"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUrlSpec returns the union data inside the ArrayElementSpec as a UrlSpec
+func (t ArrayElementSpec) AsUrlSpec() (UrlSpec, error) {
+	var body UrlSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUrlSpec overwrites any union data inside the ArrayElementSpec as the provided UrlSpec
+func (t *ArrayElementSpec) FromUrlSpec(v UrlSpec) error {
+	t.Type = "URL"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
+	t.union = b
+	return err
+}
+
+// MergeUrlSpec performs a merge with any union data inside the ArrayElementSpec, using the provided UrlSpec
+func (t *ArrayElementSpec) MergeUrlSpec(v UrlSpec) error {
+	t.Type = "URL"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ArrayElementSpec) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ArrayElementSpec) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "BOOLEAN":
+		return t.AsBooleanSpec()
+	case "DATE":
+		return t.AsDateSpec()
+	case "DATETIME":
+		return t.AsDatetimeSpec()
+	case "ENUM":
+		return t.AsEnumSpec()
+	case "INTEGER":
+		return t.AsIntegerProperty()
+	case "NUMBER":
+		return t.AsNumberProperty()
+	case "OBJECT":
+		return t.AsObjectSpec()
+	case "STRING":
+		return t.AsStringSpec()
+	case "URL":
+		return t.AsUrlSpec()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ArrayElementSpec) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *ArrayElementSpec) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsBooleanSpec returns the union data inside the PrimitiveSpec as a BooleanSpec
+func (t PrimitiveSpec) AsBooleanSpec() (BooleanSpec, error) {
+	var body BooleanSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBooleanSpec overwrites any union data inside the PrimitiveSpec as the provided BooleanSpec
+func (t *PrimitiveSpec) FromBooleanSpec(v BooleanSpec) error {
+	t.Type = "BOOLEAN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
+	t.union = b
+	return err
+}
+
+// MergeBooleanSpec performs a merge with any union data inside the PrimitiveSpec, using the provided BooleanSpec
+func (t *PrimitiveSpec) MergeBooleanSpec(v BooleanSpec) error {
+	t.Type = "BOOLEAN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDateSpec returns the union data inside the PrimitiveSpec as a DateSpec
+func (t PrimitiveSpec) AsDateSpec() (DateSpec, error) {
+	var body DateSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDateSpec overwrites any union data inside the PrimitiveSpec as the provided DateSpec
+func (t *PrimitiveSpec) FromDateSpec(v DateSpec) error {
+	t.Type = "DATE"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
+	t.union = b
+	return err
+}
+
+// MergeDateSpec performs a merge with any union data inside the PrimitiveSpec, using the provided DateSpec
+func (t *PrimitiveSpec) MergeDateSpec(v DateSpec) error {
+	t.Type = "DATE"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDatetimeSpec returns the union data inside the PrimitiveSpec as a DatetimeSpec
+func (t PrimitiveSpec) AsDatetimeSpec() (DatetimeSpec, error) {
+	var body DatetimeSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDatetimeSpec overwrites any union data inside the PrimitiveSpec as the provided DatetimeSpec
+func (t *PrimitiveSpec) FromDatetimeSpec(v DatetimeSpec) error {
+	t.Type = "DATETIME"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
+	t.union = b
+	return err
+}
+
+// MergeDatetimeSpec performs a merge with any union data inside the PrimitiveSpec, using the provided DatetimeSpec
+func (t *PrimitiveSpec) MergeDatetimeSpec(v DatetimeSpec) error {
+	t.Type = "DATETIME"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEnumSpec returns the union data inside the PrimitiveSpec as a EnumSpec
+func (t PrimitiveSpec) AsEnumSpec() (EnumSpec, error) {
+	var body EnumSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEnumSpec overwrites any union data inside the PrimitiveSpec as the provided EnumSpec
+func (t *PrimitiveSpec) FromEnumSpec(v EnumSpec) error {
+	t.Type = "ENUM"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
+	t.union = b
+	return err
+}
+
+// MergeEnumSpec performs a merge with any union data inside the PrimitiveSpec, using the provided EnumSpec
+func (t *PrimitiveSpec) MergeEnumSpec(v EnumSpec) error {
+	t.Type = "ENUM"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIntegerProperty returns the union data inside the PrimitiveSpec as a IntegerProperty
+func (t PrimitiveSpec) AsIntegerProperty() (IntegerProperty, error) {
+	var body IntegerProperty
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIntegerProperty overwrites any union data inside the PrimitiveSpec as the provided IntegerProperty
+func (t *PrimitiveSpec) FromIntegerProperty(v IntegerProperty) error {
+	t.Type = "INTEGER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
+	t.union = b
+	return err
+}
+
+// MergeIntegerProperty performs a merge with any union data inside the PrimitiveSpec, using the provided IntegerProperty
+func (t *PrimitiveSpec) MergeIntegerProperty(v IntegerProperty) error {
+	t.Type = "INTEGER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNumberProperty returns the union data inside the PrimitiveSpec as a NumberProperty
+func (t PrimitiveSpec) AsNumberProperty() (NumberProperty, error) {
+	var body NumberProperty
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNumberProperty overwrites any union data inside the PrimitiveSpec as the provided NumberProperty
+func (t *PrimitiveSpec) FromNumberProperty(v NumberProperty) error {
+	t.Type = "NUMBER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
+	t.union = b
+	return err
+}
+
+// MergeNumberProperty performs a merge with any union data inside the PrimitiveSpec, using the provided NumberProperty
+func (t *PrimitiveSpec) MergeNumberProperty(v NumberProperty) error {
+	t.Type = "NUMBER"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsStringSpec returns the union data inside the PrimitiveSpec as a StringSpec
+func (t PrimitiveSpec) AsStringSpec() (StringSpec, error) {
+	var body StringSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromStringSpec overwrites any union data inside the PrimitiveSpec as the provided StringSpec
+func (t *PrimitiveSpec) FromStringSpec(v StringSpec) error {
+	t.Type = "STRING"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
+	t.union = b
+	return err
+}
+
+// MergeStringSpec performs a merge with any union data inside the PrimitiveSpec, using the provided StringSpec
+func (t *PrimitiveSpec) MergeStringSpec(v StringSpec) error {
+	t.Type = "STRING"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUrlSpec returns the union data inside the PrimitiveSpec as a UrlSpec
+func (t PrimitiveSpec) AsUrlSpec() (UrlSpec, error) {
+	var body UrlSpec
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUrlSpec overwrites any union data inside the PrimitiveSpec as the provided UrlSpec
+func (t *PrimitiveSpec) FromUrlSpec(v UrlSpec) error {
+	t.Type = "URL"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
+	t.union = b
+	return err
+}
+
+// MergeUrlSpec performs a merge with any union data inside the PrimitiveSpec, using the provided UrlSpec
+func (t *PrimitiveSpec) MergeUrlSpec(v UrlSpec) error {
+	t.Type = "URL"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PrimitiveSpec) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t PrimitiveSpec) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "BOOLEAN":
+		return t.AsBooleanSpec()
+	case "DATE":
+		return t.AsDateSpec()
+	case "DATETIME":
+		return t.AsDatetimeSpec()
+	case "ENUM":
+		return t.AsEnumSpec()
+	case "INTEGER":
+		return t.AsIntegerProperty()
+	case "NUMBER":
+		return t.AsNumberProperty()
+	case "STRING":
+		return t.AsStringSpec()
+	case "URL":
+		return t.AsUrlSpec()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t PrimitiveSpec) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *PrimitiveSpec) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	return err
+}
+
 // AsArraySpec returns the union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as a ArraySpec
 func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsArraySpec() (ArraySpec, error) {
 	var body ArraySpec
@@ -6804,6 +8489,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsArraySpec(
 // FromArraySpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided ArraySpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromArraySpec(v ArraySpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ARRAY"}`))
 	t.union = b
 	return err
 }
@@ -6811,6 +8500,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromArraySp
 // MergeArraySpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided ArraySpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeArraySpec(v ArraySpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ARRAY"}`))
 	if err != nil {
 		return err
 	}
@@ -6830,6 +8523,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsBooleanSpe
 // FromBooleanSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided BooleanSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromBooleanSpec(v BooleanSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
 	t.union = b
 	return err
 }
@@ -6837,6 +8534,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromBoolean
 // MergeBooleanSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided BooleanSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeBooleanSpec(v BooleanSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BOOLEAN"}`))
 	if err != nil {
 		return err
 	}
@@ -6856,6 +8557,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsDateSpec()
 // FromDateSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided DateSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromDateSpec(v DateSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
 	t.union = b
 	return err
 }
@@ -6863,6 +8568,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromDateSpe
 // MergeDateSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided DateSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeDateSpec(v DateSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATE"}`))
 	if err != nil {
 		return err
 	}
@@ -6882,6 +8591,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsDatetimeSp
 // FromDatetimeSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided DatetimeSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromDatetimeSpec(v DatetimeSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
 	t.union = b
 	return err
 }
@@ -6889,6 +8602,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromDatetim
 // MergeDatetimeSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided DatetimeSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeDatetimeSpec(v DatetimeSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"DATETIME"}`))
 	if err != nil {
 		return err
 	}
@@ -6908,6 +8625,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsEnumSpec()
 // FromEnumSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided EnumSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromEnumSpec(v EnumSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
 	t.union = b
 	return err
 }
@@ -6915,6 +8636,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromEnumSpe
 // MergeEnumSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided EnumSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeEnumSpec(v EnumSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ENUM"}`))
 	if err != nil {
 		return err
 	}
@@ -6934,6 +8659,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsIntegerPro
 // FromIntegerProperty overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided IntegerProperty
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromIntegerProperty(v IntegerProperty) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
 	t.union = b
 	return err
 }
@@ -6941,6 +8670,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromInteger
 // MergeIntegerProperty performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided IntegerProperty
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeIntegerProperty(v IntegerProperty) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"INTEGER"}`))
 	if err != nil {
 		return err
 	}
@@ -6960,6 +8693,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsNumberProp
 // FromNumberProperty overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided NumberProperty
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromNumberProperty(v NumberProperty) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
 	t.union = b
 	return err
 }
@@ -6967,6 +8704,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromNumberP
 // MergeNumberProperty performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided NumberProperty
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeNumberProperty(v NumberProperty) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"NUMBER"}`))
 	if err != nil {
 		return err
 	}
@@ -6986,6 +8727,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsObjectSpec
 // FromObjectSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided ObjectSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromObjectSpec(v ObjectSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OBJECT"}`))
 	t.union = b
 	return err
 }
@@ -6993,6 +8738,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromObjectS
 // MergeObjectSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided ObjectSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeObjectSpec(v ObjectSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OBJECT"}`))
 	if err != nil {
 		return err
 	}
@@ -7012,6 +8761,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsStringSpec
 // FromStringSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided StringSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromStringSpec(v StringSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
 	t.union = b
 	return err
 }
@@ -7019,6 +8772,10 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromStringS
 // MergeStringSpec performs a merge with any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties, using the provided StringSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeStringSpec(v StringSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STRING"}`))
 	if err != nil {
 		return err
 	}
@@ -7038,6 +8795,10 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) AsUrlSpec() 
 // FromUrlSpec overwrites any union data inside the SignalMonitoringPlanDataSchema_Schema_AdditionalProperties as the provided UrlSpec
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) FromUrlSpec(v UrlSpec) error {
 	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
 	t.union = b
 	return err
 }
@@ -7048,10 +8809,53 @@ func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MergeUrlSpe
 	if err != nil {
 		return err
 	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"URL"}`))
+	if err != nil {
+		return err
+	}
 
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
+}
+
+func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "ARRAY":
+		return t.AsArraySpec()
+	case "BOOLEAN":
+		return t.AsBooleanSpec()
+	case "DATE":
+		return t.AsDateSpec()
+	case "DATETIME":
+		return t.AsDatetimeSpec()
+	case "ENUM":
+		return t.AsEnumSpec()
+	case "INTEGER":
+		return t.AsIntegerProperty()
+	case "NUMBER":
+		return t.AsNumberProperty()
+	case "OBJECT":
+		return t.AsObjectSpec()
+	case "STRING":
+		return t.AsStringSpec()
+	case "URL":
+		return t.AsUrlSpec()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
 }
 
 func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MarshalJSON() ([]byte, error) {
@@ -7060,6 +8864,68 @@ func (t SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) MarshalJSON(
 }
 
 func (t *SignalMonitoringPlanDataSchema_Schema_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSocialQueryValue0 returns the union data inside the SocialQueryValue as a SocialQueryValue0
+func (t SocialQueryValue) AsSocialQueryValue0() (SocialQueryValue0, error) {
+	var body SocialQueryValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSocialQueryValue0 overwrites any union data inside the SocialQueryValue as the provided SocialQueryValue0
+func (t *SocialQueryValue) FromSocialQueryValue0(v SocialQueryValue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSocialQueryValue0 performs a merge with any union data inside the SocialQueryValue, using the provided SocialQueryValue0
+func (t *SocialQueryValue) MergeSocialQueryValue0(v SocialQueryValue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSocialQueryValue1 returns the union data inside the SocialQueryValue as a SocialQueryValue1
+func (t SocialQueryValue) AsSocialQueryValue1() (SocialQueryValue1, error) {
+	var body SocialQueryValue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSocialQueryValue1 overwrites any union data inside the SocialQueryValue as the provided SocialQueryValue1
+func (t *SocialQueryValue) FromSocialQueryValue1(v SocialQueryValue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSocialQueryValue1 performs a merge with any union data inside the SocialQueryValue, using the provided SocialQueryValue1
+func (t *SocialQueryValue) MergeSocialQueryValue1(v SocialQueryValue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SocialQueryValue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SocialQueryValue) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -7138,399 +9004,426 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// ListContactPoints List contact points
+	// ListContactPoints List Contact Points
 	//
-	// List contact points owned by the organization associated with the API key. Supports filtering by status and type. FASTN contact points are excluded from results.
+	// List your organization's notification destinations for AI monitors, with filters for channel type and status. Retrieve contact point IDs, names, delivery settings, current statuses, and verification details when available.
 	//
 	// Corresponds with GET /v1/api/contactPoints (the `ListContactPoints` operationId).
 	ListContactPoints(ctx context.Context, params *ListContactPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateContactPointWithBody Create contact point
+	// CreateContactPointWithBody Create Contact Point
 	//
-	// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+	// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/api/contactPoints (the `CreateContactPoint` operationId).
 	CreateContactPointWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateContactPoint Create contact point
+	// CreateContactPoint Create Contact Point
 	//
-	// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+	// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/api/contactPoints (the `CreateContactPoint` operationId).
 	CreateContactPoint(ctx context.Context, body CreateContactPointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteContactPoint Delete contact point
+	// DeleteContactPoint Delete Contact Point
 	//
-	// Delete a contact point owned by the organization associated with the API key. Contact points with historical notifications are archived rather than hard-deleted.
+	// Remove a monitor notification destination from your organization using its UUID. Contact points with notification history are archived rather than deleted, and the response returns the associated contact point record.
 	//
 	// Corresponds with DELETE /v1/api/contactPoints/{uuid} (the `DeleteContactPoint` operationId).
 	DeleteContactPoint(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetContactPoint Get contact point
+	// GetContactPoint Get Contact Point
 	//
-	// Retrieve a contact point by UUID. Only returns contact points owned by the organization associated with the API key. FASTN contact points are not accessible via this endpoint.
+	// Retrieve a specific monitor notification destination by UUID to inspect its current configuration. Access its name, channel type, status, verification details, and applicable email or webhook settings when available.
 	//
 	// Corresponds with GET /v1/api/contactPoints/{uuid} (the `GetContactPoint` operationId).
 	GetContactPoint(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateContactPointWithBody Update contact point
+	// UpdateContactPointWithBody Update Contact Point
 	//
-	// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/api/contactPoints/{uuid} (the `UpdateContactPoint` operationId).
 	UpdateContactPointWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateContactPoint Update contact point
+	// UpdateContactPoint Update Contact Point
 	//
-	// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/api/contactPoints/{uuid} (the `UpdateContactPoint` operationId).
 	UpdateContactPoint(ctx context.Context, uuid openapi_types.UUID, body UpdateContactPointJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListMonitorsApi List monitors
+	// ListMonitorsApi List Monitors
 	//
-	// List AI monitors for the organization associated with the API key. Excludes archived monitors by default. Use the status parameter to filter.
+	// Browse your organization's AI monitors by name, ID, lifecycle status, or classification type. Retrieve monitoring objectives, news and social queries, extraction schemas, schedules, and delivery destinations when configured.
 	//
 	// Corresponds with GET /v1/api/monitors (the `ListMonitorsApi` operationId).
 	ListMonitorsApi(ctx context.Context, params *ListMonitorsApiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateMonitorApiWithBody Create monitor
+	// CreateMonitorApiWithBody Create Monitor
 	//
-	// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+	// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/api/monitors (the `CreateMonitorApi` operationId).
 	CreateMonitorApiWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateMonitorApi Create monitor
+	// CreateMonitorApi Create Monitor
 	//
-	// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+	// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/api/monitors (the `CreateMonitorApi` operationId).
 	CreateMonitorApi(ctx context.Context, body CreateMonitorApiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveMonitorApi Archive monitor
+	// ArchiveMonitorApi Archive Monitor
 	//
-	// Archive a monitor. Archived monitors are excluded from list results by default.
+	// Archive an AI monitor by UUID to retire it from active processing and default monitor listings. The response returns the monitor record, including its lifecycle status, monitoring objective, and settings when available.
 	//
 	// Corresponds with DELETE /v1/api/monitors/{uuid} (the `ArchiveMonitorApi` operationId).
 	ArchiveMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMonitorApi Get monitor
+	// GetMonitorApi Get Monitor
 	//
-	// Retrieve a monitor by UUID for the organization associated with the API key.
+	// Retrieve an AI monitor by UUID to inspect what it tracks and how it is configured. Access its current status, monitoring objective, extraction schema, content queries, schedule, watchlist, and notification destinations.
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid} (the `GetMonitorApi` operationId).
 	GetMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateMonitorApiWithBody Update monitor
+	// UpdateMonitorApiWithBody Update Monitor
 	//
-	// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+	// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/api/monitors/{uuid} (the `UpdateMonitorApi` operationId).
 	UpdateMonitorApiWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateMonitorApi Update monitor
+	// UpdateMonitorApi Update Monitor
 	//
-	// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+	// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/api/monitors/{uuid} (the `UpdateMonitorApi` operationId).
 	UpdateMonitorApi(ctx context.Context, uuid openapi_types.UUID, body UpdateMonitorApiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ActivateMonitorApi Activate monitor
+	// ActivateMonitorApi Activate Monitor
 	//
-	// Activate a monitor, starting its processing pipeline.
+	// Activate an AI monitor by UUID to begin or resume evaluating incoming content against its monitoring criteria. The response returns the monitor's lifecycle status and configured objective, queries, and delivery settings.
 	//
 	// Corresponds with POST /v1/api/monitors/{uuid}/activate (the `ActivateMonitorApi` operationId).
 	ActivateMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListMonitorEventsApi List monitor events
+	// ListMonitorEventsApi List Monitor Events
 	//
-	// List structured events emitted by a monitor. Events represent individual matches detected by the monitor (e.g. a news article matching the monitor's criteria) and are produced asynchronously as new content is ingested.
+	// Retrieve individual matches generated by an AI monitor, with filters for event type and creation date. Results may include custom structured data, summaries, matched entities, related articles, and enrichment status.
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/events (the `ListMonitorEventsApi` operationId).
 	ListMonitorEventsApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorEventsApiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListMonitorNewslettersApi List monitor newsletters
+	// ListMonitorNewslettersApi List Monitor Newsletters
 	//
-	// List newsletters generated for a monitor. Newsletters bundle a monitor's recent events into a human-readable digest and are produced on the monitor's configured schedule.
+	// Retrieve newsletters generated for an AI monitor, with filters for title and creation date. Access briefing content, creation and update timestamps, and associated article, story, and X post records when available.
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/newsletters (the `ListMonitorNewslettersApi` operationId).
 	ListMonitorNewslettersApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorNewslettersApiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PauseMonitorApi Pause monitor
+	// PauseMonitorApi Pause Monitor
 	//
-	// Pause a monitor, stopping its processing pipeline.
+	// Pause an AI monitor by UUID to suspend monitoring without discarding its configuration. The response returns the monitor record, including its status and monitoring criteria, so you can resume it via the activation endpoint.
 	//
 	// Corresponds with POST /v1/api/monitors/{uuid}/pause (the `PauseMonitorApi` operationId).
 	PauseMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListMonitorSummariesApi List monitor summaries
+	// ListMonitorSummariesApi List Monitor Summaries
 	//
-	// List AI-generated summaries produced for a monitor as matching content is processed.
+	// Retrieve AI-generated summaries of content matched by a specific monitor, with filters for creation dates. Sort summaries by creation or update time and access their text and corresponding timestamps when available.
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/summary (the `ListMonitorSummariesApi` operationId).
 	ListMonitorSummariesApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorSummariesApiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListSourceGroups List source groups
+	// ListSourceGroups List Source Groups
 	//
-	// List source groups owned by the organization associated with the API key, as well as publicly visible source groups. Supports filtering by name and domain.
+	// Browse available source groups by name or publisher domain to discover reusable collections for news searches. Retrieve group identifiers, display names, descriptions, included domains, and visibility when available.
 	//
 	// Corresponds with GET /v1/api/sourceGroups (the `ListSourceGroups` operationId).
 	ListSourceGroups(ctx context.Context, params *ListSourceGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateSourceGroupWithBody Create source group
+	// CreateSourceGroupWithBody Create Source Group
 	//
-	// Create a new source group under the organization associated with the API key.
+	// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/api/sourceGroups (the `CreateSourceGroup` operationId).
 	CreateSourceGroupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateSourceGroup Create source group
+	// CreateSourceGroup Create Source Group
 	//
-	// Create a new source group under the organization associated with the API key.
+	// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/api/sourceGroups (the `CreateSourceGroup` operationId).
 	CreateSourceGroup(ctx context.Context, body CreateSourceGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ResolveSourceGroups Resolve source groups
+	// ResolveSourceGroups Resolve Source Groups
 	//
-	// Resolve source groups by name. For each name, returns the organization's private source group if one exists, otherwise falls back to the matching public source group.
+	// Resolve source group names into their associated publisher collections without browsing the full directory. Retrieve matching group IDs, domain lists, descriptions, and display names, with private groups taking precedence.
 	//
 	// Corresponds with GET /v1/api/sourceGroups/resolve (the `ResolveSourceGroups` operationId).
 	ResolveSourceGroups(ctx context.Context, params *ResolveSourceGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteSourceGroup Delete source group
+	// DeleteSourceGroup Delete Source Group
 	//
-	// Delete a source group owned by the organization associated with the API key.
+	// Delete a source group by its numeric ID to retire a publisher collection that is no longer needed. The response returns the associated group record, including its name, included domains, and visibility when available.
 	//
 	// Corresponds with DELETE /v1/api/sourceGroups/{id} (the `DeleteSourceGroup` operationId).
 	DeleteSourceGroup(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetSourceGroup Get source group
+	// GetSourceGroup Get Source Group
 	//
-	// Retrieve a source group by ID. Only returns source groups owned by the organization associated with the API key.
+	// Retrieve a source group by its numeric ID to inspect the publishers included in a reusable collection. Access its name, display name, description, domain list, visibility, and creation and update dates when available.
 	//
 	// Corresponds with GET /v1/api/sourceGroups/{id} (the `GetSourceGroup` operationId).
 	GetSourceGroup(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateSourceGroupWithBody Update source group
+	// UpdateSourceGroupWithBody Update Source Group
 	//
-	// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/api/sourceGroups/{id} (the `UpdateSourceGroup` operationId).
 	UpdateSourceGroupWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateSourceGroup Update source group
+	// UpdateSourceGroup Update Source Group
 	//
-	// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/api/sourceGroups/{id} (the `UpdateSourceGroup` operationId).
 	UpdateSourceGroup(ctx context.Context, id int32, body UpdateSourceGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListWatchlists List watchlists
+	// ListWatchlists List Watchlists
 	//
-	// List watchlists owned by the organization associated with the API key, as well as publicly visible watchlists. Supports filtering by name.
+	// Browse available watchlists by name to discover reusable collections of people and companies. Retrieve watchlist IDs, display names, entity identifiers, aliases, and channel-specific search queries when configured.
 	//
 	// Corresponds with GET /v1/api/watchlists (the `ListWatchlists` operationId).
 	ListWatchlists(ctx context.Context, params *ListWatchlistsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateWatchlistWithBody Create watchlist
+	// CreateWatchlistWithBody Create Watchlist
 	//
-	// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+	// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/api/watchlists (the `CreateWatchlist` operationId).
 	CreateWatchlistWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateWatchlist Create watchlist
+	// CreateWatchlist Create Watchlist
 	//
-	// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+	// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/api/watchlists (the `CreateWatchlist` operationId).
 	CreateWatchlist(ctx context.Context, body CreateWatchlistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ResolveWatchlists Resolve watchlists
+	// ResolveWatchlists Resolve Watchlists
 	//
-	// Resolve watchlists by name. For each name, returns the organization's private watchlist if one exists, otherwise falls back to the matching public watchlist.
+	// Resolve watchlist names into their associated collections of people and companies in a single request. Retrieve matching IDs, entity details, aliases, and channel-specific queries, with private watchlists taking precedence.
 	//
 	// Corresponds with GET /v1/api/watchlists/resolve (the `ResolveWatchlists` operationId).
 	ResolveWatchlists(ctx context.Context, params *ResolveWatchlistsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteWatchlist Delete watchlist
+	// DeleteWatchlist Delete Watchlist
 	//
-	// Delete a watchlist owned by the organization associated with the API key. A watchlist cannot be deleted if it is attached to active monitors.
+	// Delete a watchlist by numeric ID to retire a collection of people and companies that is no longer needed. The associated watchlist record is returned; deletion is blocked while the list is attached to active monitors.
 	//
 	// Corresponds with DELETE /v1/api/watchlists/{id} (the `DeleteWatchlist` operationId).
 	DeleteWatchlist(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWatchlist Get watchlist
+	// GetWatchlist Get Watchlist
 	//
-	// Retrieve a watchlist by ID. Only returns watchlists owned by the organization associated with the API key.
+	// Retrieve a watchlist by numeric ID to inspect the people and companies it contains. Access its name, description, visibility, entity identifiers, aliases, and configured search queries across news and social channels.
 	//
 	// Corresponds with GET /v1/api/watchlists/{id} (the `GetWatchlist` operationId).
 	GetWatchlist(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateWatchlistWithBody Update watchlist
+	// UpdateWatchlistWithBody Update Watchlist
 	//
-	// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/api/watchlists/{id} (the `UpdateWatchlist` operationId).
 	UpdateWatchlistWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateWatchlist Update watchlist
+	// UpdateWatchlist Update Watchlist
 	//
-	// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/api/watchlists/{id} (the `UpdateWatchlist` operationId).
 	UpdateWatchlist(ctx context.Context, id int32, body UpdateWatchlistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SearchArticles All Articles
+	// SearchArticles Articles
 	//
-	// Search and filter all news articles available via the Perigon API. The result includes a list of individual articles that were matched to your specific criteria.
+	// Search individual news articles by keyword, source, date, topic, entity, or location. Retrieve content, URLs, summaries, sentiment, people, companies, and other enriched data. Availability varies by source and plan.
 	//
 	// Corresponds with GET /v1/articles/all (the `SearchArticles` operationId).
 	SearchArticles(ctx context.Context, params *SearchArticlesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchCompanies Companies
 	//
-	// Browse or search for companies Perigon tracks using name, domain, ticker symbol, industry, and more. Supports Boolean search logic and filtering by metadata such as country, exchange, employee count, and IPO date.
+	// Search companies by name, domain, or stock ticker and filter by industry, country, or employee count. Retrieve company IDs, business profiles, leadership, revenue, industry codes, and stock listings when available.
 	//
 	// Corresponds with GET /v1/companies/all (the `SearchCompanies` operationId).
 	SearchCompanies(ctx context.Context, params *SearchCompaniesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchJournalists Journalists
 	//
-	// Search journalists using broad search attributes. Our database contains over 230,000 journalists from around the world and is refreshed frequently.
+	// Discover journalists by name, publication, coverage topic, location, or publishing activity. Retrieve journalist IDs, professional profiles, coverage statistics, social links, and email addresses where available.
 	//
 	// Corresponds with GET /v1/journalists/all (the `SearchJournalists` operationId).
 	SearchJournalists(ctx context.Context, params *SearchJournalistsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetJournalistById Journalists by ID
 	//
-	// Find additional details on a journalist by using the journalist ID found in an article response object.
+	// Retrieve a journalist profile by ID to enrich article bylines or inspect an author's reporting activity. Access professional details, frequently covered topics, publishers, posting frequency, and contact data when available.
 	//
 	// Corresponds with GET /v1/journalists/{id} (the `GetJournalistById` operationId).
 	GetJournalistById(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLimits Limits
 	//
-	// Returns the authenticated account's current API usage and the limits that apply to it: the number of requests made in the current tracking period, the request limit, the per-second rate limit, and when the counter resets.
-	//
-	// Optionally, pass one or more API keys via the `apiKeys` parameter to check their status. For each supplied key the response reports whether it is `valid` (exists and belongs to your account), `enabled` (a disabled key is 'off'), and whether its `subscription` is active.
-	//
-	// This endpoint is authenticated with your API key but is quota-exempt: calling it does **not** count against your monthly request quota and is not subject to rate limiting. It is intended for liveness/health probes and external dashboards that need to check whether an API key and subscription are active without consuming usage.
+	// Retrieve account usage, credit balances, allowances, and API key status. Access credit rates, active monitor counts, daily monitor consumption, projected credit exhaustion, and subscription details when available.
 	//
 	// Corresponds with GET /v1/limits (the `GetLimits` operationId).
 	GetLimits(ctx context.Context, params *GetLimitsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchPeople People
 	//
-	// Search and retrieve additional information on known persons that exist within Perigon's entity database and as referenced in any article response object. Our database contains over 650,000 people from around the world and is refreshed frequently. People data is derived from Wikidata and includes a wikidataId field that can be used to lookup even more information on Wikidata's website.
+	// Search people by name, occupation, or Wikidata ID to identify individuals referenced in news coverage. Retrieve biographical profiles, aliases, occupations, positions, and identifiers for entity-based news searches.
 	//
 	// Corresponds with GET /v1/people/all (the `SearchPeople` operationId).
 	SearchPeople(ctx context.Context, params *SearchPeopleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchInstagramPosts Instagram Posts
+	//
+	// Search Instagram posts and Reels across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching posts with creator details, text excerpts, and engagement metrics when available.
+	//
+	// Corresponds with GET /v1/social/instagram/posts (the `SearchInstagramPosts` operationId).
+	SearchInstagramPosts(ctx context.Context, params *SearchInstagramPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetLinkedinCompanyPosts LinkedIn Company Posts
 	//
-	// Get the recent posts of a LinkedIn company page, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Retrieve posts from a specific LinkedIn company page using its URL, with optional article or document filters. Access post text, publication timestamps, author details, and reaction, comment, and share counts when available.
 	//
 	// Corresponds with GET /v1/social/linkedin/companies/posts (the `GetLinkedinCompanyPosts` operationId).
 	GetLinkedinCompanyPosts(ctx context.Context, params *GetLinkedinCompanyPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLinkedinPersonActivity LinkedIn Person Activity
 	//
-	// Get the recent posts, comments or reactions of a LinkedIn member, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Retrieve activity from a specific LinkedIn member using their profile URL, selecting posts, comments, or reactions. Access activity text, related posts, author details, timestamps, and engagement counts when available.
 	//
 	// Corresponds with GET /v1/social/linkedin/people/activity (the `GetLinkedinPersonActivity` operationId).
 	GetLinkedinPersonActivity(ctx context.Context, params *GetLinkedinPersonActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchLinkedinPosts LinkedIn Posts
 	//
-	// Search public LinkedIn posts by keyword. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search LinkedIn posts by keyword, with filters for publication period, content type, and author title. Sort by relevance or recency and retrieve post text, author profiles, publication dates, and engagement metrics.
 	//
 	// Corresponds with GET /v1/social/linkedin/posts (the `SearchLinkedinPosts` operationId).
 	SearchLinkedinPosts(ctx context.Context, params *SearchLinkedinPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchPodcastEpisodes Podcast Episodes
+	//
+	// Search podcast episodes across spoken transcripts, titles, and descriptions, with filters for dates, language, or guest presence. Retrieve episode summaries, matching excerpts, hosts, guests, and audio links when available.
+	//
+	// Corresponds with GET /v1/social/podcasts/episodes (the `SearchPodcastEpisodes` operationId).
+	SearchPodcastEpisodes(ctx context.Context, params *SearchPodcastEpisodesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchRedditPosts Reddit Posts
 	//
-	// Search Reddit posts, optionally within a single subreddit. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search Reddit posts by keyword across communities or within a subreddit, with sorting by relevance, recency, or popularity. Retrieve post text, authors, community details, scores, and engagement counts when available.
 	//
 	// Corresponds with GET /v1/social/reddit/posts (the `SearchRedditPosts` operationId).
 	SearchRedditPosts(ctx context.Context, params *SearchRedditPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchTiktokPosts TikTok Posts
+	//
+	// Search TikTok posts across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching videos and photo posts with creator details, text excerpts, and engagement metrics when available.
+	//
+	// Corresponds with GET /v1/social/tiktok/posts (the `SearchTiktokPosts` operationId).
+	SearchTiktokPosts(ctx context.Context, params *SearchTiktokPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchXPosts X Posts
 	//
-	// Search recent posts on X (Twitter). Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search posts on X using keywords, hashtags, account operators, or exact phrases, and select top, latest, or media results. Retrieve post text, author handles, timestamps, media links, and engagement metrics when available.
 	//
 	// Corresponds with GET /v1/social/x/posts (the `SearchXPosts` operationId).
 	SearchXPosts(ctx context.Context, params *SearchXPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetYoutubeChannelVideos YouTube Channel Videos
+	//
+	// Retrieve videos from a specific YouTube channel using its handle or channel ID, ordered by recency or popularity. Access titles, descriptions, publication dates, durations, and channel and engagement data when available.
+	//
+	// Corresponds with GET /v1/social/youtube/channels/videos (the `GetYoutubeChannelVideos` operationId).
+	GetYoutubeChannelVideos(ctx context.Context, params *GetYoutubeChannelVideosParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchYoutubeVideos YouTube Videos
+	//
+	// Search YouTube videos and Shorts by keyword, with filters for region, upload period, and regular video duration. Retrieve video URLs, titles, view counts, and additional metadata depending on the selected content type.
+	//
+	// Corresponds with GET /v1/social/youtube/videos (the `SearchYoutubeVideos` operationId).
+	SearchYoutubeVideos(ctx context.Context, params *SearchYoutubeVideosParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchSources Sources
 	//
-	// Search and filter the 200,000+ media sources available via the Perigon API. The result includes a list of individual media sources that were matched to your specific criteria.
+	// Search news media sources by name, domain, coverage topic, location, or audience size. Retrieve source profiles with publishing activity, traffic estimates, coverage statistics, topical coverage data, and bias ratings.
 	//
 	// Corresponds with GET /v1/sources/all (the `SearchSources` operationId).
 	SearchSources(ctx context.Context, params *SearchSourcesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchStories Stories
 	//
-	// Track evolving narratives and top news headlines with the '**Stories**' endpoint — it returns structured clusters of related articles with summaries, key points, sentiment scores, and metadata on top people, companies, topics, countries, and categories. Use it to monitor how news stories develop over time, who and what they impact, and where they're gaining traction globally.
-	//
-	// Each story represents a cluster of related articles grouped during processing. Articles are assigned to a single story, identified by the `clusterId` field. Once a story reaches five articles, a story title is automatically generated based on its content. Stories update as new coverage is processed and key details evolve.
-	//
-	// To fetch all articles within a specific story, query the `/articles/all` endpoint using the `clusterId` parameter.
+	// Search clusters of articles covering the same news story or event. Filter by keyword, topic, entity, location, or date and retrieve AI-generated summaries, key points, coverage statistics, and aggregate sentiment scores.
 	//
 	// Corresponds with GET /v1/stories/all (the `SearchStories` operationId).
 	SearchStories(ctx context.Context, params *SearchStoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStoryHistory Story History
 	//
-	// Retrieve previous generated versions of stories and their evolving summaries, key points, questions, and changelogs.
+	// Retrieve past versions of news stories by cluster ID and date range to examine how coverage has evolved. Access timestamped summaries, key points, questions and answers, and recorded changes between versions when available.
 	//
 	// Corresponds with GET /v1/stories/history (the `GetStoryHistory` operationId).
 	GetStoryHistory(ctx context.Context, params *GetStoryHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStoryCounts Story Count Statistics
 	//
-	// Count matching stories by their creation time. Results can be grouped by hour, day, week, or month and filtered by supported story attributes.
+	// Measure the volume of news stories matching keywords, topics, entities, sources, or geographic filters over time. Retrieve aggregate story counts for a date range or group them by hour, day, week, or month for trend analysis.
 	//
 	// Corresponds with GET /v1/stories/stats (the `GetStoryCounts` operationId).
 	GetStoryCounts(ctx context.Context, params *GetStoryCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchSummarizerWithBody Search Summarizer
 	//
-	// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+	// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7539,7 +9432,7 @@ type ClientInterface interface {
 
 	// SearchSummarizer Search Summarizer
 	//
-	// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+	// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7548,23 +9441,23 @@ type ClientInterface interface {
 
 	// SearchTopics Topics
 	//
-	// Search through all available Topics that exist within the Perigon Database.
+	// Discover topic labels used to classify news articles and stories by name, category, or subcategory. Retrieve topic identifiers, names, and category labels to populate topic selectors or construct structured news queries.
 	//
 	// Corresponds with GET /v1/topics/all (the `SearchTopics` operationId).
 	SearchTopics(ctx context.Context, params *SearchTopicsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// VectorSearchArticlesWithBody News (Vector)
+	// VectorSearchArticlesWithBody Articles (Vector)
 	//
-	// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+	// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/vector/news/all (the `VectorSearchArticles` operationId).
 	VectorSearchArticlesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// VectorSearchArticles News (Vector)
+	// VectorSearchArticles Articles (Vector)
 	//
-	// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+	// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7573,7 +9466,7 @@ type ClientInterface interface {
 
 	// VectorSearchWikipediaWithBody Wikipedia (Vector)
 	//
-	// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+	// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7582,7 +9475,7 @@ type ClientInterface interface {
 
 	// VectorSearchWikipedia Wikipedia (Vector)
 	//
-	// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+	// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7591,15 +9484,15 @@ type ClientInterface interface {
 
 	// SearchWikipedia Wikipedia
 	//
-	// Search and filter all Wikipedia pages available via the Perigon API. The result includes a list of individual pages that were matched to your specific criteria.
+	// Search Wikipedia pages by keyword, category, entity ID, revision date, or pageview count. Retrieve page summaries, structured sections, references, external links, and Wikidata metadata for matching pages when available.
 	//
 	// Corresponds with GET /v1/wikipedia/all (the `SearchWikipedia` operationId).
 	SearchWikipedia(ctx context.Context, params *SearchWikipediaParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-// ListContactPoints List contact points
+// ListContactPoints List Contact Points
 //
-// List contact points owned by the organization associated with the API key. Supports filtering by status and type. FASTN contact points are excluded from results.
+// List your organization's notification destinations for AI monitors, with filters for channel type and status. Retrieve contact point IDs, names, delivery settings, current statuses, and verification details when available.
 //
 // Corresponds with GET /v1/api/contactPoints (the `ListContactPoints` operationId).
 func (c *Client) ListContactPoints(ctx context.Context, params *ListContactPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7614,9 +9507,9 @@ func (c *Client) ListContactPoints(ctx context.Context, params *ListContactPoint
 	return c.Client.Do(req)
 }
 
-// CreateContactPointWithBody Create contact point
+// CreateContactPointWithBody Create Contact Point
 //
-// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7633,9 +9526,9 @@ func (c *Client) CreateContactPointWithBody(ctx context.Context, contentType str
 	return c.Client.Do(req)
 }
 
-// CreateContactPoint Create contact point
+// CreateContactPoint Create Contact Point
 //
-// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7652,9 +9545,9 @@ func (c *Client) CreateContactPoint(ctx context.Context, body CreateContactPoint
 	return c.Client.Do(req)
 }
 
-// DeleteContactPoint Delete contact point
+// DeleteContactPoint Delete Contact Point
 //
-// Delete a contact point owned by the organization associated with the API key. Contact points with historical notifications are archived rather than hard-deleted.
+// Remove a monitor notification destination from your organization using its UUID. Contact points with notification history are archived rather than deleted, and the response returns the associated contact point record.
 //
 // Corresponds with DELETE /v1/api/contactPoints/{uuid} (the `DeleteContactPoint` operationId).
 func (c *Client) DeleteContactPoint(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7669,9 +9562,9 @@ func (c *Client) DeleteContactPoint(ctx context.Context, uuid openapi_types.UUID
 	return c.Client.Do(req)
 }
 
-// GetContactPoint Get contact point
+// GetContactPoint Get Contact Point
 //
-// Retrieve a contact point by UUID. Only returns contact points owned by the organization associated with the API key. FASTN contact points are not accessible via this endpoint.
+// Retrieve a specific monitor notification destination by UUID to inspect its current configuration. Access its name, channel type, status, verification details, and applicable email or webhook settings when available.
 //
 // Corresponds with GET /v1/api/contactPoints/{uuid} (the `GetContactPoint` operationId).
 func (c *Client) GetContactPoint(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7686,9 +9579,9 @@ func (c *Client) GetContactPoint(ctx context.Context, uuid openapi_types.UUID, r
 	return c.Client.Do(req)
 }
 
-// UpdateContactPointWithBody Update contact point
+// UpdateContactPointWithBody Update Contact Point
 //
-// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7705,9 +9598,9 @@ func (c *Client) UpdateContactPointWithBody(ctx context.Context, uuid openapi_ty
 	return c.Client.Do(req)
 }
 
-// UpdateContactPoint Update contact point
+// UpdateContactPoint Update Contact Point
 //
-// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7724,9 +9617,9 @@ func (c *Client) UpdateContactPoint(ctx context.Context, uuid openapi_types.UUID
 	return c.Client.Do(req)
 }
 
-// ListMonitorsApi List monitors
+// ListMonitorsApi List Monitors
 //
-// List AI monitors for the organization associated with the API key. Excludes archived monitors by default. Use the status parameter to filter.
+// Browse your organization's AI monitors by name, ID, lifecycle status, or classification type. Retrieve monitoring objectives, news and social queries, extraction schemas, schedules, and delivery destinations when configured.
 //
 // Corresponds with GET /v1/api/monitors (the `ListMonitorsApi` operationId).
 func (c *Client) ListMonitorsApi(ctx context.Context, params *ListMonitorsApiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7741,9 +9634,9 @@ func (c *Client) ListMonitorsApi(ctx context.Context, params *ListMonitorsApiPar
 	return c.Client.Do(req)
 }
 
-// CreateMonitorApiWithBody Create monitor
+// CreateMonitorApiWithBody Create Monitor
 //
-// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7760,9 +9653,9 @@ func (c *Client) CreateMonitorApiWithBody(ctx context.Context, contentType strin
 	return c.Client.Do(req)
 }
 
-// CreateMonitorApi Create monitor
+// CreateMonitorApi Create Monitor
 //
-// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7779,9 +9672,9 @@ func (c *Client) CreateMonitorApi(ctx context.Context, body CreateMonitorApiJSON
 	return c.Client.Do(req)
 }
 
-// ArchiveMonitorApi Archive monitor
+// ArchiveMonitorApi Archive Monitor
 //
-// Archive a monitor. Archived monitors are excluded from list results by default.
+// Archive an AI monitor by UUID to retire it from active processing and default monitor listings. The response returns the monitor record, including its lifecycle status, monitoring objective, and settings when available.
 //
 // Corresponds with DELETE /v1/api/monitors/{uuid} (the `ArchiveMonitorApi` operationId).
 func (c *Client) ArchiveMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7796,9 +9689,9 @@ func (c *Client) ArchiveMonitorApi(ctx context.Context, uuid openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
-// GetMonitorApi Get monitor
+// GetMonitorApi Get Monitor
 //
-// Retrieve a monitor by UUID for the organization associated with the API key.
+// Retrieve an AI monitor by UUID to inspect what it tracks and how it is configured. Access its current status, monitoring objective, extraction schema, content queries, schedule, watchlist, and notification destinations.
 //
 // Corresponds with GET /v1/api/monitors/{uuid} (the `GetMonitorApi` operationId).
 func (c *Client) GetMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7813,9 +9706,9 @@ func (c *Client) GetMonitorApi(ctx context.Context, uuid openapi_types.UUID, req
 	return c.Client.Do(req)
 }
 
-// UpdateMonitorApiWithBody Update monitor
+// UpdateMonitorApiWithBody Update Monitor
 //
-// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7832,9 +9725,9 @@ func (c *Client) UpdateMonitorApiWithBody(ctx context.Context, uuid openapi_type
 	return c.Client.Do(req)
 }
 
-// UpdateMonitorApi Update monitor
+// UpdateMonitorApi Update Monitor
 //
-// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7851,9 +9744,9 @@ func (c *Client) UpdateMonitorApi(ctx context.Context, uuid openapi_types.UUID, 
 	return c.Client.Do(req)
 }
 
-// ActivateMonitorApi Activate monitor
+// ActivateMonitorApi Activate Monitor
 //
-// Activate a monitor, starting its processing pipeline.
+// Activate an AI monitor by UUID to begin or resume evaluating incoming content against its monitoring criteria. The response returns the monitor's lifecycle status and configured objective, queries, and delivery settings.
 //
 // Corresponds with POST /v1/api/monitors/{uuid}/activate (the `ActivateMonitorApi` operationId).
 func (c *Client) ActivateMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7868,9 +9761,9 @@ func (c *Client) ActivateMonitorApi(ctx context.Context, uuid openapi_types.UUID
 	return c.Client.Do(req)
 }
 
-// ListMonitorEventsApi List monitor events
+// ListMonitorEventsApi List Monitor Events
 //
-// List structured events emitted by a monitor. Events represent individual matches detected by the monitor (e.g. a news article matching the monitor's criteria) and are produced asynchronously as new content is ingested.
+// Retrieve individual matches generated by an AI monitor, with filters for event type and creation date. Results may include custom structured data, summaries, matched entities, related articles, and enrichment status.
 //
 // Corresponds with GET /v1/api/monitors/{uuid}/events (the `ListMonitorEventsApi` operationId).
 func (c *Client) ListMonitorEventsApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorEventsApiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7885,9 +9778,9 @@ func (c *Client) ListMonitorEventsApi(ctx context.Context, uuid openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// ListMonitorNewslettersApi List monitor newsletters
+// ListMonitorNewslettersApi List Monitor Newsletters
 //
-// List newsletters generated for a monitor. Newsletters bundle a monitor's recent events into a human-readable digest and are produced on the monitor's configured schedule.
+// Retrieve newsletters generated for an AI monitor, with filters for title and creation date. Access briefing content, creation and update timestamps, and associated article, story, and X post records when available.
 //
 // Corresponds with GET /v1/api/monitors/{uuid}/newsletters (the `ListMonitorNewslettersApi` operationId).
 func (c *Client) ListMonitorNewslettersApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorNewslettersApiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7902,9 +9795,9 @@ func (c *Client) ListMonitorNewslettersApi(ctx context.Context, uuid openapi_typ
 	return c.Client.Do(req)
 }
 
-// PauseMonitorApi Pause monitor
+// PauseMonitorApi Pause Monitor
 //
-// Pause a monitor, stopping its processing pipeline.
+// Pause an AI monitor by UUID to suspend monitoring without discarding its configuration. The response returns the monitor record, including its status and monitoring criteria, so you can resume it via the activation endpoint.
 //
 // Corresponds with POST /v1/api/monitors/{uuid}/pause (the `PauseMonitorApi` operationId).
 func (c *Client) PauseMonitorApi(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7919,9 +9812,9 @@ func (c *Client) PauseMonitorApi(ctx context.Context, uuid openapi_types.UUID, r
 	return c.Client.Do(req)
 }
 
-// ListMonitorSummariesApi List monitor summaries
+// ListMonitorSummariesApi List Monitor Summaries
 //
-// List AI-generated summaries produced for a monitor as matching content is processed.
+// Retrieve AI-generated summaries of content matched by a specific monitor, with filters for creation dates. Sort summaries by creation or update time and access their text and corresponding timestamps when available.
 //
 // Corresponds with GET /v1/api/monitors/{uuid}/summary (the `ListMonitorSummariesApi` operationId).
 func (c *Client) ListMonitorSummariesApi(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorSummariesApiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7936,9 +9829,9 @@ func (c *Client) ListMonitorSummariesApi(ctx context.Context, uuid openapi_types
 	return c.Client.Do(req)
 }
 
-// ListSourceGroups List source groups
+// ListSourceGroups List Source Groups
 //
-// List source groups owned by the organization associated with the API key, as well as publicly visible source groups. Supports filtering by name and domain.
+// Browse available source groups by name or publisher domain to discover reusable collections for news searches. Retrieve group identifiers, display names, descriptions, included domains, and visibility when available.
 //
 // Corresponds with GET /v1/api/sourceGroups (the `ListSourceGroups` operationId).
 func (c *Client) ListSourceGroups(ctx context.Context, params *ListSourceGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7953,9 +9846,9 @@ func (c *Client) ListSourceGroups(ctx context.Context, params *ListSourceGroupsP
 	return c.Client.Do(req)
 }
 
-// CreateSourceGroupWithBody Create source group
+// CreateSourceGroupWithBody Create Source Group
 //
-// Create a new source group under the organization associated with the API key.
+// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7972,9 +9865,9 @@ func (c *Client) CreateSourceGroupWithBody(ctx context.Context, contentType stri
 	return c.Client.Do(req)
 }
 
-// CreateSourceGroup Create source group
+// CreateSourceGroup Create Source Group
 //
-// Create a new source group under the organization associated with the API key.
+// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7991,9 +9884,9 @@ func (c *Client) CreateSourceGroup(ctx context.Context, body CreateSourceGroupJS
 	return c.Client.Do(req)
 }
 
-// ResolveSourceGroups Resolve source groups
+// ResolveSourceGroups Resolve Source Groups
 //
-// Resolve source groups by name. For each name, returns the organization's private source group if one exists, otherwise falls back to the matching public source group.
+// Resolve source group names into their associated publisher collections without browsing the full directory. Retrieve matching group IDs, domain lists, descriptions, and display names, with private groups taking precedence.
 //
 // Corresponds with GET /v1/api/sourceGroups/resolve (the `ResolveSourceGroups` operationId).
 func (c *Client) ResolveSourceGroups(ctx context.Context, params *ResolveSourceGroupsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8008,9 +9901,9 @@ func (c *Client) ResolveSourceGroups(ctx context.Context, params *ResolveSourceG
 	return c.Client.Do(req)
 }
 
-// DeleteSourceGroup Delete source group
+// DeleteSourceGroup Delete Source Group
 //
-// Delete a source group owned by the organization associated with the API key.
+// Delete a source group by its numeric ID to retire a publisher collection that is no longer needed. The response returns the associated group record, including its name, included domains, and visibility when available.
 //
 // Corresponds with DELETE /v1/api/sourceGroups/{id} (the `DeleteSourceGroup` operationId).
 func (c *Client) DeleteSourceGroup(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8025,9 +9918,9 @@ func (c *Client) DeleteSourceGroup(ctx context.Context, id int32, reqEditors ...
 	return c.Client.Do(req)
 }
 
-// GetSourceGroup Get source group
+// GetSourceGroup Get Source Group
 //
-// Retrieve a source group by ID. Only returns source groups owned by the organization associated with the API key.
+// Retrieve a source group by its numeric ID to inspect the publishers included in a reusable collection. Access its name, display name, description, domain list, visibility, and creation and update dates when available.
 //
 // Corresponds with GET /v1/api/sourceGroups/{id} (the `GetSourceGroup` operationId).
 func (c *Client) GetSourceGroup(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8042,9 +9935,9 @@ func (c *Client) GetSourceGroup(ctx context.Context, id int32, reqEditors ...Req
 	return c.Client.Do(req)
 }
 
-// UpdateSourceGroupWithBody Update source group
+// UpdateSourceGroupWithBody Update Source Group
 //
-// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8061,9 +9954,9 @@ func (c *Client) UpdateSourceGroupWithBody(ctx context.Context, id int32, conten
 	return c.Client.Do(req)
 }
 
-// UpdateSourceGroup Update source group
+// UpdateSourceGroup Update Source Group
 //
-// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8080,9 +9973,9 @@ func (c *Client) UpdateSourceGroup(ctx context.Context, id int32, body UpdateSou
 	return c.Client.Do(req)
 }
 
-// ListWatchlists List watchlists
+// ListWatchlists List Watchlists
 //
-// List watchlists owned by the organization associated with the API key, as well as publicly visible watchlists. Supports filtering by name.
+// Browse available watchlists by name to discover reusable collections of people and companies. Retrieve watchlist IDs, display names, entity identifiers, aliases, and channel-specific search queries when configured.
 //
 // Corresponds with GET /v1/api/watchlists (the `ListWatchlists` operationId).
 func (c *Client) ListWatchlists(ctx context.Context, params *ListWatchlistsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8097,9 +9990,9 @@ func (c *Client) ListWatchlists(ctx context.Context, params *ListWatchlistsParam
 	return c.Client.Do(req)
 }
 
-// CreateWatchlistWithBody Create watchlist
+// CreateWatchlistWithBody Create Watchlist
 //
-// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8116,9 +10009,9 @@ func (c *Client) CreateWatchlistWithBody(ctx context.Context, contentType string
 	return c.Client.Do(req)
 }
 
-// CreateWatchlist Create watchlist
+// CreateWatchlist Create Watchlist
 //
-// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8135,9 +10028,9 @@ func (c *Client) CreateWatchlist(ctx context.Context, body CreateWatchlistJSONRe
 	return c.Client.Do(req)
 }
 
-// ResolveWatchlists Resolve watchlists
+// ResolveWatchlists Resolve Watchlists
 //
-// Resolve watchlists by name. For each name, returns the organization's private watchlist if one exists, otherwise falls back to the matching public watchlist.
+// Resolve watchlist names into their associated collections of people and companies in a single request. Retrieve matching IDs, entity details, aliases, and channel-specific queries, with private watchlists taking precedence.
 //
 // Corresponds with GET /v1/api/watchlists/resolve (the `ResolveWatchlists` operationId).
 func (c *Client) ResolveWatchlists(ctx context.Context, params *ResolveWatchlistsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8152,9 +10045,9 @@ func (c *Client) ResolveWatchlists(ctx context.Context, params *ResolveWatchlist
 	return c.Client.Do(req)
 }
 
-// DeleteWatchlist Delete watchlist
+// DeleteWatchlist Delete Watchlist
 //
-// Delete a watchlist owned by the organization associated with the API key. A watchlist cannot be deleted if it is attached to active monitors.
+// Delete a watchlist by numeric ID to retire a collection of people and companies that is no longer needed. The associated watchlist record is returned; deletion is blocked while the list is attached to active monitors.
 //
 // Corresponds with DELETE /v1/api/watchlists/{id} (the `DeleteWatchlist` operationId).
 func (c *Client) DeleteWatchlist(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8169,9 +10062,9 @@ func (c *Client) DeleteWatchlist(ctx context.Context, id int32, reqEditors ...Re
 	return c.Client.Do(req)
 }
 
-// GetWatchlist Get watchlist
+// GetWatchlist Get Watchlist
 //
-// Retrieve a watchlist by ID. Only returns watchlists owned by the organization associated with the API key.
+// Retrieve a watchlist by numeric ID to inspect the people and companies it contains. Access its name, description, visibility, entity identifiers, aliases, and configured search queries across news and social channels.
 //
 // Corresponds with GET /v1/api/watchlists/{id} (the `GetWatchlist` operationId).
 func (c *Client) GetWatchlist(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8186,9 +10079,9 @@ func (c *Client) GetWatchlist(ctx context.Context, id int32, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// UpdateWatchlistWithBody Update watchlist
+// UpdateWatchlistWithBody Update Watchlist
 //
-// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8205,9 +10098,9 @@ func (c *Client) UpdateWatchlistWithBody(ctx context.Context, id int32, contentT
 	return c.Client.Do(req)
 }
 
-// UpdateWatchlist Update watchlist
+// UpdateWatchlist Update Watchlist
 //
-// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8224,9 +10117,9 @@ func (c *Client) UpdateWatchlist(ctx context.Context, id int32, body UpdateWatch
 	return c.Client.Do(req)
 }
 
-// SearchArticles All Articles
+// SearchArticles Articles
 //
-// Search and filter all news articles available via the Perigon API. The result includes a list of individual articles that were matched to your specific criteria.
+// Search individual news articles by keyword, source, date, topic, entity, or location. Retrieve content, URLs, summaries, sentiment, people, companies, and other enriched data. Availability varies by source and plan.
 //
 // Corresponds with GET /v1/articles/all (the `SearchArticles` operationId).
 func (c *Client) SearchArticles(ctx context.Context, params *SearchArticlesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8243,7 +10136,7 @@ func (c *Client) SearchArticles(ctx context.Context, params *SearchArticlesParam
 
 // SearchCompanies Companies
 //
-// Browse or search for companies Perigon tracks using name, domain, ticker symbol, industry, and more. Supports Boolean search logic and filtering by metadata such as country, exchange, employee count, and IPO date.
+// Search companies by name, domain, or stock ticker and filter by industry, country, or employee count. Retrieve company IDs, business profiles, leadership, revenue, industry codes, and stock listings when available.
 //
 // Corresponds with GET /v1/companies/all (the `SearchCompanies` operationId).
 func (c *Client) SearchCompanies(ctx context.Context, params *SearchCompaniesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8260,7 +10153,7 @@ func (c *Client) SearchCompanies(ctx context.Context, params *SearchCompaniesPar
 
 // SearchJournalists Journalists
 //
-// Search journalists using broad search attributes. Our database contains over 230,000 journalists from around the world and is refreshed frequently.
+// Discover journalists by name, publication, coverage topic, location, or publishing activity. Retrieve journalist IDs, professional profiles, coverage statistics, social links, and email addresses where available.
 //
 // Corresponds with GET /v1/journalists/all (the `SearchJournalists` operationId).
 func (c *Client) SearchJournalists(ctx context.Context, params *SearchJournalistsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8277,7 +10170,7 @@ func (c *Client) SearchJournalists(ctx context.Context, params *SearchJournalist
 
 // GetJournalistById Journalists by ID
 //
-// Find additional details on a journalist by using the journalist ID found in an article response object.
+// Retrieve a journalist profile by ID to enrich article bylines or inspect an author's reporting activity. Access professional details, frequently covered topics, publishers, posting frequency, and contact data when available.
 //
 // Corresponds with GET /v1/journalists/{id} (the `GetJournalistById` operationId).
 func (c *Client) GetJournalistById(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8294,11 +10187,7 @@ func (c *Client) GetJournalistById(ctx context.Context, id string, reqEditors ..
 
 // GetLimits Limits
 //
-// Returns the authenticated account's current API usage and the limits that apply to it: the number of requests made in the current tracking period, the request limit, the per-second rate limit, and when the counter resets.
-//
-// Optionally, pass one or more API keys via the `apiKeys` parameter to check their status. For each supplied key the response reports whether it is `valid` (exists and belongs to your account), `enabled` (a disabled key is 'off'), and whether its `subscription` is active.
-//
-// This endpoint is authenticated with your API key but is quota-exempt: calling it does **not** count against your monthly request quota and is not subject to rate limiting. It is intended for liveness/health probes and external dashboards that need to check whether an API key and subscription are active without consuming usage.
+// Retrieve account usage, credit balances, allowances, and API key status. Access credit rates, active monitor counts, daily monitor consumption, projected credit exhaustion, and subscription details when available.
 //
 // Corresponds with GET /v1/limits (the `GetLimits` operationId).
 func (c *Client) GetLimits(ctx context.Context, params *GetLimitsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8315,7 +10204,7 @@ func (c *Client) GetLimits(ctx context.Context, params *GetLimitsParams, reqEdit
 
 // SearchPeople People
 //
-// Search and retrieve additional information on known persons that exist within Perigon's entity database and as referenced in any article response object. Our database contains over 650,000 people from around the world and is refreshed frequently. People data is derived from Wikidata and includes a wikidataId field that can be used to lookup even more information on Wikidata's website.
+// Search people by name, occupation, or Wikidata ID to identify individuals referenced in news coverage. Retrieve biographical profiles, aliases, occupations, positions, and identifiers for entity-based news searches.
 //
 // Corresponds with GET /v1/people/all (the `SearchPeople` operationId).
 func (c *Client) SearchPeople(ctx context.Context, params *SearchPeopleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8330,9 +10219,26 @@ func (c *Client) SearchPeople(ctx context.Context, params *SearchPeopleParams, r
 	return c.Client.Do(req)
 }
 
+// SearchInstagramPosts Instagram Posts
+//
+// Search Instagram posts and Reels across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching posts with creator details, text excerpts, and engagement metrics when available.
+//
+// Corresponds with GET /v1/social/instagram/posts (the `SearchInstagramPosts` operationId).
+func (c *Client) SearchInstagramPosts(ctx context.Context, params *SearchInstagramPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchInstagramPostsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetLinkedinCompanyPosts LinkedIn Company Posts
 //
-// Get the recent posts of a LinkedIn company page, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Retrieve posts from a specific LinkedIn company page using its URL, with optional article or document filters. Access post text, publication timestamps, author details, and reaction, comment, and share counts when available.
 //
 // Corresponds with GET /v1/social/linkedin/companies/posts (the `GetLinkedinCompanyPosts` operationId).
 func (c *Client) GetLinkedinCompanyPosts(ctx context.Context, params *GetLinkedinCompanyPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8349,7 +10255,7 @@ func (c *Client) GetLinkedinCompanyPosts(ctx context.Context, params *GetLinkedi
 
 // GetLinkedinPersonActivity LinkedIn Person Activity
 //
-// Get the recent posts, comments or reactions of a LinkedIn member, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Retrieve activity from a specific LinkedIn member using their profile URL, selecting posts, comments, or reactions. Access activity text, related posts, author details, timestamps, and engagement counts when available.
 //
 // Corresponds with GET /v1/social/linkedin/people/activity (the `GetLinkedinPersonActivity` operationId).
 func (c *Client) GetLinkedinPersonActivity(ctx context.Context, params *GetLinkedinPersonActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8366,7 +10272,7 @@ func (c *Client) GetLinkedinPersonActivity(ctx context.Context, params *GetLinke
 
 // SearchLinkedinPosts LinkedIn Posts
 //
-// Search public LinkedIn posts by keyword. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search LinkedIn posts by keyword, with filters for publication period, content type, and author title. Sort by relevance or recency and retrieve post text, author profiles, publication dates, and engagement metrics.
 //
 // Corresponds with GET /v1/social/linkedin/posts (the `SearchLinkedinPosts` operationId).
 func (c *Client) SearchLinkedinPosts(ctx context.Context, params *SearchLinkedinPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8381,9 +10287,26 @@ func (c *Client) SearchLinkedinPosts(ctx context.Context, params *SearchLinkedin
 	return c.Client.Do(req)
 }
 
+// SearchPodcastEpisodes Podcast Episodes
+//
+// Search podcast episodes across spoken transcripts, titles, and descriptions, with filters for dates, language, or guest presence. Retrieve episode summaries, matching excerpts, hosts, guests, and audio links when available.
+//
+// Corresponds with GET /v1/social/podcasts/episodes (the `SearchPodcastEpisodes` operationId).
+func (c *Client) SearchPodcastEpisodes(ctx context.Context, params *SearchPodcastEpisodesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchPodcastEpisodesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SearchRedditPosts Reddit Posts
 //
-// Search Reddit posts, optionally within a single subreddit. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search Reddit posts by keyword across communities or within a subreddit, with sorting by relevance, recency, or popularity. Retrieve post text, authors, community details, scores, and engagement counts when available.
 //
 // Corresponds with GET /v1/social/reddit/posts (the `SearchRedditPosts` operationId).
 func (c *Client) SearchRedditPosts(ctx context.Context, params *SearchRedditPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8398,9 +10321,26 @@ func (c *Client) SearchRedditPosts(ctx context.Context, params *SearchRedditPost
 	return c.Client.Do(req)
 }
 
+// SearchTiktokPosts TikTok Posts
+//
+// Search TikTok posts across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching videos and photo posts with creator details, text excerpts, and engagement metrics when available.
+//
+// Corresponds with GET /v1/social/tiktok/posts (the `SearchTiktokPosts` operationId).
+func (c *Client) SearchTiktokPosts(ctx context.Context, params *SearchTiktokPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchTiktokPostsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SearchXPosts X Posts
 //
-// Search recent posts on X (Twitter). Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search posts on X using keywords, hashtags, account operators, or exact phrases, and select top, latest, or media results. Retrieve post text, author handles, timestamps, media links, and engagement metrics when available.
 //
 // Corresponds with GET /v1/social/x/posts (the `SearchXPosts` operationId).
 func (c *Client) SearchXPosts(ctx context.Context, params *SearchXPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8415,9 +10355,43 @@ func (c *Client) SearchXPosts(ctx context.Context, params *SearchXPostsParams, r
 	return c.Client.Do(req)
 }
 
+// GetYoutubeChannelVideos YouTube Channel Videos
+//
+// Retrieve videos from a specific YouTube channel using its handle or channel ID, ordered by recency or popularity. Access titles, descriptions, publication dates, durations, and channel and engagement data when available.
+//
+// Corresponds with GET /v1/social/youtube/channels/videos (the `GetYoutubeChannelVideos` operationId).
+func (c *Client) GetYoutubeChannelVideos(ctx context.Context, params *GetYoutubeChannelVideosParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetYoutubeChannelVideosRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchYoutubeVideos YouTube Videos
+//
+// Search YouTube videos and Shorts by keyword, with filters for region, upload period, and regular video duration. Retrieve video URLs, titles, view counts, and additional metadata depending on the selected content type.
+//
+// Corresponds with GET /v1/social/youtube/videos (the `SearchYoutubeVideos` operationId).
+func (c *Client) SearchYoutubeVideos(ctx context.Context, params *SearchYoutubeVideosParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchYoutubeVideosRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SearchSources Sources
 //
-// Search and filter the 200,000+ media sources available via the Perigon API. The result includes a list of individual media sources that were matched to your specific criteria.
+// Search news media sources by name, domain, coverage topic, location, or audience size. Retrieve source profiles with publishing activity, traffic estimates, coverage statistics, topical coverage data, and bias ratings.
 //
 // Corresponds with GET /v1/sources/all (the `SearchSources` operationId).
 func (c *Client) SearchSources(ctx context.Context, params *SearchSourcesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8434,11 +10408,7 @@ func (c *Client) SearchSources(ctx context.Context, params *SearchSourcesParams,
 
 // SearchStories Stories
 //
-// Track evolving narratives and top news headlines with the '**Stories**' endpoint — it returns structured clusters of related articles with summaries, key points, sentiment scores, and metadata on top people, companies, topics, countries, and categories. Use it to monitor how news stories develop over time, who and what they impact, and where they're gaining traction globally.
-//
-// Each story represents a cluster of related articles grouped during processing. Articles are assigned to a single story, identified by the `clusterId` field. Once a story reaches five articles, a story title is automatically generated based on its content. Stories update as new coverage is processed and key details evolve.
-//
-// To fetch all articles within a specific story, query the `/articles/all` endpoint using the `clusterId` parameter.
+// Search clusters of articles covering the same news story or event. Filter by keyword, topic, entity, location, or date and retrieve AI-generated summaries, key points, coverage statistics, and aggregate sentiment scores.
 //
 // Corresponds with GET /v1/stories/all (the `SearchStories` operationId).
 func (c *Client) SearchStories(ctx context.Context, params *SearchStoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8455,7 +10425,7 @@ func (c *Client) SearchStories(ctx context.Context, params *SearchStoriesParams,
 
 // GetStoryHistory Story History
 //
-// Retrieve previous generated versions of stories and their evolving summaries, key points, questions, and changelogs.
+// Retrieve past versions of news stories by cluster ID and date range to examine how coverage has evolved. Access timestamped summaries, key points, questions and answers, and recorded changes between versions when available.
 //
 // Corresponds with GET /v1/stories/history (the `GetStoryHistory` operationId).
 func (c *Client) GetStoryHistory(ctx context.Context, params *GetStoryHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8472,7 +10442,7 @@ func (c *Client) GetStoryHistory(ctx context.Context, params *GetStoryHistoryPar
 
 // GetStoryCounts Story Count Statistics
 //
-// Count matching stories by their creation time. Results can be grouped by hour, day, week, or month and filtered by supported story attributes.
+// Measure the volume of news stories matching keywords, topics, entities, sources, or geographic filters over time. Retrieve aggregate story counts for a date range or group them by hour, day, week, or month for trend analysis.
 //
 // Corresponds with GET /v1/stories/stats (the `GetStoryCounts` operationId).
 func (c *Client) GetStoryCounts(ctx context.Context, params *GetStoryCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8489,7 +10459,7 @@ func (c *Client) GetStoryCounts(ctx context.Context, params *GetStoryCountsParam
 
 // SearchSummarizerWithBody Search Summarizer
 //
-// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8508,7 +10478,7 @@ func (c *Client) SearchSummarizerWithBody(ctx context.Context, params *SearchSum
 
 // SearchSummarizer Search Summarizer
 //
-// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8527,7 +10497,7 @@ func (c *Client) SearchSummarizer(ctx context.Context, params *SearchSummarizerP
 
 // SearchTopics Topics
 //
-// Search through all available Topics that exist within the Perigon Database.
+// Discover topic labels used to classify news articles and stories by name, category, or subcategory. Retrieve topic identifiers, names, and category labels to populate topic selectors or construct structured news queries.
 //
 // Corresponds with GET /v1/topics/all (the `SearchTopics` operationId).
 func (c *Client) SearchTopics(ctx context.Context, params *SearchTopicsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8542,9 +10512,9 @@ func (c *Client) SearchTopics(ctx context.Context, params *SearchTopicsParams, r
 	return c.Client.Do(req)
 }
 
-// VectorSearchArticlesWithBody News (Vector)
+// VectorSearchArticlesWithBody Articles (Vector)
 //
-// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8561,9 +10531,9 @@ func (c *Client) VectorSearchArticlesWithBody(ctx context.Context, contentType s
 	return c.Client.Do(req)
 }
 
-// VectorSearchArticles News (Vector)
+// VectorSearchArticles Articles (Vector)
 //
-// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8582,7 +10552,7 @@ func (c *Client) VectorSearchArticles(ctx context.Context, body VectorSearchArti
 
 // VectorSearchWikipediaWithBody Wikipedia (Vector)
 //
-// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8601,7 +10571,7 @@ func (c *Client) VectorSearchWikipediaWithBody(ctx context.Context, contentType 
 
 // VectorSearchWikipedia Wikipedia (Vector)
 //
-// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8620,7 +10590,7 @@ func (c *Client) VectorSearchWikipedia(ctx context.Context, body VectorSearchWik
 
 // SearchWikipedia Wikipedia
 //
-// Search and filter all Wikipedia pages available via the Perigon API. The result includes a list of individual pages that were matched to your specific criteria.
+// Search Wikipedia pages by keyword, category, entity ID, revision date, or pageview count. Retrieve page summaries, structured sections, references, external links, and Wikidata metadata for matching pages when available.
 //
 // Corresponds with GET /v1/wikipedia/all (the `SearchWikipedia` operationId).
 func (c *Client) SearchWikipedia(ctx context.Context, params *SearchWikipediaParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12262,6 +14232,208 @@ func NewSearchPeopleRequest(server string, params *SearchPeopleParams) (*http.Re
 	return req, nil
 }
 
+// NewSearchInstagramPostsRequest constructs an http.Request for the SearchInstagramPosts method
+func NewSearchInstagramPostsRequest(server string, params *SearchInstagramPostsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/social/instagram/posts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Keywords != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keywords", *params.Keywords, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Handles != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "handles", *params.Handles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeHandles != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeHandles", *params.ExcludeHandles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Country != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country", *params.Country, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchFields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "searchFields", *params.SearchFields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeKeywords != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeKeywords", *params.ExcludeKeywords, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeLinkOnlyMatches != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeLinkOnlyMatches", *params.ExcludeLinkOnlyMatches, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetLinkedinCompanyPostsRequest constructs an http.Request for the GetLinkedinCompanyPosts method
 func NewGetLinkedinCompanyPostsRequest(server string, params *GetLinkedinCompanyPostsParams) (*http.Request, error) {
 	var err error
@@ -12520,6 +14692,188 @@ func NewSearchLinkedinPostsRequest(server string, params *SearchLinkedinPostsPar
 	return req, nil
 }
 
+// NewSearchPodcastEpisodesRequest constructs an http.Request for the SearchPodcastEpisodes method
+func NewSearchPodcastEpisodesRequest(server string, params *SearchPodcastEpisodesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/social/podcasts/episodes")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PodcastIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "podcastIds", *params.PodcastIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CategoryIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "categoryIds", *params.CategoryIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MinDurationSec != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "minDurationSec", *params.MinDurationSec, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchFields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "searchFields", *params.SearchFields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasGuests != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hasGuests", *params.HasGuests, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasSponsors != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "hasSponsors", *params.HasSponsors, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSearchRedditPostsRequest constructs an http.Request for the SearchRedditPosts method
 func NewSearchRedditPostsRequest(server string, params *SearchRedditPostsParams) (*http.Request, error) {
 	var err error
@@ -12618,6 +14972,208 @@ func NewSearchRedditPostsRequest(server string, params *SearchRedditPostsParams)
 	return req, nil
 }
 
+// NewSearchTiktokPostsRequest constructs an http.Request for the SearchTiktokPosts method
+func NewSearchTiktokPostsRequest(server string, params *SearchTiktokPostsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/social/tiktok/posts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Keywords != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keywords", *params.Keywords, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Handles != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "handles", *params.Handles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeHandles != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeHandles", *params.ExcludeHandles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Country != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "country", *params.Country, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchFields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "searchFields", *params.SearchFields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeKeywords != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeKeywords", *params.ExcludeKeywords, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExcludeLinkOnlyMatches != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "excludeLinkOnlyMatches", *params.ExcludeLinkOnlyMatches, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSearchXPostsRequest constructs an http.Request for the SearchXPosts method
 func NewSearchXPostsRequest(server string, params *SearchXPostsParams) (*http.Request, error) {
 	var err error
@@ -12660,6 +15216,242 @@ func NewSearchXPostsRequest(server string, params *SearchXPostsParams) (*http.Re
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetYoutubeChannelVideosRequest constructs an http.Request for the GetYoutubeChannelVideos method
+func NewGetYoutubeChannelVideosRequest(server string, params *GetYoutubeChannelVideosParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/social/youtube/channels/videos")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Handle != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "handle", *params.Handle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChannelId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channelId", *params.ChannelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSearchYoutubeVideosRequest constructs an http.Request for the SearchYoutubeVideos method
+func NewSearchYoutubeVideosRequest(server string, params *SearchYoutubeVideosParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/social/youtube/videos")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.UploadDate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uploadDate", *params.UploadDate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Region != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "region", *params.Region, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Duration != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "duration", *params.Duration, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if params.Cursor != nil {
@@ -16103,324 +18895,324 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// ListContactPointsWithResponse List contact points
+	// ListContactPointsWithResponse List Contact Points
 	//
-	// List contact points owned by the organization associated with the API key. Supports filtering by status and type. FASTN contact points are excluded from results.
+	// List your organization's notification destinations for AI monitors, with filters for channel type and status. Retrieve contact point IDs, names, delivery settings, current statuses, and verification details when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/contactPoints (the `ListContactPoints` operationId).
 	ListContactPointsWithResponse(ctx context.Context, params *ListContactPointsParams, reqEditors ...RequestEditorFn) (*ListContactPointsResponse, error)
 
-	// CreateContactPointWithBodyWithResponse Create contact point
+	// CreateContactPointWithBodyWithResponse Create Contact Point
 	//
-	// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+	// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/contactPoints (the `CreateContactPoint` operationId).
 	CreateContactPointWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateContactPointResponse, error)
 
-	// CreateContactPointWithResponse Create contact point
+	// CreateContactPointWithResponse Create Contact Point
 	//
-	// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+	// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/contactPoints (the `CreateContactPoint` operationId).
 	CreateContactPointWithResponse(ctx context.Context, body CreateContactPointJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateContactPointResponse, error)
 
-	// DeleteContactPointWithResponse Delete contact point
+	// DeleteContactPointWithResponse Delete Contact Point
 	//
-	// Delete a contact point owned by the organization associated with the API key. Contact points with historical notifications are archived rather than hard-deleted.
+	// Remove a monitor notification destination from your organization using its UUID. Contact points with notification history are archived rather than deleted, and the response returns the associated contact point record.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/api/contactPoints/{uuid} (the `DeleteContactPoint` operationId).
 	DeleteContactPointWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteContactPointResponse, error)
 
-	// GetContactPointWithResponse Get contact point
+	// GetContactPointWithResponse Get Contact Point
 	//
-	// Retrieve a contact point by UUID. Only returns contact points owned by the organization associated with the API key. FASTN contact points are not accessible via this endpoint.
+	// Retrieve a specific monitor notification destination by UUID to inspect its current configuration. Access its name, channel type, status, verification details, and applicable email or webhook settings when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/contactPoints/{uuid} (the `GetContactPoint` operationId).
 	GetContactPointWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetContactPointResponse, error)
 
-	// UpdateContactPointWithBodyWithResponse Update contact point
+	// UpdateContactPointWithBodyWithResponse Update Contact Point
 	//
-	// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/contactPoints/{uuid} (the `UpdateContactPoint` operationId).
 	UpdateContactPointWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateContactPointResponse, error)
 
-	// UpdateContactPointWithResponse Update contact point
+	// UpdateContactPointWithResponse Update Contact Point
 	//
-	// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/contactPoints/{uuid} (the `UpdateContactPoint` operationId).
 	UpdateContactPointWithResponse(ctx context.Context, uuid openapi_types.UUID, body UpdateContactPointJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateContactPointResponse, error)
 
-	// ListMonitorsApiWithResponse List monitors
+	// ListMonitorsApiWithResponse List Monitors
 	//
-	// List AI monitors for the organization associated with the API key. Excludes archived monitors by default. Use the status parameter to filter.
+	// Browse your organization's AI monitors by name, ID, lifecycle status, or classification type. Retrieve monitoring objectives, news and social queries, extraction schemas, schedules, and delivery destinations when configured.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/monitors (the `ListMonitorsApi` operationId).
 	ListMonitorsApiWithResponse(ctx context.Context, params *ListMonitorsApiParams, reqEditors ...RequestEditorFn) (*ListMonitorsApiResponse, error)
 
-	// CreateMonitorApiWithBodyWithResponse Create monitor
+	// CreateMonitorApiWithBodyWithResponse Create Monitor
 	//
-	// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+	// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/monitors (the `CreateMonitorApi` operationId).
 	CreateMonitorApiWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMonitorApiResponse, error)
 
-	// CreateMonitorApiWithResponse Create monitor
+	// CreateMonitorApiWithResponse Create Monitor
 	//
-	// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+	// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/monitors (the `CreateMonitorApi` operationId).
 	CreateMonitorApiWithResponse(ctx context.Context, body CreateMonitorApiJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMonitorApiResponse, error)
 
-	// ArchiveMonitorApiWithResponse Archive monitor
+	// ArchiveMonitorApiWithResponse Archive Monitor
 	//
-	// Archive a monitor. Archived monitors are excluded from list results by default.
+	// Archive an AI monitor by UUID to retire it from active processing and default monitor listings. The response returns the monitor record, including its lifecycle status, monitoring objective, and settings when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/api/monitors/{uuid} (the `ArchiveMonitorApi` operationId).
 	ArchiveMonitorApiWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ArchiveMonitorApiResponse, error)
 
-	// GetMonitorApiWithResponse Get monitor
+	// GetMonitorApiWithResponse Get Monitor
 	//
-	// Retrieve a monitor by UUID for the organization associated with the API key.
+	// Retrieve an AI monitor by UUID to inspect what it tracks and how it is configured. Access its current status, monitoring objective, extraction schema, content queries, schedule, watchlist, and notification destinations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid} (the `GetMonitorApi` operationId).
 	GetMonitorApiWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetMonitorApiResponse, error)
 
-	// UpdateMonitorApiWithBodyWithResponse Update monitor
+	// UpdateMonitorApiWithBodyWithResponse Update Monitor
 	//
-	// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+	// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/monitors/{uuid} (the `UpdateMonitorApi` operationId).
 	UpdateMonitorApiWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMonitorApiResponse, error)
 
-	// UpdateMonitorApiWithResponse Update monitor
+	// UpdateMonitorApiWithResponse Update Monitor
 	//
-	// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+	// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/monitors/{uuid} (the `UpdateMonitorApi` operationId).
 	UpdateMonitorApiWithResponse(ctx context.Context, uuid openapi_types.UUID, body UpdateMonitorApiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMonitorApiResponse, error)
 
-	// ActivateMonitorApiWithResponse Activate monitor
+	// ActivateMonitorApiWithResponse Activate Monitor
 	//
-	// Activate a monitor, starting its processing pipeline.
+	// Activate an AI monitor by UUID to begin or resume evaluating incoming content against its monitoring criteria. The response returns the monitor's lifecycle status and configured objective, queries, and delivery settings.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/monitors/{uuid}/activate (the `ActivateMonitorApi` operationId).
 	ActivateMonitorApiWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ActivateMonitorApiResponse, error)
 
-	// ListMonitorEventsApiWithResponse List monitor events
+	// ListMonitorEventsApiWithResponse List Monitor Events
 	//
-	// List structured events emitted by a monitor. Events represent individual matches detected by the monitor (e.g. a news article matching the monitor's criteria) and are produced asynchronously as new content is ingested.
+	// Retrieve individual matches generated by an AI monitor, with filters for event type and creation date. Results may include custom structured data, summaries, matched entities, related articles, and enrichment status.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/events (the `ListMonitorEventsApi` operationId).
 	ListMonitorEventsApiWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorEventsApiParams, reqEditors ...RequestEditorFn) (*ListMonitorEventsApiResponse, error)
 
-	// ListMonitorNewslettersApiWithResponse List monitor newsletters
+	// ListMonitorNewslettersApiWithResponse List Monitor Newsletters
 	//
-	// List newsletters generated for a monitor. Newsletters bundle a monitor's recent events into a human-readable digest and are produced on the monitor's configured schedule.
+	// Retrieve newsletters generated for an AI monitor, with filters for title and creation date. Access briefing content, creation and update timestamps, and associated article, story, and X post records when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/newsletters (the `ListMonitorNewslettersApi` operationId).
 	ListMonitorNewslettersApiWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorNewslettersApiParams, reqEditors ...RequestEditorFn) (*ListMonitorNewslettersApiResponse, error)
 
-	// PauseMonitorApiWithResponse Pause monitor
+	// PauseMonitorApiWithResponse Pause Monitor
 	//
-	// Pause a monitor, stopping its processing pipeline.
+	// Pause an AI monitor by UUID to suspend monitoring without discarding its configuration. The response returns the monitor record, including its status and monitoring criteria, so you can resume it via the activation endpoint.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/monitors/{uuid}/pause (the `PauseMonitorApi` operationId).
 	PauseMonitorApiWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*PauseMonitorApiResponse, error)
 
-	// ListMonitorSummariesApiWithResponse List monitor summaries
+	// ListMonitorSummariesApiWithResponse List Monitor Summaries
 	//
-	// List AI-generated summaries produced for a monitor as matching content is processed.
+	// Retrieve AI-generated summaries of content matched by a specific monitor, with filters for creation dates. Sort summaries by creation or update time and access their text and corresponding timestamps when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/monitors/{uuid}/summary (the `ListMonitorSummariesApi` operationId).
 	ListMonitorSummariesApiWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ListMonitorSummariesApiParams, reqEditors ...RequestEditorFn) (*ListMonitorSummariesApiResponse, error)
 
-	// ListSourceGroupsWithResponse List source groups
+	// ListSourceGroupsWithResponse List Source Groups
 	//
-	// List source groups owned by the organization associated with the API key, as well as publicly visible source groups. Supports filtering by name and domain.
+	// Browse available source groups by name or publisher domain to discover reusable collections for news searches. Retrieve group identifiers, display names, descriptions, included domains, and visibility when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/sourceGroups (the `ListSourceGroups` operationId).
 	ListSourceGroupsWithResponse(ctx context.Context, params *ListSourceGroupsParams, reqEditors ...RequestEditorFn) (*ListSourceGroupsResponse, error)
 
-	// CreateSourceGroupWithBodyWithResponse Create source group
+	// CreateSourceGroupWithBodyWithResponse Create Source Group
 	//
-	// Create a new source group under the organization associated with the API key.
+	// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/sourceGroups (the `CreateSourceGroup` operationId).
 	CreateSourceGroupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSourceGroupResponse, error)
 
-	// CreateSourceGroupWithResponse Create source group
+	// CreateSourceGroupWithResponse Create Source Group
 	//
-	// Create a new source group under the organization associated with the API key.
+	// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/sourceGroups (the `CreateSourceGroup` operationId).
 	CreateSourceGroupWithResponse(ctx context.Context, body CreateSourceGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSourceGroupResponse, error)
 
-	// ResolveSourceGroupsWithResponse Resolve source groups
+	// ResolveSourceGroupsWithResponse Resolve Source Groups
 	//
-	// Resolve source groups by name. For each name, returns the organization's private source group if one exists, otherwise falls back to the matching public source group.
+	// Resolve source group names into their associated publisher collections without browsing the full directory. Retrieve matching group IDs, domain lists, descriptions, and display names, with private groups taking precedence.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/sourceGroups/resolve (the `ResolveSourceGroups` operationId).
 	ResolveSourceGroupsWithResponse(ctx context.Context, params *ResolveSourceGroupsParams, reqEditors ...RequestEditorFn) (*ResolveSourceGroupsResponse, error)
 
-	// DeleteSourceGroupWithResponse Delete source group
+	// DeleteSourceGroupWithResponse Delete Source Group
 	//
-	// Delete a source group owned by the organization associated with the API key.
+	// Delete a source group by its numeric ID to retire a publisher collection that is no longer needed. The response returns the associated group record, including its name, included domains, and visibility when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/api/sourceGroups/{id} (the `DeleteSourceGroup` operationId).
 	DeleteSourceGroupWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteSourceGroupResponse, error)
 
-	// GetSourceGroupWithResponse Get source group
+	// GetSourceGroupWithResponse Get Source Group
 	//
-	// Retrieve a source group by ID. Only returns source groups owned by the organization associated with the API key.
+	// Retrieve a source group by its numeric ID to inspect the publishers included in a reusable collection. Access its name, display name, description, domain list, visibility, and creation and update dates when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/sourceGroups/{id} (the `GetSourceGroup` operationId).
 	GetSourceGroupWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*GetSourceGroupResponse, error)
 
-	// UpdateSourceGroupWithBodyWithResponse Update source group
+	// UpdateSourceGroupWithBodyWithResponse Update Source Group
 	//
-	// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/sourceGroups/{id} (the `UpdateSourceGroup` operationId).
 	UpdateSourceGroupWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSourceGroupResponse, error)
 
-	// UpdateSourceGroupWithResponse Update source group
+	// UpdateSourceGroupWithResponse Update Source Group
 	//
-	// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/sourceGroups/{id} (the `UpdateSourceGroup` operationId).
 	UpdateSourceGroupWithResponse(ctx context.Context, id int32, body UpdateSourceGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSourceGroupResponse, error)
 
-	// ListWatchlistsWithResponse List watchlists
+	// ListWatchlistsWithResponse List Watchlists
 	//
-	// List watchlists owned by the organization associated with the API key, as well as publicly visible watchlists. Supports filtering by name.
+	// Browse available watchlists by name to discover reusable collections of people and companies. Retrieve watchlist IDs, display names, entity identifiers, aliases, and channel-specific search queries when configured.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/watchlists (the `ListWatchlists` operationId).
 	ListWatchlistsWithResponse(ctx context.Context, params *ListWatchlistsParams, reqEditors ...RequestEditorFn) (*ListWatchlistsResponse, error)
 
-	// CreateWatchlistWithBodyWithResponse Create watchlist
+	// CreateWatchlistWithBodyWithResponse Create Watchlist
 	//
-	// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+	// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/watchlists (the `CreateWatchlist` operationId).
 	CreateWatchlistWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateWatchlistResponse, error)
 
-	// CreateWatchlistWithResponse Create watchlist
+	// CreateWatchlistWithResponse Create Watchlist
 	//
-	// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+	// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/api/watchlists (the `CreateWatchlist` operationId).
 	CreateWatchlistWithResponse(ctx context.Context, body CreateWatchlistJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateWatchlistResponse, error)
 
-	// ResolveWatchlistsWithResponse Resolve watchlists
+	// ResolveWatchlistsWithResponse Resolve Watchlists
 	//
-	// Resolve watchlists by name. For each name, returns the organization's private watchlist if one exists, otherwise falls back to the matching public watchlist.
+	// Resolve watchlist names into their associated collections of people and companies in a single request. Retrieve matching IDs, entity details, aliases, and channel-specific queries, with private watchlists taking precedence.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/watchlists/resolve (the `ResolveWatchlists` operationId).
 	ResolveWatchlistsWithResponse(ctx context.Context, params *ResolveWatchlistsParams, reqEditors ...RequestEditorFn) (*ResolveWatchlistsResponse, error)
 
-	// DeleteWatchlistWithResponse Delete watchlist
+	// DeleteWatchlistWithResponse Delete Watchlist
 	//
-	// Delete a watchlist owned by the organization associated with the API key. A watchlist cannot be deleted if it is attached to active monitors.
+	// Delete a watchlist by numeric ID to retire a collection of people and companies that is no longer needed. The associated watchlist record is returned; deletion is blocked while the list is attached to active monitors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/api/watchlists/{id} (the `DeleteWatchlist` operationId).
 	DeleteWatchlistWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteWatchlistResponse, error)
 
-	// GetWatchlistWithResponse Get watchlist
+	// GetWatchlistWithResponse Get Watchlist
 	//
-	// Retrieve a watchlist by ID. Only returns watchlists owned by the organization associated with the API key.
+	// Retrieve a watchlist by numeric ID to inspect the people and companies it contains. Access its name, description, visibility, entity identifiers, aliases, and configured search queries across news and social channels.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/api/watchlists/{id} (the `GetWatchlist` operationId).
 	GetWatchlistWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*GetWatchlistResponse, error)
 
-	// UpdateWatchlistWithBodyWithResponse Update watchlist
+	// UpdateWatchlistWithBodyWithResponse Update Watchlist
 	//
-	// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/watchlists/{id} (the `UpdateWatchlist` operationId).
 	UpdateWatchlistWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWatchlistResponse, error)
 
-	// UpdateWatchlistWithResponse Update watchlist
+	// UpdateWatchlistWithResponse Update Watchlist
 	//
-	// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+	// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/api/watchlists/{id} (the `UpdateWatchlist` operationId).
 	UpdateWatchlistWithResponse(ctx context.Context, id int32, body UpdateWatchlistJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWatchlistResponse, error)
 
-	// SearchArticlesWithResponse All Articles
+	// SearchArticlesWithResponse Articles
 	//
-	// Search and filter all news articles available via the Perigon API. The result includes a list of individual articles that were matched to your specific criteria.
+	// Search individual news articles by keyword, source, date, topic, entity, or location. Retrieve content, URLs, summaries, sentiment, people, companies, and other enriched data. Availability varies by source and plan.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16429,7 +19221,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchCompaniesWithResponse Companies
 	//
-	// Browse or search for companies Perigon tracks using name, domain, ticker symbol, industry, and more. Supports Boolean search logic and filtering by metadata such as country, exchange, employee count, and IPO date.
+	// Search companies by name, domain, or stock ticker and filter by industry, country, or employee count. Retrieve company IDs, business profiles, leadership, revenue, industry codes, and stock listings when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16438,7 +19230,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchJournalistsWithResponse Journalists
 	//
-	// Search journalists using broad search attributes. Our database contains over 230,000 journalists from around the world and is refreshed frequently.
+	// Discover journalists by name, publication, coverage topic, location, or publishing activity. Retrieve journalist IDs, professional profiles, coverage statistics, social links, and email addresses where available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16447,7 +19239,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetJournalistByIdWithResponse Journalists by ID
 	//
-	// Find additional details on a journalist by using the journalist ID found in an article response object.
+	// Retrieve a journalist profile by ID to enrich article bylines or inspect an author's reporting activity. Access professional details, frequently covered topics, publishers, posting frequency, and contact data when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16456,11 +19248,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLimitsWithResponse Limits
 	//
-	// Returns the authenticated account's current API usage and the limits that apply to it: the number of requests made in the current tracking period, the request limit, the per-second rate limit, and when the counter resets.
-	//
-	// Optionally, pass one or more API keys via the `apiKeys` parameter to check their status. For each supplied key the response reports whether it is `valid` (exists and belongs to your account), `enabled` (a disabled key is 'off'), and whether its `subscription` is active.
-	//
-	// This endpoint is authenticated with your API key but is quota-exempt: calling it does **not** count against your monthly request quota and is not subject to rate limiting. It is intended for liveness/health probes and external dashboards that need to check whether an API key and subscription are active without consuming usage.
+	// Retrieve account usage, credit balances, allowances, and API key status. Access credit rates, active monitor counts, daily monitor consumption, projected credit exhaustion, and subscription details when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16469,16 +19257,25 @@ type ClientWithResponsesInterface interface {
 
 	// SearchPeopleWithResponse People
 	//
-	// Search and retrieve additional information on known persons that exist within Perigon's entity database and as referenced in any article response object. Our database contains over 650,000 people from around the world and is refreshed frequently. People data is derived from Wikidata and includes a wikidataId field that can be used to lookup even more information on Wikidata's website.
+	// Search people by name, occupation, or Wikidata ID to identify individuals referenced in news coverage. Retrieve biographical profiles, aliases, occupations, positions, and identifiers for entity-based news searches.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/people/all (the `SearchPeople` operationId).
 	SearchPeopleWithResponse(ctx context.Context, params *SearchPeopleParams, reqEditors ...RequestEditorFn) (*SearchPeopleResponse, error)
 
+	// SearchInstagramPostsWithResponse Instagram Posts
+	//
+	// Search Instagram posts and Reels across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching posts with creator details, text excerpts, and engagement metrics when available.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/social/instagram/posts (the `SearchInstagramPosts` operationId).
+	SearchInstagramPostsWithResponse(ctx context.Context, params *SearchInstagramPostsParams, reqEditors ...RequestEditorFn) (*SearchInstagramPostsResponse, error)
+
 	// GetLinkedinCompanyPostsWithResponse LinkedIn Company Posts
 	//
-	// Get the recent posts of a LinkedIn company page, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Retrieve posts from a specific LinkedIn company page using its URL, with optional article or document filters. Access post text, publication timestamps, author details, and reaction, comment, and share counts when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16487,7 +19284,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetLinkedinPersonActivityWithResponse LinkedIn Person Activity
 	//
-	// Get the recent posts, comments or reactions of a LinkedIn member, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Retrieve activity from a specific LinkedIn member using their profile URL, selecting posts, comments, or reactions. Access activity text, related posts, author details, timestamps, and engagement counts when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16496,34 +19293,70 @@ type ClientWithResponsesInterface interface {
 
 	// SearchLinkedinPostsWithResponse LinkedIn Posts
 	//
-	// Search public LinkedIn posts by keyword. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search LinkedIn posts by keyword, with filters for publication period, content type, and author title. Sort by relevance or recency and retrieve post text, author profiles, publication dates, and engagement metrics.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/social/linkedin/posts (the `SearchLinkedinPosts` operationId).
 	SearchLinkedinPostsWithResponse(ctx context.Context, params *SearchLinkedinPostsParams, reqEditors ...RequestEditorFn) (*SearchLinkedinPostsResponse, error)
 
+	// SearchPodcastEpisodesWithResponse Podcast Episodes
+	//
+	// Search podcast episodes across spoken transcripts, titles, and descriptions, with filters for dates, language, or guest presence. Retrieve episode summaries, matching excerpts, hosts, guests, and audio links when available.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/social/podcasts/episodes (the `SearchPodcastEpisodes` operationId).
+	SearchPodcastEpisodesWithResponse(ctx context.Context, params *SearchPodcastEpisodesParams, reqEditors ...RequestEditorFn) (*SearchPodcastEpisodesResponse, error)
+
 	// SearchRedditPostsWithResponse Reddit Posts
 	//
-	// Search Reddit posts, optionally within a single subreddit. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search Reddit posts by keyword across communities or within a subreddit, with sorting by relevance, recency, or popularity. Retrieve post text, authors, community details, scores, and engagement counts when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/social/reddit/posts (the `SearchRedditPosts` operationId).
 	SearchRedditPostsWithResponse(ctx context.Context, params *SearchRedditPostsParams, reqEditors ...RequestEditorFn) (*SearchRedditPostsResponse, error)
 
+	// SearchTiktokPostsWithResponse TikTok Posts
+	//
+	// Search TikTok posts across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching videos and photo posts with creator details, text excerpts, and engagement metrics when available.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/social/tiktok/posts (the `SearchTiktokPosts` operationId).
+	SearchTiktokPostsWithResponse(ctx context.Context, params *SearchTiktokPostsParams, reqEditors ...RequestEditorFn) (*SearchTiktokPostsResponse, error)
+
 	// SearchXPostsWithResponse X Posts
 	//
-	// Search recent posts on X (Twitter). Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+	// Search posts on X using keywords, hashtags, account operators, or exact phrases, and select top, latest, or media results. Retrieve post text, author handles, timestamps, media links, and engagement metrics when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/social/x/posts (the `SearchXPosts` operationId).
 	SearchXPostsWithResponse(ctx context.Context, params *SearchXPostsParams, reqEditors ...RequestEditorFn) (*SearchXPostsResponse, error)
 
+	// GetYoutubeChannelVideosWithResponse YouTube Channel Videos
+	//
+	// Retrieve videos from a specific YouTube channel using its handle or channel ID, ordered by recency or popularity. Access titles, descriptions, publication dates, durations, and channel and engagement data when available.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/social/youtube/channels/videos (the `GetYoutubeChannelVideos` operationId).
+	GetYoutubeChannelVideosWithResponse(ctx context.Context, params *GetYoutubeChannelVideosParams, reqEditors ...RequestEditorFn) (*GetYoutubeChannelVideosResponse, error)
+
+	// SearchYoutubeVideosWithResponse YouTube Videos
+	//
+	// Search YouTube videos and Shorts by keyword, with filters for region, upload period, and regular video duration. Retrieve video URLs, titles, view counts, and additional metadata depending on the selected content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/social/youtube/videos (the `SearchYoutubeVideos` operationId).
+	SearchYoutubeVideosWithResponse(ctx context.Context, params *SearchYoutubeVideosParams, reqEditors ...RequestEditorFn) (*SearchYoutubeVideosResponse, error)
+
 	// SearchSourcesWithResponse Sources
 	//
-	// Search and filter the 200,000+ media sources available via the Perigon API. The result includes a list of individual media sources that were matched to your specific criteria.
+	// Search news media sources by name, domain, coverage topic, location, or audience size. Retrieve source profiles with publishing activity, traffic estimates, coverage statistics, topical coverage data, and bias ratings.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16532,11 +19365,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchStoriesWithResponse Stories
 	//
-	// Track evolving narratives and top news headlines with the '**Stories**' endpoint — it returns structured clusters of related articles with summaries, key points, sentiment scores, and metadata on top people, companies, topics, countries, and categories. Use it to monitor how news stories develop over time, who and what they impact, and where they're gaining traction globally.
-	//
-	// Each story represents a cluster of related articles grouped during processing. Articles are assigned to a single story, identified by the `clusterId` field. Once a story reaches five articles, a story title is automatically generated based on its content. Stories update as new coverage is processed and key details evolve.
-	//
-	// To fetch all articles within a specific story, query the `/articles/all` endpoint using the `clusterId` parameter.
+	// Search clusters of articles covering the same news story or event. Filter by keyword, topic, entity, location, or date and retrieve AI-generated summaries, key points, coverage statistics, and aggregate sentiment scores.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16545,7 +19374,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStoryHistoryWithResponse Story History
 	//
-	// Retrieve previous generated versions of stories and their evolving summaries, key points, questions, and changelogs.
+	// Retrieve past versions of news stories by cluster ID and date range to examine how coverage has evolved. Access timestamped summaries, key points, questions and answers, and recorded changes between versions when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16554,7 +19383,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetStoryCountsWithResponse Story Count Statistics
 	//
-	// Count matching stories by their creation time. Results can be grouped by hour, day, week, or month and filtered by supported story attributes.
+	// Measure the volume of news stories matching keywords, topics, entities, sources, or geographic filters over time. Retrieve aggregate story counts for a date range or group them by hour, day, week, or month for trend analysis.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16563,7 +19392,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchSummarizerWithBodyWithResponse Search Summarizer
 	//
-	// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+	// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16572,7 +19401,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchSummarizerWithResponse Search Summarizer
 	//
-	// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+	// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16581,25 +19410,25 @@ type ClientWithResponsesInterface interface {
 
 	// SearchTopicsWithResponse Topics
 	//
-	// Search through all available Topics that exist within the Perigon Database.
+	// Discover topic labels used to classify news articles and stories by name, category, or subcategory. Retrieve topic identifiers, names, and category labels to populate topic selectors or construct structured news queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/topics/all (the `SearchTopics` operationId).
 	SearchTopicsWithResponse(ctx context.Context, params *SearchTopicsParams, reqEditors ...RequestEditorFn) (*SearchTopicsResponse, error)
 
-	// VectorSearchArticlesWithBodyWithResponse News (Vector)
+	// VectorSearchArticlesWithBodyWithResponse Articles (Vector)
 	//
-	// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+	// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/vector/news/all (the `VectorSearchArticles` operationId).
 	VectorSearchArticlesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VectorSearchArticlesResponse, error)
 
-	// VectorSearchArticlesWithResponse News (Vector)
+	// VectorSearchArticlesWithResponse Articles (Vector)
 	//
-	// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+	// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16608,7 +19437,7 @@ type ClientWithResponsesInterface interface {
 
 	// VectorSearchWikipediaWithBodyWithResponse Wikipedia (Vector)
 	//
-	// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+	// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16617,7 +19446,7 @@ type ClientWithResponsesInterface interface {
 
 	// VectorSearchWikipediaWithResponse Wikipedia (Vector)
 	//
-	// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+	// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16626,7 +19455,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchWikipediaWithResponse Wikipedia
 	//
-	// Search and filter all Wikipedia pages available via the Perigon API. The result includes a list of individual pages that were matched to your specific criteria.
+	// Search Wikipedia pages by keyword, category, entity ID, revision date, or pageview count. Retrieve page summaries, structured sections, references, external links, and Wikidata metadata for matching pages when available.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19149,6 +21978,82 @@ func (r SearchPeopleResponse) ContentType() string {
 	return ""
 }
 
+type SearchInstagramPostsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SocialInstagramPostSearchResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON200() *SocialInstagramPostSearchResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchInstagramPostsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchInstagramPostsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchInstagramPostsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchInstagramPostsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchInstagramPostsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetLinkedinCompanyPostsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19377,6 +22282,82 @@ func (r SearchLinkedinPostsResponse) ContentType() string {
 	return ""
 }
 
+type SearchPodcastEpisodesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SocialPodcastEpisodeSearchResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON200() *SocialPodcastEpisodeSearchResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchPodcastEpisodesResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchPodcastEpisodesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchPodcastEpisodesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchPodcastEpisodesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchPodcastEpisodesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SearchRedditPostsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19453,6 +22434,82 @@ func (r SearchRedditPostsResponse) ContentType() string {
 	return ""
 }
 
+type SearchTiktokPostsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SocialTikTokPostSearchResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON200() *SocialTikTokPostSearchResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchTiktokPostsResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchTiktokPostsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchTiktokPostsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchTiktokPostsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchTiktokPostsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SearchXPostsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19523,6 +22580,158 @@ func (r SearchXPostsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SearchXPostsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetYoutubeChannelVideosResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SocialYoutubeVideoSearchResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON200() *SocialYoutubeVideoSearchResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetYoutubeChannelVideosResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetYoutubeChannelVideosResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetYoutubeChannelVideosResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetYoutubeChannelVideosResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetYoutubeChannelVideosResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchYoutubeVideosResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SocialYoutubeVideoSearchResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON200() *SocialYoutubeVideoSearchResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchYoutubeVideosResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchYoutubeVideosResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchYoutubeVideosResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchYoutubeVideosResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchYoutubeVideosResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20213,9 +23422,9 @@ func (r SearchWikipediaResponse) ContentType() string {
 	return ""
 }
 
-// ListContactPointsWithResponse List contact points
+// ListContactPointsWithResponse List Contact Points
 //
-// List contact points owned by the organization associated with the API key. Supports filtering by status and type. FASTN contact points are excluded from results.
+// List your organization's notification destinations for AI monitors, with filters for channel type and status. Retrieve contact point IDs, names, delivery settings, current statuses, and verification details when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20228,9 +23437,9 @@ func (c *ClientWithResponses) ListContactPointsWithResponse(ctx context.Context,
 	return ParseListContactPointsResponse(rsp)
 }
 
-// CreateContactPointWithBodyWithResponse Create contact point
+// CreateContactPointWithBodyWithResponse Create Contact Point
 //
-// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20243,9 +23452,9 @@ func (c *ClientWithResponses) CreateContactPointWithBodyWithResponse(ctx context
 	return ParseCreateContactPointResponse(rsp)
 }
 
-// CreateContactPointWithResponse Create contact point
+// CreateContactPointWithResponse Create Contact Point
 //
-// Create a new contact point under the organization associated with the API key. Only WEBHOOK contact points can be created via the API.
+// Register a webhook destination to receive notifications from AI monitors at your own server. Supply a name and webhook URL, and retrieve the contact point ID, delivery configuration, and verification status when available.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20258,9 +23467,9 @@ func (c *ClientWithResponses) CreateContactPointWithResponse(ctx context.Context
 	return ParseCreateContactPointResponse(rsp)
 }
 
-// DeleteContactPointWithResponse Delete contact point
+// DeleteContactPointWithResponse Delete Contact Point
 //
-// Delete a contact point owned by the organization associated with the API key. Contact points with historical notifications are archived rather than hard-deleted.
+// Remove a monitor notification destination from your organization using its UUID. Contact points with notification history are archived rather than deleted, and the response returns the associated contact point record.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20273,9 +23482,9 @@ func (c *ClientWithResponses) DeleteContactPointWithResponse(ctx context.Context
 	return ParseDeleteContactPointResponse(rsp)
 }
 
-// GetContactPointWithResponse Get contact point
+// GetContactPointWithResponse Get Contact Point
 //
-// Retrieve a contact point by UUID. Only returns contact points owned by the organization associated with the API key. FASTN contact points are not accessible via this endpoint.
+// Retrieve a specific monitor notification destination by UUID to inspect its current configuration. Access its name, channel type, status, verification details, and applicable email or webhook settings when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20288,9 +23497,9 @@ func (c *ClientWithResponses) GetContactPointWithResponse(ctx context.Context, u
 	return ParseGetContactPointResponse(rsp)
 }
 
-// UpdateContactPointWithBodyWithResponse Update contact point
+// UpdateContactPointWithBodyWithResponse Update Contact Point
 //
-// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20303,9 +23512,9 @@ func (c *ClientWithResponses) UpdateContactPointWithBodyWithResponse(ctx context
 	return ParseUpdateContactPointResponse(rsp)
 }
 
-// UpdateContactPointWithResponse Update contact point
+// UpdateContactPointWithResponse Update Contact Point
 //
-// Partially update a contact point owned by the organization associated with the API key. Only provided fields will be updated.
+// Update the name, status, or webhook URL of an existing monitor notification destination identified by UUID. The response includes the contact point's current delivery configuration and verification details when available.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20318,9 +23527,9 @@ func (c *ClientWithResponses) UpdateContactPointWithResponse(ctx context.Context
 	return ParseUpdateContactPointResponse(rsp)
 }
 
-// ListMonitorsApiWithResponse List monitors
+// ListMonitorsApiWithResponse List Monitors
 //
-// List AI monitors for the organization associated with the API key. Excludes archived monitors by default. Use the status parameter to filter.
+// Browse your organization's AI monitors by name, ID, lifecycle status, or classification type. Retrieve monitoring objectives, news and social queries, extraction schemas, schedules, and delivery destinations when configured.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20333,9 +23542,9 @@ func (c *ClientWithResponses) ListMonitorsApiWithResponse(ctx context.Context, p
 	return ParseListMonitorsApiResponse(rsp)
 }
 
-// CreateMonitorApiWithBodyWithResponse Create monitor
+// CreateMonitorApiWithBodyWithResponse Create Monitor
 //
-// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20348,9 +23557,9 @@ func (c *ClientWithResponses) CreateMonitorApiWithBodyWithResponse(ctx context.C
 	return ParseCreateMonitorApiResponse(rsp)
 }
 
-// CreateMonitorApiWithResponse Create monitor
+// CreateMonitorApiWithResponse Create Monitor
 //
-// Create a new AI monitor. Only AI_SIGNAL type is supported; status is required and accepts ACTIVE or DRAFT.
+// Create an AI monitor to track events, mentions, or topics across news and social channels. Define the objective, extraction schema, content queries, schedule, and delivery destinations, and get the monitor's configuration.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20363,9 +23572,9 @@ func (c *ClientWithResponses) CreateMonitorApiWithResponse(ctx context.Context, 
 	return ParseCreateMonitorApiResponse(rsp)
 }
 
-// ArchiveMonitorApiWithResponse Archive monitor
+// ArchiveMonitorApiWithResponse Archive Monitor
 //
-// Archive a monitor. Archived monitors are excluded from list results by default.
+// Archive an AI monitor by UUID to retire it from active processing and default monitor listings. The response returns the monitor record, including its lifecycle status, monitoring objective, and settings when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20378,9 +23587,9 @@ func (c *ClientWithResponses) ArchiveMonitorApiWithResponse(ctx context.Context,
 	return ParseArchiveMonitorApiResponse(rsp)
 }
 
-// GetMonitorApiWithResponse Get monitor
+// GetMonitorApiWithResponse Get Monitor
 //
-// Retrieve a monitor by UUID for the organization associated with the API key.
+// Retrieve an AI monitor by UUID to inspect what it tracks and how it is configured. Access its current status, monitoring objective, extraction schema, content queries, schedule, watchlist, and notification destinations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20393,9 +23602,9 @@ func (c *ClientWithResponses) GetMonitorApiWithResponse(ctx context.Context, uui
 	return ParseGetMonitorApiResponse(rsp)
 }
 
-// UpdateMonitorApiWithBodyWithResponse Update monitor
+// UpdateMonitorApiWithBodyWithResponse Update Monitor
 //
-// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20408,9 +23617,9 @@ func (c *ClientWithResponses) UpdateMonitorApiWithBodyWithResponse(ctx context.C
 	return ParseUpdateMonitorApiResponse(rsp)
 }
 
-// UpdateMonitorApiWithResponse Update monitor
+// UpdateMonitorApiWithResponse Update Monitor
 //
-// Partially update a monitor. Only provided fields are modified. Use /activate, /pause, or DELETE to change monitor status.
+// Modify an existing AI monitor's objective, classification, extraction schema, content queries, schedule, or notification destinations. The response returns its configuration; use dedicated actions to change lifecycle status.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20423,9 +23632,9 @@ func (c *ClientWithResponses) UpdateMonitorApiWithResponse(ctx context.Context, 
 	return ParseUpdateMonitorApiResponse(rsp)
 }
 
-// ActivateMonitorApiWithResponse Activate monitor
+// ActivateMonitorApiWithResponse Activate Monitor
 //
-// Activate a monitor, starting its processing pipeline.
+// Activate an AI monitor by UUID to begin or resume evaluating incoming content against its monitoring criteria. The response returns the monitor's lifecycle status and configured objective, queries, and delivery settings.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20438,9 +23647,9 @@ func (c *ClientWithResponses) ActivateMonitorApiWithResponse(ctx context.Context
 	return ParseActivateMonitorApiResponse(rsp)
 }
 
-// ListMonitorEventsApiWithResponse List monitor events
+// ListMonitorEventsApiWithResponse List Monitor Events
 //
-// List structured events emitted by a monitor. Events represent individual matches detected by the monitor (e.g. a news article matching the monitor's criteria) and are produced asynchronously as new content is ingested.
+// Retrieve individual matches generated by an AI monitor, with filters for event type and creation date. Results may include custom structured data, summaries, matched entities, related articles, and enrichment status.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20453,9 +23662,9 @@ func (c *ClientWithResponses) ListMonitorEventsApiWithResponse(ctx context.Conte
 	return ParseListMonitorEventsApiResponse(rsp)
 }
 
-// ListMonitorNewslettersApiWithResponse List monitor newsletters
+// ListMonitorNewslettersApiWithResponse List Monitor Newsletters
 //
-// List newsletters generated for a monitor. Newsletters bundle a monitor's recent events into a human-readable digest and are produced on the monitor's configured schedule.
+// Retrieve newsletters generated for an AI monitor, with filters for title and creation date. Access briefing content, creation and update timestamps, and associated article, story, and X post records when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20468,9 +23677,9 @@ func (c *ClientWithResponses) ListMonitorNewslettersApiWithResponse(ctx context.
 	return ParseListMonitorNewslettersApiResponse(rsp)
 }
 
-// PauseMonitorApiWithResponse Pause monitor
+// PauseMonitorApiWithResponse Pause Monitor
 //
-// Pause a monitor, stopping its processing pipeline.
+// Pause an AI monitor by UUID to suspend monitoring without discarding its configuration. The response returns the monitor record, including its status and monitoring criteria, so you can resume it via the activation endpoint.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20483,9 +23692,9 @@ func (c *ClientWithResponses) PauseMonitorApiWithResponse(ctx context.Context, u
 	return ParsePauseMonitorApiResponse(rsp)
 }
 
-// ListMonitorSummariesApiWithResponse List monitor summaries
+// ListMonitorSummariesApiWithResponse List Monitor Summaries
 //
-// List AI-generated summaries produced for a monitor as matching content is processed.
+// Retrieve AI-generated summaries of content matched by a specific monitor, with filters for creation dates. Sort summaries by creation or update time and access their text and corresponding timestamps when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20498,9 +23707,9 @@ func (c *ClientWithResponses) ListMonitorSummariesApiWithResponse(ctx context.Co
 	return ParseListMonitorSummariesApiResponse(rsp)
 }
 
-// ListSourceGroupsWithResponse List source groups
+// ListSourceGroupsWithResponse List Source Groups
 //
-// List source groups owned by the organization associated with the API key, as well as publicly visible source groups. Supports filtering by name and domain.
+// Browse available source groups by name or publisher domain to discover reusable collections for news searches. Retrieve group identifiers, display names, descriptions, included domains, and visibility when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20513,9 +23722,9 @@ func (c *ClientWithResponses) ListSourceGroupsWithResponse(ctx context.Context, 
 	return ParseListSourceGroupsResponse(rsp)
 }
 
-// CreateSourceGroupWithBodyWithResponse Create source group
+// CreateSourceGroupWithBodyWithResponse Create Source Group
 //
-// Create a new source group under the organization associated with the API key.
+// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20528,9 +23737,9 @@ func (c *ClientWithResponses) CreateSourceGroupWithBodyWithResponse(ctx context.
 	return ParseCreateSourceGroupResponse(rsp)
 }
 
-// CreateSourceGroupWithResponse Create source group
+// CreateSourceGroupWithResponse Create Source Group
 //
-// Create a new source group under the organization associated with the API key.
+// Create a named collection of publisher domains for reuse in news queries and AI monitors. Supply the domains and an optional display name and description, and receive the resulting source group record with its identifier.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20543,9 +23752,9 @@ func (c *ClientWithResponses) CreateSourceGroupWithResponse(ctx context.Context,
 	return ParseCreateSourceGroupResponse(rsp)
 }
 
-// ResolveSourceGroupsWithResponse Resolve source groups
+// ResolveSourceGroupsWithResponse Resolve Source Groups
 //
-// Resolve source groups by name. For each name, returns the organization's private source group if one exists, otherwise falls back to the matching public source group.
+// Resolve source group names into their associated publisher collections without browsing the full directory. Retrieve matching group IDs, domain lists, descriptions, and display names, with private groups taking precedence.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20558,9 +23767,9 @@ func (c *ClientWithResponses) ResolveSourceGroupsWithResponse(ctx context.Contex
 	return ParseResolveSourceGroupsResponse(rsp)
 }
 
-// DeleteSourceGroupWithResponse Delete source group
+// DeleteSourceGroupWithResponse Delete Source Group
 //
-// Delete a source group owned by the organization associated with the API key.
+// Delete a source group by its numeric ID to retire a publisher collection that is no longer needed. The response returns the associated group record, including its name, included domains, and visibility when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20573,9 +23782,9 @@ func (c *ClientWithResponses) DeleteSourceGroupWithResponse(ctx context.Context,
 	return ParseDeleteSourceGroupResponse(rsp)
 }
 
-// GetSourceGroupWithResponse Get source group
+// GetSourceGroupWithResponse Get Source Group
 //
-// Retrieve a source group by ID. Only returns source groups owned by the organization associated with the API key.
+// Retrieve a source group by its numeric ID to inspect the publishers included in a reusable collection. Access its name, display name, description, domain list, visibility, and creation and update dates when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20588,9 +23797,9 @@ func (c *ClientWithResponses) GetSourceGroupWithResponse(ctx context.Context, id
 	return ParseGetSourceGroupResponse(rsp)
 }
 
-// UpdateSourceGroupWithBodyWithResponse Update source group
+// UpdateSourceGroupWithBodyWithResponse Update Source Group
 //
-// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20603,9 +23812,9 @@ func (c *ClientWithResponses) UpdateSourceGroupWithBodyWithResponse(ctx context.
 	return ParseUpdateSourceGroupResponse(rsp)
 }
 
-// UpdateSourceGroupWithResponse Update source group
+// UpdateSourceGroupWithResponse Update Source Group
 //
-// Partially update a source group owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing source group by numeric ID to revise the publisher collection used in searches or monitors. Change its name, display name, description, or domain list and receive the resulting source group record.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20618,9 +23827,9 @@ func (c *ClientWithResponses) UpdateSourceGroupWithResponse(ctx context.Context,
 	return ParseUpdateSourceGroupResponse(rsp)
 }
 
-// ListWatchlistsWithResponse List watchlists
+// ListWatchlistsWithResponse List Watchlists
 //
-// List watchlists owned by the organization associated with the API key, as well as publicly visible watchlists. Supports filtering by name.
+// Browse available watchlists by name to discover reusable collections of people and companies. Retrieve watchlist IDs, display names, entity identifiers, aliases, and channel-specific search queries when configured.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20633,9 +23842,9 @@ func (c *ClientWithResponses) ListWatchlistsWithResponse(ctx context.Context, pa
 	return ParseListWatchlistsResponse(rsp)
 }
 
-// CreateWatchlistWithBodyWithResponse Create watchlist
+// CreateWatchlistWithBodyWithResponse Create Watchlist
 //
-// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20648,9 +23857,9 @@ func (c *ClientWithResponses) CreateWatchlistWithBodyWithResponse(ctx context.Co
 	return ParseCreateWatchlistResponse(rsp)
 }
 
-// CreateWatchlistWithResponse Create watchlist
+// CreateWatchlistWithResponse Create Watchlist
 //
-// Create a new watchlist under the organization associated with the API key. A watchlist can contain up to 100 combined people and companies.
+// Create a reusable watchlist of people and companies for tracking mentions in news and social content. Define entity names, identifiers, aliases, and channel-specific queries, and receive the resulting watchlist record.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20663,9 +23872,9 @@ func (c *ClientWithResponses) CreateWatchlistWithResponse(ctx context.Context, b
 	return ParseCreateWatchlistResponse(rsp)
 }
 
-// ResolveWatchlistsWithResponse Resolve watchlists
+// ResolveWatchlistsWithResponse Resolve Watchlists
 //
-// Resolve watchlists by name. For each name, returns the organization's private watchlist if one exists, otherwise falls back to the matching public watchlist.
+// Resolve watchlist names into their associated collections of people and companies in a single request. Retrieve matching IDs, entity details, aliases, and channel-specific queries, with private watchlists taking precedence.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20678,9 +23887,9 @@ func (c *ClientWithResponses) ResolveWatchlistsWithResponse(ctx context.Context,
 	return ParseResolveWatchlistsResponse(rsp)
 }
 
-// DeleteWatchlistWithResponse Delete watchlist
+// DeleteWatchlistWithResponse Delete Watchlist
 //
-// Delete a watchlist owned by the organization associated with the API key. A watchlist cannot be deleted if it is attached to active monitors.
+// Delete a watchlist by numeric ID to retire a collection of people and companies that is no longer needed. The associated watchlist record is returned; deletion is blocked while the list is attached to active monitors.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20693,9 +23902,9 @@ func (c *ClientWithResponses) DeleteWatchlistWithResponse(ctx context.Context, i
 	return ParseDeleteWatchlistResponse(rsp)
 }
 
-// GetWatchlistWithResponse Get watchlist
+// GetWatchlistWithResponse Get Watchlist
 //
-// Retrieve a watchlist by ID. Only returns watchlists owned by the organization associated with the API key.
+// Retrieve a watchlist by numeric ID to inspect the people and companies it contains. Access its name, description, visibility, entity identifiers, aliases, and configured search queries across news and social channels.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20708,9 +23917,9 @@ func (c *ClientWithResponses) GetWatchlistWithResponse(ctx context.Context, id i
 	return ParseGetWatchlistResponse(rsp)
 }
 
-// UpdateWatchlistWithBodyWithResponse Update watchlist
+// UpdateWatchlistWithBodyWithResponse Update Watchlist
 //
-// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20723,9 +23932,9 @@ func (c *ClientWithResponses) UpdateWatchlistWithBodyWithResponse(ctx context.Co
 	return ParseUpdateWatchlistResponse(rsp)
 }
 
-// UpdateWatchlistWithResponse Update watchlist
+// UpdateWatchlistWithResponse Update Watchlist
 //
-// Partially update a watchlist owned by the organization associated with the API key. Only provided fields will be updated.
+// Update an existing watchlist to revise its collection of people and companies or its display settings. Change entity identifiers, aliases, and channel-specific search queries and receive the resulting watchlist record.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20738,9 +23947,9 @@ func (c *ClientWithResponses) UpdateWatchlistWithResponse(ctx context.Context, i
 	return ParseUpdateWatchlistResponse(rsp)
 }
 
-// SearchArticlesWithResponse All Articles
+// SearchArticlesWithResponse Articles
 //
-// Search and filter all news articles available via the Perigon API. The result includes a list of individual articles that were matched to your specific criteria.
+// Search individual news articles by keyword, source, date, topic, entity, or location. Retrieve content, URLs, summaries, sentiment, people, companies, and other enriched data. Availability varies by source and plan.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20755,7 +23964,7 @@ func (c *ClientWithResponses) SearchArticlesWithResponse(ctx context.Context, pa
 
 // SearchCompaniesWithResponse Companies
 //
-// Browse or search for companies Perigon tracks using name, domain, ticker symbol, industry, and more. Supports Boolean search logic and filtering by metadata such as country, exchange, employee count, and IPO date.
+// Search companies by name, domain, or stock ticker and filter by industry, country, or employee count. Retrieve company IDs, business profiles, leadership, revenue, industry codes, and stock listings when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20770,7 +23979,7 @@ func (c *ClientWithResponses) SearchCompaniesWithResponse(ctx context.Context, p
 
 // SearchJournalistsWithResponse Journalists
 //
-// Search journalists using broad search attributes. Our database contains over 230,000 journalists from around the world and is refreshed frequently.
+// Discover journalists by name, publication, coverage topic, location, or publishing activity. Retrieve journalist IDs, professional profiles, coverage statistics, social links, and email addresses where available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20785,7 +23994,7 @@ func (c *ClientWithResponses) SearchJournalistsWithResponse(ctx context.Context,
 
 // GetJournalistByIdWithResponse Journalists by ID
 //
-// Find additional details on a journalist by using the journalist ID found in an article response object.
+// Retrieve a journalist profile by ID to enrich article bylines or inspect an author's reporting activity. Access professional details, frequently covered topics, publishers, posting frequency, and contact data when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20800,11 +24009,7 @@ func (c *ClientWithResponses) GetJournalistByIdWithResponse(ctx context.Context,
 
 // GetLimitsWithResponse Limits
 //
-// Returns the authenticated account's current API usage and the limits that apply to it: the number of requests made in the current tracking period, the request limit, the per-second rate limit, and when the counter resets.
-//
-// Optionally, pass one or more API keys via the `apiKeys` parameter to check their status. For each supplied key the response reports whether it is `valid` (exists and belongs to your account), `enabled` (a disabled key is 'off'), and whether its `subscription` is active.
-//
-// This endpoint is authenticated with your API key but is quota-exempt: calling it does **not** count against your monthly request quota and is not subject to rate limiting. It is intended for liveness/health probes and external dashboards that need to check whether an API key and subscription are active without consuming usage.
+// Retrieve account usage, credit balances, allowances, and API key status. Access credit rates, active monitor counts, daily monitor consumption, projected credit exhaustion, and subscription details when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20819,7 +24024,7 @@ func (c *ClientWithResponses) GetLimitsWithResponse(ctx context.Context, params 
 
 // SearchPeopleWithResponse People
 //
-// Search and retrieve additional information on known persons that exist within Perigon's entity database and as referenced in any article response object. Our database contains over 650,000 people from around the world and is refreshed frequently. People data is derived from Wikidata and includes a wikidataId field that can be used to lookup even more information on Wikidata's website.
+// Search people by name, occupation, or Wikidata ID to identify individuals referenced in news coverage. Retrieve biographical profiles, aliases, occupations, positions, and identifiers for entity-based news searches.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20832,9 +24037,24 @@ func (c *ClientWithResponses) SearchPeopleWithResponse(ctx context.Context, para
 	return ParseSearchPeopleResponse(rsp)
 }
 
+// SearchInstagramPostsWithResponse Instagram Posts
+//
+// Search Instagram posts and Reels across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching posts with creator details, text excerpts, and engagement metrics when available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/social/instagram/posts (the `SearchInstagramPosts` operationId).
+func (c *ClientWithResponses) SearchInstagramPostsWithResponse(ctx context.Context, params *SearchInstagramPostsParams, reqEditors ...RequestEditorFn) (*SearchInstagramPostsResponse, error) {
+	rsp, err := c.SearchInstagramPosts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchInstagramPostsResponse(rsp)
+}
+
 // GetLinkedinCompanyPostsWithResponse LinkedIn Company Posts
 //
-// Get the recent posts of a LinkedIn company page, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Retrieve posts from a specific LinkedIn company page using its URL, with optional article or document filters. Access post text, publication timestamps, author details, and reaction, comment, and share counts when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20849,7 +24069,7 @@ func (c *ClientWithResponses) GetLinkedinCompanyPostsWithResponse(ctx context.Co
 
 // GetLinkedinPersonActivityWithResponse LinkedIn Person Activity
 //
-// Get the recent posts, comments or reactions of a LinkedIn member, newest first. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Retrieve activity from a specific LinkedIn member using their profile URL, selecting posts, comments, or reactions. Access activity text, related posts, author details, timestamps, and engagement counts when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20864,7 +24084,7 @@ func (c *ClientWithResponses) GetLinkedinPersonActivityWithResponse(ctx context.
 
 // SearchLinkedinPostsWithResponse LinkedIn Posts
 //
-// Search public LinkedIn posts by keyword. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search LinkedIn posts by keyword, with filters for publication period, content type, and author title. Sort by relevance or recency and retrieve post text, author profiles, publication dates, and engagement metrics.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20877,9 +24097,24 @@ func (c *ClientWithResponses) SearchLinkedinPostsWithResponse(ctx context.Contex
 	return ParseSearchLinkedinPostsResponse(rsp)
 }
 
+// SearchPodcastEpisodesWithResponse Podcast Episodes
+//
+// Search podcast episodes across spoken transcripts, titles, and descriptions, with filters for dates, language, or guest presence. Retrieve episode summaries, matching excerpts, hosts, guests, and audio links when available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/social/podcasts/episodes (the `SearchPodcastEpisodes` operationId).
+func (c *ClientWithResponses) SearchPodcastEpisodesWithResponse(ctx context.Context, params *SearchPodcastEpisodesParams, reqEditors ...RequestEditorFn) (*SearchPodcastEpisodesResponse, error) {
+	rsp, err := c.SearchPodcastEpisodes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchPodcastEpisodesResponse(rsp)
+}
+
 // SearchRedditPostsWithResponse Reddit Posts
 //
-// Search Reddit posts, optionally within a single subreddit. Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search Reddit posts by keyword across communities or within a subreddit, with sorting by relevance, recency, or popularity. Retrieve post text, authors, community details, scores, and engagement counts when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20892,9 +24127,24 @@ func (c *ClientWithResponses) SearchRedditPostsWithResponse(ctx context.Context,
 	return ParseSearchRedditPostsResponse(rsp)
 }
 
+// SearchTiktokPostsWithResponse TikTok Posts
+//
+// Search TikTok posts across captions, transcripts, on-screen text, and hashtags, or by account handle. Retrieve matching videos and photo posts with creator details, text excerpts, and engagement metrics when available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/social/tiktok/posts (the `SearchTiktokPosts` operationId).
+func (c *ClientWithResponses) SearchTiktokPostsWithResponse(ctx context.Context, params *SearchTiktokPostsParams, reqEditors ...RequestEditorFn) (*SearchTiktokPostsResponse, error) {
+	rsp, err := c.SearchTiktokPosts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchTiktokPostsResponse(rsp)
+}
+
 // SearchXPostsWithResponse X Posts
 //
-// Search recent posts on X (Twitter). Each request counts against your social request quota if your plan has one, otherwise against your regular request quota.
+// Search posts on X using keywords, hashtags, account operators, or exact phrases, and select top, latest, or media results. Retrieve post text, author handles, timestamps, media links, and engagement metrics when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20907,9 +24157,39 @@ func (c *ClientWithResponses) SearchXPostsWithResponse(ctx context.Context, para
 	return ParseSearchXPostsResponse(rsp)
 }
 
+// GetYoutubeChannelVideosWithResponse YouTube Channel Videos
+//
+// Retrieve videos from a specific YouTube channel using its handle or channel ID, ordered by recency or popularity. Access titles, descriptions, publication dates, durations, and channel and engagement data when available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/social/youtube/channels/videos (the `GetYoutubeChannelVideos` operationId).
+func (c *ClientWithResponses) GetYoutubeChannelVideosWithResponse(ctx context.Context, params *GetYoutubeChannelVideosParams, reqEditors ...RequestEditorFn) (*GetYoutubeChannelVideosResponse, error) {
+	rsp, err := c.GetYoutubeChannelVideos(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetYoutubeChannelVideosResponse(rsp)
+}
+
+// SearchYoutubeVideosWithResponse YouTube Videos
+//
+// Search YouTube videos and Shorts by keyword, with filters for region, upload period, and regular video duration. Retrieve video URLs, titles, view counts, and additional metadata depending on the selected content type.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/social/youtube/videos (the `SearchYoutubeVideos` operationId).
+func (c *ClientWithResponses) SearchYoutubeVideosWithResponse(ctx context.Context, params *SearchYoutubeVideosParams, reqEditors ...RequestEditorFn) (*SearchYoutubeVideosResponse, error) {
+	rsp, err := c.SearchYoutubeVideos(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchYoutubeVideosResponse(rsp)
+}
+
 // SearchSourcesWithResponse Sources
 //
-// Search and filter the 200,000+ media sources available via the Perigon API. The result includes a list of individual media sources that were matched to your specific criteria.
+// Search news media sources by name, domain, coverage topic, location, or audience size. Retrieve source profiles with publishing activity, traffic estimates, coverage statistics, topical coverage data, and bias ratings.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20924,11 +24204,7 @@ func (c *ClientWithResponses) SearchSourcesWithResponse(ctx context.Context, par
 
 // SearchStoriesWithResponse Stories
 //
-// Track evolving narratives and top news headlines with the '**Stories**' endpoint — it returns structured clusters of related articles with summaries, key points, sentiment scores, and metadata on top people, companies, topics, countries, and categories. Use it to monitor how news stories develop over time, who and what they impact, and where they're gaining traction globally.
-//
-// Each story represents a cluster of related articles grouped during processing. Articles are assigned to a single story, identified by the `clusterId` field. Once a story reaches five articles, a story title is automatically generated based on its content. Stories update as new coverage is processed and key details evolve.
-//
-// To fetch all articles within a specific story, query the `/articles/all` endpoint using the `clusterId` parameter.
+// Search clusters of articles covering the same news story or event. Filter by keyword, topic, entity, location, or date and retrieve AI-generated summaries, key points, coverage statistics, and aggregate sentiment scores.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20943,7 +24219,7 @@ func (c *ClientWithResponses) SearchStoriesWithResponse(ctx context.Context, par
 
 // GetStoryHistoryWithResponse Story History
 //
-// Retrieve previous generated versions of stories and their evolving summaries, key points, questions, and changelogs.
+// Retrieve past versions of news stories by cluster ID and date range to examine how coverage has evolved. Access timestamped summaries, key points, questions and answers, and recorded changes between versions when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20958,7 +24234,7 @@ func (c *ClientWithResponses) GetStoryHistoryWithResponse(ctx context.Context, p
 
 // GetStoryCountsWithResponse Story Count Statistics
 //
-// Count matching stories by their creation time. Results can be grouped by hour, day, week, or month and filtered by supported story attributes.
+// Measure the volume of news stories matching keywords, topics, entities, sources, or geographic filters over time. Retrieve aggregate story counts for a date range or group them by hour, day, week, or month for trend analysis.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -20973,7 +24249,7 @@ func (c *ClientWithResponses) GetStoryCountsWithResponse(ctx context.Context, pa
 
 // SearchSummarizerWithBodyWithResponse Search Summarizer
 //
-// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20988,7 +24264,7 @@ func (c *ClientWithResponses) SearchSummarizerWithBodyWithResponse(ctx context.C
 
 // SearchSummarizerWithResponse Search Summarizer
 //
-// Produce one concise summary from up to 100 articles matching the supplied filters. Use the prompt and summarization fields to control which insights are highlighted. When method is CLUSTERS, article-only parameters such as articleId, page, sortBy, watchlist, reprintGroupId, exclusion filters, prefixTaxonomy, and highlighting options are ignored.
+// Generate an AI-written summary of news coverage matching your search criteria, using articles or articles selected from stories. Customize the prompt, model, and source fields, and receive the summary and article records.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21003,7 +24279,7 @@ func (c *ClientWithResponses) SearchSummarizerWithResponse(ctx context.Context, 
 
 // SearchTopicsWithResponse Topics
 //
-// Search through all available Topics that exist within the Perigon Database.
+// Discover topic labels used to classify news articles and stories by name, category, or subcategory. Retrieve topic identifiers, names, and category labels to populate topic selectors or construct structured news queries.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -21016,9 +24292,9 @@ func (c *ClientWithResponses) SearchTopicsWithResponse(ctx context.Context, para
 	return ParseSearchTopicsResponse(rsp)
 }
 
-// VectorSearchArticlesWithBodyWithResponse News (Vector)
+// VectorSearchArticlesWithBodyWithResponse Articles (Vector)
 //
-// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21031,9 +24307,9 @@ func (c *ClientWithResponses) VectorSearchArticlesWithBodyWithResponse(ctx conte
 	return ParseVectorSearchArticlesResponse(rsp)
 }
 
-// VectorSearchArticlesWithResponse News (Vector)
+// VectorSearchArticlesWithResponse Articles (Vector)
 //
-// Perform a natural language search over news articles from the past 6 months using semantic relevance. The result includes a list of articles most closely matched to your query intent.
+// Find news articles by semantic relevance to a natural-language prompt, with filters for dates, publishers, topics, or entities. Retrieve scored article results with summaries and enriched metadata when available.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21048,7 +24324,7 @@ func (c *ClientWithResponses) VectorSearchArticlesWithResponse(ctx context.Conte
 
 // VectorSearchWikipediaWithBodyWithResponse Wikipedia (Vector)
 //
-// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21063,7 +24339,7 @@ func (c *ClientWithResponses) VectorSearchWikipediaWithBodyWithResponse(ctx cont
 
 // VectorSearchWikipediaWithResponse Wikipedia (Vector)
 //
-// Perform a natural language search over Wikipedia pages using semantic relevance. The result includes a list of page sections most closely matched to your query intent.
+// Find relevant Wikipedia page sections using a natural-language prompt and optional entity, revision date, or pageview filters. Retrieve scored matches with section text, page titles, and Wikidata identifiers when available.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21078,7 +24354,7 @@ func (c *ClientWithResponses) VectorSearchWikipediaWithResponse(ctx context.Cont
 
 // SearchWikipediaWithResponse Wikipedia
 //
-// Search and filter all Wikipedia pages available via the Perigon API. The result includes a list of individual pages that were matched to your specific criteria.
+// Search Wikipedia pages by keyword, category, entity ID, revision date, or pageview count. Retrieve page summaries, structured sections, references, external links, and Wikidata metadata for matching pages when available.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -23111,6 +26387,67 @@ func ParseSearchPeopleResponse(rsp *http.Response) (*SearchPeopleResponse, error
 	return response, nil
 }
 
+// ParseSearchInstagramPostsResponse parses an HTTP response from a SearchInstagramPostsWithResponse call
+func ParseSearchInstagramPostsResponse(rsp *http.Response) (*SearchInstagramPostsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchInstagramPostsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SocialInstagramPostSearchResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetLinkedinCompanyPostsResponse parses an HTTP response from a GetLinkedinCompanyPostsWithResponse call
 func ParseGetLinkedinCompanyPostsResponse(rsp *http.Response) (*GetLinkedinCompanyPostsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -23294,6 +26631,67 @@ func ParseSearchLinkedinPostsResponse(rsp *http.Response) (*SearchLinkedinPostsR
 	return response, nil
 }
 
+// ParseSearchPodcastEpisodesResponse parses an HTTP response from a SearchPodcastEpisodesWithResponse call
+func ParseSearchPodcastEpisodesResponse(rsp *http.Response) (*SearchPodcastEpisodesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchPodcastEpisodesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SocialPodcastEpisodeSearchResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSearchRedditPostsResponse parses an HTTP response from a SearchRedditPostsWithResponse call
 func ParseSearchRedditPostsResponse(rsp *http.Response) (*SearchRedditPostsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -23355,6 +26753,67 @@ func ParseSearchRedditPostsResponse(rsp *http.Response) (*SearchRedditPostsRespo
 	return response, nil
 }
 
+// ParseSearchTiktokPostsResponse parses an HTTP response from a SearchTiktokPostsWithResponse call
+func ParseSearchTiktokPostsResponse(rsp *http.Response) (*SearchTiktokPostsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchTiktokPostsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SocialTikTokPostSearchResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSearchXPostsResponse parses an HTTP response from a SearchXPostsWithResponse call
 func ParseSearchXPostsResponse(rsp *http.Response) (*SearchXPostsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -23371,6 +26830,128 @@ func ParseSearchXPostsResponse(rsp *http.Response) (*SearchXPostsResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SocialXPostSearchResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetYoutubeChannelVideosResponse parses an HTTP response from a GetYoutubeChannelVideosWithResponse call
+func ParseGetYoutubeChannelVideosResponse(rsp *http.Response) (*GetYoutubeChannelVideosResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetYoutubeChannelVideosResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SocialYoutubeVideoSearchResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchYoutubeVideosResponse parses an HTTP response from a SearchYoutubeVideosWithResponse call
+func ParseSearchYoutubeVideosResponse(rsp *http.Response) (*SearchYoutubeVideosResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchYoutubeVideosResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SocialYoutubeVideoSearchResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
