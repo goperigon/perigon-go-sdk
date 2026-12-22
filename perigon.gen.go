@@ -4507,8 +4507,8 @@ type SignalEventDto struct {
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 
 	// Data Structured event fields defined by the monitor's data schema. May also include standard source fields describing the event's primary source: url, pubDate, authorsByline, language, title, content (Mentions social posts only), and sourceChannel (NEWS, INSTAGRAM, LINKEDIN, PODCAST, REDDIT, TIKTOK, X, or YOUTUBE). These fields are not guaranteed; older events or events whose producer did not supply them may omit any of them.
-	Data      *map[string]map[string]interface{} `json:"data,omitempty"`
-	Duplicate *bool                              `json:"duplicate,omitempty"`
+	Data      *map[string]interface{} `json:"data,omitempty"`
+	Duplicate *bool                   `json:"duplicate,omitempty"`
 
 	// Entities Entities matched in the content that produced the event.
 	Entities *[]MatchedEntityData `json:"entities,omitempty"`
@@ -4539,8 +4539,7 @@ type SignalEventDto struct {
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 
 	// Uuid Unique identifier for the monitor event.
-	Uuid   *openapi_types.UUID `json:"uuid,omitempty"`
-	XPosts *[]XPost            `json:"xPosts,omitempty"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // SignalEventDtoFillbotStatus Current event enrichment status. Accepts PENDING, IN_PROGRESS, COMPLETE, or EXHAUSTED.
@@ -4662,8 +4661,7 @@ type SignalNewsletterDto struct {
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 
 	// Uuid Unique identifier for the newsletter.
-	Uuid   *openapi_types.UUID `json:"uuid,omitempty"`
-	XPosts *map[string]XPost   `json:"xPosts,omitempty"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // SignalNewsletterSortBy Required field used to sort newsletters. Accepts createdAt or updatedAt.
@@ -5869,34 +5867,6 @@ type WikipediaSearchResult struct {
 type WikipediaVectorSearchResult struct {
 	Results []ScoredDataWikiData `json:"results"`
 	Status  int32                `json:"status"`
-}
-
-// XPost defines model for XPost.
-type XPost struct {
-	AvatarUrl  *string    `json:"avatarUrl,omitempty"`
-	Bookmarks  *int64     `json:"bookmarks,omitempty"`
-	CreatedAt  time.Time  `json:"createdAt"`
-	Favorites  *int64     `json:"favorites,omitempty"`
-	Lang       string     `json:"lang"`
-	Media      XPostMedia `json:"media"`
-	Quotes     *int64     `json:"quotes,omitempty"`
-	Replies    *int64     `json:"replies,omitempty"`
-	ScreenName string     `json:"screenName"`
-	Text       string     `json:"text"`
-	Views      *int64     `json:"views,omitempty"`
-	XPostId    *string    `json:"xPostId,omitempty"`
-	XReposts   *int64     `json:"xReposts,omitempty"`
-}
-
-// XPostMedia defines model for XPostMedia.
-type XPostMedia struct {
-	Photo *[]XPostMediaItem `json:"photo,omitempty"`
-	Video *[]XPostMediaItem `json:"video,omitempty"`
-}
-
-// XPostMediaItem defines model for XPostMediaItem.
-type XPostMediaItem struct {
-	MediaUrlHttps string `json:"mediaUrlHttps"`
 }
 
 // ListContactPointsParams defines parameters for ListContactPoints.

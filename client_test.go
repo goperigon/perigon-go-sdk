@@ -227,3 +227,34 @@ func TestDefaultedQueryParamsOmittedWhenNil(t *testing.T) {
 		t.Fatalf("story counts query = %s, expected splitBy omitted", storyReq.URL.RawQuery)
 	}
 }
+
+func TestSignalEventDtoUnmarshalsMixedDataValues(t *testing.T) {
+	raw := []byte(`{
+		"uuid": "00000000-0000-0000-0000-000000000001",
+		"data": {
+			"url": "https://example.com/post",
+			"sourceChannel": "NEWS",
+			"amount": 42,
+			"verified": true,
+			"tags": ["a", "b"],
+			"nested": {"city": "Austin"}
+		}
+	}`)
+
+	var event SignalEventDto
+	if err := json.Unmarshal(raw, &event); err != nil {
+		t.Fatalf("unmarshal SignalEventDto: %v", err)
+	}
+	if event.Data == nil {
+		t.Fatal("event.Data is nil")
+	}
+	if (*event.Data)["url"] != "https://example.com/post" {
+		t.Fatalf("url = %#v", (*event.Data)["url"])
+	}
+	if (*event.Data)["amount"] != float64(42) {
+		t.Fatalf("amount = %#v", (*event.Data)["amount"])
+	}
+	if (*event.Data)["verified"] != true {
+		t.Fatalf("verified = %#v", (*event.Data)["verified"])
+	}
+}
