@@ -258,3 +258,28 @@ func TestSignalEventDtoUnmarshalsMixedDataValues(t *testing.T) {
 		t.Fatalf("verified = %#v", (*event.Data)["verified"])
 	}
 }
+
+func TestDeprecatedComplexAllEndpointQueryConstants(t *testing.T) {
+	qfields := []ComplexAllEndpointQueryQfield{
+		ComplexAllEndpointQueryQfieldCONTENT,
+		ComplexAllEndpointQueryQfieldDESCRIPTION,
+		ComplexAllEndpointQueryQfieldSUMMARY,
+		ComplexAllEndpointQueryQfieldTITLE,
+	}
+	for _, f := range qfields {
+		if !f.Valid() {
+			t.Fatalf("expected qfield %q to be valid", f)
+		}
+	}
+
+	types := []ComplexAllEndpointQueryType{
+		ComplexAllEndpointQueryTypeALL,
+		ComplexAllEndpointQueryTypeLOCAL,
+		ComplexAllEndpointQueryTypeWORLD,
+	}
+	for _, typ := range types {
+		if !typ.Valid() {
+			t.Fatalf("expected type %q to be valid", typ)
+		}
+	}
+}
