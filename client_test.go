@@ -2,6 +2,7 @@ package perigon
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"reflect"
@@ -172,5 +173,113 @@ func TestDecoded(t *testing.T) {
 	}
 	if _, ok := err.(*APIError); !ok {
 		t.Fatalf("error type = %T", err)
+	}
+}
+
+func TestSignalApiUpdateBodyPartialPatchOmitsUnsetFields(t *testing.T) {
+	raw, err := json.Marshal(SignalApiUpdateBody{Name: Ptr("Renamed")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(raw) != `{"name":"Renamed"}` {
+		t.Fatalf("marshal = %s, want %s", raw, `{"name":"Renamed"}`)
+	}
+}
+
+func TestDefaultedQueryParamsOmittedWhenNil(t *testing.T) {
+	igReq, err := NewSearchInstagramPostsRequest("https://api.perigon.io", &SearchInstagramPostsParams{
+		Keywords: Ptr([]string{"ai"}),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if igReq.URL.Query().Has("matchMode") || igReq.URL.Query().Has("sort") {
+		t.Fatalf("instagram query = %s, expected matchMode and sort omitted", igReq.URL.RawQuery)
+	}
+
+	ttReq, err := NewSearchTiktokPostsRequest("https://api.perigon.io", &SearchTiktokPostsParams{
+		Keywords: Ptr([]string{"ai"}),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ttReq.URL.Query().Has("matchMode") || ttReq.URL.Query().Has("sort") {
+		t.Fatalf("tiktok query = %s, expected matchMode and sort omitted", ttReq.URL.RawQuery)
+	}
+
+	xReq, err := NewSearchXPostsRequest("https://api.perigon.io", &SearchXPostsParams{
+		Q: "ai",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if xReq.URL.Query().Has("searchType") {
+		t.Fatalf("x query = %s, expected searchType omitted", xReq.URL.RawQuery)
+	}
+
+	storyReq, err := NewGetStoryCountsRequest("https://api.perigon.io", &GetStoryCountsParams{
+		Q: Ptr("ai"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if storyReq.URL.Query().Has("splitBy") {
+		t.Fatalf("story counts query = %s, expected splitBy omitted", storyReq.URL.RawQuery)
+	}
+}
+
+func TestSignalEventDtoUnmarshalsMixedDataValues(t *testing.T) {
+	raw := []byte(`{
+		"uuid": "00000000-0000-0000-0000-000000000001",
+		"data": {
+			"url": "https://example.com/post",
+			"sourceChannel": "NEWS",
+			"amount": 42,
+			"verified": true,
+			"tags": ["a", "b"],
+			"nested": {"city": "Austin"}
+		}
+	}`)
+
+	var event SignalEventDto
+	if err := json.Unmarshal(raw, &event); err != nil {
+		t.Fatalf("unmarshal SignalEventDto: %v", err)
+	}
+	if event.Data == nil {
+		t.Fatal("event.Data is nil")
+	}
+	if (*event.Data)["url"] != "https://example.com/post" {
+		t.Fatalf("url = %#v", (*event.Data)["url"])
+	}
+	if (*event.Data)["amount"] != float64(42) {
+		t.Fatalf("amount = %#v", (*event.Data)["amount"])
+	}
+	if (*event.Data)["verified"] != true {
+		t.Fatalf("verified = %#v", (*event.Data)["verified"])
+	}
+}
+
+func TestDeprecatedComplexAllEndpointQueryConstants(t *testing.T) {
+	qfields := []ComplexAllEndpointQueryQfield{
+		ComplexAllEndpointQueryQfieldCONTENT,
+		ComplexAllEndpointQueryQfieldDESCRIPTION,
+		ComplexAllEndpointQueryQfieldSUMMARY,
+		ComplexAllEndpointQueryQfieldTITLE,
+	}
+	for _, f := range qfields {
+		if !f.Valid() {
+			t.Fatalf("expected qfield %q to be valid", f)
+		}
+	}
+
+	types := []ComplexAllEndpointQueryType{
+		ComplexAllEndpointQueryTypeALL,
+		ComplexAllEndpointQueryTypeLOCAL,
+		ComplexAllEndpointQueryTypeWORLD,
+	}
+	for _, typ := range types {
+		if !typ.Valid() {
+			t.Fatalf("expected type %q to be valid", typ)
+		}
 	}
 }
