@@ -2,6 +2,7 @@ package perigon
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"reflect"
@@ -172,5 +173,57 @@ func TestDecoded(t *testing.T) {
 	}
 	if _, ok := err.(*APIError); !ok {
 		t.Fatalf("error type = %T", err)
+	}
+}
+
+func TestSignalApiUpdateBodyPartialPatchOmitsUnsetFields(t *testing.T) {
+	raw, err := json.Marshal(SignalApiUpdateBody{Name: Ptr("Renamed")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(raw) != `{"name":"Renamed"}` {
+		t.Fatalf("marshal = %s, want %s", raw, `{"name":"Renamed"}`)
+	}
+}
+
+func TestDefaultedQueryParamsOmittedWhenNil(t *testing.T) {
+	igReq, err := NewSearchInstagramPostsRequest("https://api.perigon.io", &SearchInstagramPostsParams{
+		Keywords: Ptr([]string{"ai"}),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if igReq.URL.Query().Has("matchMode") || igReq.URL.Query().Has("sort") {
+		t.Fatalf("instagram query = %s, expected matchMode and sort omitted", igReq.URL.RawQuery)
+	}
+
+	ttReq, err := NewSearchTiktokPostsRequest("https://api.perigon.io", &SearchTiktokPostsParams{
+		Keywords: Ptr([]string{"ai"}),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ttReq.URL.Query().Has("matchMode") || ttReq.URL.Query().Has("sort") {
+		t.Fatalf("tiktok query = %s, expected matchMode and sort omitted", ttReq.URL.RawQuery)
+	}
+
+	xReq, err := NewSearchXPostsRequest("https://api.perigon.io", &SearchXPostsParams{
+		Q: "ai",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if xReq.URL.Query().Has("searchType") {
+		t.Fatalf("x query = %s, expected searchType omitted", xReq.URL.RawQuery)
+	}
+
+	storyReq, err := NewGetStoryCountsRequest("https://api.perigon.io", &GetStoryCountsParams{
+		Q: Ptr("ai"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if storyReq.URL.Query().Has("splitBy") {
+		t.Fatalf("story counts query = %s, expected splitBy omitted", storyReq.URL.RawQuery)
 	}
 }

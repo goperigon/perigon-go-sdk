@@ -2708,8 +2708,7 @@ type ArticleSearchFilter struct {
 	// CompanySymbol Filter articles by company stock symbols (e.g., AAPL, MSFT). Accepts either a single symbol or an array. Multiple values create an OR filter. For a complete list of tracked companies and their symbols, refer to the /companies endpoint.
 	//
 	// Example: [""]
-	CompanySymbol *[]string         `json:"companySymbol,omitempty"`
-	Coordinates   *CoordinateFilter `json:"coordinates,omitempty"`
+	CompanySymbol *[]string `json:"companySymbol,omitempty"`
 
 	// Country Filter articles by countries they mention using two-letter country codes in lowercase (e.g., us, gb, jp). Accepts either a single country code or an array. Multiple values create an OR filter. See documentation for supported country codes.
 	//
@@ -2824,8 +2823,7 @@ type ArticleSearchFilter struct {
 	// SourceCity Filter for articles from publishers based in specific cities. Accepts either a single city name or an array. Multiple values create an OR filter.
 	//
 	// Example: [""]
-	SourceCity        *[]string         `json:"sourceCity,omitempty"`
-	SourceCoordinates *CoordinateFilter `json:"sourceCoordinates,omitempty"`
+	SourceCity *[]string `json:"sourceCity,omitempty"`
 
 	// SourceCountry Filter for articles from publishers based in specific countries. Accepts either a single country code or an array. Uses two-letter country codes in lowercase (e.g., us, gb). See documentation for supported country codes.
 	//
@@ -3379,18 +3377,6 @@ type Coordinate struct {
 
 	// Lon Longitude in decimal degrees.
 	Lon *float64 `json:"lon,omitempty"`
-}
-
-// CoordinateFilter Filter articles from publishers based at specific geographic locations. Uses latitude, longitude, and radius parameters to define a circular search area for publisher locations.
-type CoordinateFilter struct {
-	// Lat Example: 0
-	Lat *float32 `json:"lat,omitempty"`
-
-	// Lon Example: 0
-	Lon *float32 `json:"lon,omitempty"`
-
-	// Radius Example: 0
-	Radius *float32 `json:"radius,omitempty"`
 }
 
 // CreateSourceGroupParams defines model for CreateSourceGroupParams.
@@ -4456,24 +4442,22 @@ type SignalApiDtoStatus string
 // SignalApiUpdateBody defines model for SignalApiUpdateBody.
 type SignalApiUpdateBody struct {
 	// ClassificationType New classification behavior. Accepts EVENT, MENTIONS, or TOPIC.
-	ClassificationType *SignalApiUpdateBodyClassificationType `json:"classificationType"`
+	ClassificationType *SignalApiUpdateBodyClassificationType `json:"classificationType,omitempty"`
 
 	// ContactPointIds Replacement UUIDs of verified, non-archived contact points. Send an empty list to remove all contact points.
-	ContactPointIds *[]openapi_types.UUID `json:"contactPointIds"`
-
-	// DataSchema Schema for the structured data extracted into each matching event.
-	DataSchema SignalMonitoringPlanDataSchema `json:"dataSchema"`
+	ContactPointIds *[]openapi_types.UUID           `json:"contactPointIds,omitempty"`
+	DataSchema      *SignalMonitoringPlanDataSchema `json:"dataSchema,omitempty"`
 
 	// EntityGroups Replacement entity groups for the monitor. Send an empty list to remove all groups.
-	EntityGroups   *[]EntityGroup        `json:"entityGroups"`
+	EntityGroups   *[]EntityGroup        `json:"entityGroups,omitempty"`
 	InstagramQuery *SignalInstagramQuery `json:"instagramQuery,omitempty"`
 	LinkedInQuery  *SignalLinkedInQuery  `json:"linkedInQuery,omitempty"`
 
 	// MonitoringObjective New plain-language monitoring objective. Must be non-blank and at most 4,096 characters.
-	MonitoringObjective *string `json:"monitoringObjective"`
+	MonitoringObjective *string `json:"monitoringObjective,omitempty"`
 
 	// Name New display name for the monitor. Must be non-blank and at most 256 characters.
-	Name             *string                               `json:"name"`
+	Name             *string                               `json:"name,omitempty"`
 	NewsletterConfig *SignalMonitoringPlanNewsletterConfig `json:"newsletterConfig,omitempty"`
 	PodcastQuery     *SignalPodcastQuery                   `json:"podcastQuery,omitempty"`
 
@@ -6593,7 +6577,7 @@ type SearchInstagramPostsParams struct {
 	Keywords *[]string `form:"keywords,omitempty" json:"keywords,omitempty"`
 
 	// MatchMode `ALL_WORDS` matches posts containing all the words of a keyword, in any order. `EXACT_PHRASE` matches the keyword as a phrase.
-	MatchMode SearchInstagramPostsParamsMatchMode `form:"matchMode" json:"matchMode"`
+	MatchMode *SearchInstagramPostsParamsMatchMode `form:"matchMode,omitempty" json:"matchMode,omitempty"`
 
 	// Handles Only return posts published by these exact account handles (without `@`, up to 250). May be used without `keywords`.
 	Handles *[]string `form:"handles,omitempty" json:"handles,omitempty"`
@@ -6617,7 +6601,7 @@ type SearchInstagramPostsParams struct {
 	ExcludeLinkOnlyMatches *bool `form:"excludeLinkOnlyMatches,omitempty" json:"excludeLinkOnlyMatches,omitempty"`
 
 	// Sort Result ordering: `PUBLISHED_AT` (default, newest first), `VIEWS`, `LIKES`, or `FOLLOWERS`.
-	Sort SearchInstagramPostsParamsSort `form:"sort" json:"sort"`
+	Sort *SearchInstagramPostsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// From Only return posts published at or after this ISO 8601 date or time.
 	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
@@ -6776,7 +6760,7 @@ type SearchTiktokPostsParams struct {
 	Keywords *[]string `form:"keywords,omitempty" json:"keywords,omitempty"`
 
 	// MatchMode `ALL_WORDS` matches posts containing all the words of a keyword, in any order. `EXACT_PHRASE` matches the keyword as a phrase.
-	MatchMode SearchTiktokPostsParamsMatchMode `form:"matchMode" json:"matchMode"`
+	MatchMode *SearchTiktokPostsParamsMatchMode `form:"matchMode,omitempty" json:"matchMode,omitempty"`
 
 	// Handles Only return posts published by these exact account handles (without `@`, up to 250). May be used without `keywords`.
 	Handles *[]string `form:"handles,omitempty" json:"handles,omitempty"`
@@ -6800,7 +6784,7 @@ type SearchTiktokPostsParams struct {
 	ExcludeLinkOnlyMatches *bool `form:"excludeLinkOnlyMatches,omitempty" json:"excludeLinkOnlyMatches,omitempty"`
 
 	// Sort Result ordering: `PUBLISHED_AT` (default, newest first), `VIEWS`, `LIKES`, or `FOLLOWERS`.
-	Sort SearchTiktokPostsParamsSort `form:"sort" json:"sort"`
+	Sort *SearchTiktokPostsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// From Only return posts published at or after this ISO 8601 date or time.
 	From *time.Time `form:"from,omitempty" json:"from,omitempty"`
@@ -6830,7 +6814,7 @@ type SearchXPostsParams struct {
 	Q string `form:"q" json:"q"`
 
 	// SearchType Which posts to return: `TOP`, `LATEST` or `MEDIA`. Use `LATEST` when filtering by `since:`/`until:` date windows or `from:` account lists, as X's `TOP` mode may ignore `until:` and include recommended posts.
-	SearchType SearchXPostsParamsSearchType `form:"searchType" json:"searchType"`
+	SearchType *SearchXPostsParamsSearchType `form:"searchType,omitempty" json:"searchType,omitempty"`
 
 	// Cursor `nextCursor` from the previous page.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -7277,7 +7261,7 @@ type GetStoryCountsParams struct {
 	ShowDuplicates *bool `form:"showDuplicates,omitempty" json:"showDuplicates,omitempty"`
 
 	// SplitBy Time interval used to group story counts. Accepts hour, day, week, or month and defaults to month. Use none to return a single total count, without a date, for the whole range.
-	SplitBy GetStoryCountsParamsSplitBy `form:"splitBy" json:"splitBy"`
+	SplitBy *GetStoryCountsParamsSplitBy `form:"splitBy,omitempty" json:"splitBy,omitempty"`
 
 	// TimeZone IANA time zone used to align interval buckets (e.g. America/Chicago). Defaults to UTC. Applies to intervalArticleCounts.
 	TimeZone *string `form:"timeZone,omitempty" json:"timeZone,omitempty"`
@@ -14272,12 +14256,16 @@ func NewSearchInstagramPostsRequest(server string, params *SearchInstagramPostsP
 
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.MatchMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", *params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.Handles != nil {
@@ -14364,12 +14352,16 @@ func NewSearchInstagramPostsRequest(server string, params *SearchInstagramPostsP
 
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.From != nil {
@@ -15012,12 +15004,16 @@ func NewSearchTiktokPostsRequest(server string, params *SearchTiktokPostsParams)
 
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.MatchMode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "matchMode", *params.MatchMode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.Handles != nil {
@@ -15104,12 +15100,16 @@ func NewSearchTiktokPostsRequest(server string, params *SearchTiktokPostsParams)
 
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.From != nil {
@@ -15210,12 +15210,16 @@ func NewSearchXPostsRequest(server string, params *SearchXPostsParams) (*http.Re
 			}
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "searchType", params.SearchType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.SearchType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "searchType", *params.SearchType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.Cursor != nil {
@@ -17086,12 +17090,16 @@ func NewGetStoryCountsRequest(server string, params *GetStoryCountsParams) (*htt
 
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "splitBy", params.SplitBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.SplitBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "splitBy", *params.SplitBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if params.TimeZone != nil {
